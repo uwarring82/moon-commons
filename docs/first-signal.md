@@ -4,6 +4,8 @@
 
 **Can you get a signal over the ridge?** A rover is waiting beside a low rise. You have a folding antenna and a crew on the other side. You can try the equipment, change where you park and tell the people building the game what happened, all in one short visit.
 
+[Try the local driving exercise](../first-signal/README.md) to compare the two mast heights. That exercise is limited to one track and a simulated relay. The rest of this page describes the proposed visitor release.
+
 ## What visitors should be able to feel
 
 Open the browser directly into a small lunar test area near Apollo 11. Label it **Practice · 21 July 1969, 18:00 UTC**, using [Moon Twin's daylight preset](https://github.com/uwarring82/moon-twin/blob/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/explorer/ephemeris.mjs). This fixes the lighting for repeat visits. The shared world keeps its own current lighting ([D-03](decisions.md)). Distinguish the simulated equipment and exercise from the terrain source. Let the visitor act immediately. Offer a guided route and free exploration of the same patch.
@@ -64,6 +66,10 @@ Give the exhibition one stable browser link and a matching QR code. Open the lat
 Start with the practice rover and one ridge. Test the drive locally before connecting a feedback service. Each release should name one change visitors can feel and one question the team wants them to test. Later releases can add the workshop, flights and shared supply missions.
 
 ## Command Center is always within reach
+
+This sketch shows the first visitor release. The local driving trial has no reporting service and collects no feedback.
+
+![A blocked practice signal leaves the private report form available. Choose a prompt and review an optional note before sending.](figures/command-center.svg)
 
 Keep a labelled **Command Center** control in the driving view and pause menu. Add it to the workshop when that opens. Also make it available on a simple page if the 3D view fails. Opening it parks the practice rover, releases driving inputs and remembers the current view. Closing it returns focus to the same control.
 

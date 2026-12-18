@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="354" viewBox="0 0 760 354" role="img" aria-labelledby="title desc">
+  <title id="title">Three visits to one ridge</title>
+  <desc id="desc">The kiosk clears at closing time. Crew A's rover, astronaut and mast stay in the shared world. Crew B adds a shelter on Saturday. The following Friday, Crew A takes back the rover and astronaut, leaving both crews' structures.</desc>
+  <style>
+    text { font: 18px system-ui, sans-serif; fill: #122835 }
+    .head { font-size: 15px; font-weight: 700; letter-spacing: 1.4px; fill: #fff }
+    .when { font-weight: 700 }
+    .symbol { fill: none; stroke: #005a61; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round }
+    .b { stroke: #964000 }
+    .who { text-anchor: middle; font-weight: 700; fill: white }
+  </style>
+  <defs>
+    <g id="rover" class="symbol">
+      <path d="M-21 6h42l-3-13h-35zM-11-7v-8h17v8M-10-15l-5-7"/>
+      <circle cx="-14" cy="12" r="6"/><circle cx="0" cy="12" r="6"/><circle cx="14" cy="12" r="6"/>
+    </g>
+    <g id="suit" class="symbol">
+      <circle cy="-12" r="8"/><path d="M-5-12h10M-12 8v-9l6-3h12l6 3v9M-6 0v18m12 0V0M-6 6h12"/>
+    </g>
+    <g id="mast" class="symbol">
+      <path d="M0-10v28M-10 18L0 4l10 14M-8-17q-6 6 0 12M8-17q6 6 0 12"/>
+      <circle cy="-11" r="2"/>
+    </g>
+    <g id="shelter" class="symbol b">
+      <path d="M-21 16v-10a21 21 0 0 1 42 0v10zM-6 16V0h12v16"/>
+    </g>
+    <g id="crew-a">
+      <use href="#rover" x="416"/><use href="#suit" x="505"/>
+    </g>
+  </defs>
+  <rect width="760" height="354" fill="#f3f6f7"/>
+  <rect width="760" height="45" fill="#122835"/>
+  <text class="head" x="24" y="28">CREW AND VISIT</text>
+  <text class="head" x="388" y="28">OBJECTS STILL ON THE RIDGE</text>
+  <path d="M0 148H760M0 251H760" stroke="#bccbd0"/>
+  <path d="M42 96V301" stroke="#7f98a2" stroke-width="2"/>
+  <circle cx="42" cy="96" r="19" fill="#005a61"/>
+  <circle cx="42" cy="199" r="19" fill="#964000"/>
+  <circle cx="42" cy="302" r="19" fill="#005a61"/>
+  <text class="who" x="42" y="102">A</text>
+  <text class="who" x="42" y="205">B</text>
+  <text class="who" x="42" y="308">A</text>
+  <text x="79" y="78" class="when">Friday · Museum</text>
+  <text x="79" y="103">A asks for shelter.</text>
+  <text x="79" y="127">The kiosk clears at closing.</text>
+  <text x="79" y="191" class="when">Saturday · Home</text>
+  <text x="79" y="218">B builds beside the mast.</text>
+  <text x="79" y="286" class="when">Next Friday · Phone</text>
+  <text x="79" y="312">A collects the rover and</text>
+  <text x="79" y="336">astronaut separately.</text>
+  <g text-anchor="middle">
+    <g transform="translate(0 82)">
+      <use href="#crew-a"/><use href="#mast" x="602"/>
+      <text x="416" y="44">Rover</text><text x="505" y="44">Astronaut</text><text x="602" y="44">Mast</text>
+    </g>
+    <g transform="translate(0 185)">
+      <use href="#crew-a"/><use href="#mast" x="602"/><use href="#shelter" x="695"/>
+      <text x="416" y="44">Rover</text><text x="505" y="44">Astronaut</text><text x="602" y="44">Mast</text><text x="695" y="44">Shelter</text>
+    </g>
+    <g transform="translate(0 288)">
+      <use href="#mast" x="602"/><use href="#shelter" x="695"/>
+      <text x="602" y="44">Mast</text><text x="695" y="44">Shelter</text>
+    </g>
+  </g>
+</svg>

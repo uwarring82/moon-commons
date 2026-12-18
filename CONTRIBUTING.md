@@ -2,7 +2,7 @@
 
 [About the project](README.md) · [Contributions through play](docs/contributions.md) · [What is settled?](docs/decisions.md) · [Glossary](docs/glossary.md) · [Open issues](https://github.com/uwarring82/moon-commons/issues)
 
-Moon Commons is in design. You can contribute now by describing something you would like to do, trying a paper exercise, checking evidence or improving a page. No programming experience is needed. There is no game to install yet.
+Moon Commons is in design. You can contribute now by describing something you would like to do, trying a paper exercise, checking evidence or improving a page. No programming experience is needed. You can also [drive the local practice rover](first-signal/README.md).
 
 For the [first playable release](docs/first-signal.md), try acting out a report with two people. One selects **Control does nothing** and adds a note about a stuck antenna. The other plays Command Center and gives a receipt. Can they reproduce the issue and write a **What's new** entry that helps everyone try the fix? Use a fictional example if you share the result on GitHub.
 
@@ -28,7 +28,7 @@ You can also [start with a blank issue](https://github.com/uwarring82/moon-commo
 
 ## For developers
 
-Help define the behaviour and tests before implementation begins. A good proposal can be as short as **When a visitor reconnects after confirming delivery twice, the depot should contain one parcel.** Explain how to reproduce the situation and what would prove the rule holds.
+Help define the behaviour and tests before each new feature. A good proposal can be as short as **When a visitor reconnects after confirming delivery twice, the depot should contain one parcel.** Explain how to reproduce the situation and what would prove the rule holds.
 
 Use the [repository map](docs/layers.md) to identify the project responsible. Changes to gameplay, equipment permissions, mission pacing and saves belong here. A correction to a measured terrain product belongs with [Moon Twin](https://github.com/uwarring82/moon-twin). A proposed change shared across games should include a second example, such as a control used in [Game Labs](https://github.com/uwarring82/game-labs). Link related discussions instead of copying source data between projects.
 
