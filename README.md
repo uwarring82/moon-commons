@@ -13,6 +13,8 @@
 
 Use touch, keyboard or a standard controller. Each trial runs on its own without installation or an account. Reloading starts over. The replies are simulated. [Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Development handoff](docs/handoff-2026-12-18.md)
 
+**In development · [Trial 03 · Fold for flight](third-signal/README.md)** · Try the bilingual building table offline. Can you pack a mast, swing it past the canopy and get a reply from B? [Review notes](docs/handoff-2026-12-18-fold.md)
+
 ## The shared Moon we are designing
 
 *A proposal for a shared lunar building game and a museum exhibition. The official game will always be free to play and free of advertising.*
