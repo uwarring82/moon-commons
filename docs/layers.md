@@ -14,6 +14,7 @@ The existing repositories are Moon Twin, Earth Phases, Game Labs and this design
 | --- | --- | --- |
 | [Moon Twin](https://github.com/uwarring82/moon-twin) | Versioned site references, global relief, local surveys, sky and mission evidence with credits and limits. | Moon Twin maintains the science. Game events stay in the play world. |
 | [Earth Phases](https://github.com/uwarring82/earth-phases) | Dated satellite views and a link into Moon Twin at the same instant for [daily comparisons](earth.md). | Earth Phases identifies the observation and its age. Moon Commons uses the time and source reference in the daily log. |
+| Public observations and mission updates | [Source records, estimated orbits and dated changes](world-updates.md) for mission control and the museum. | Moon Twin maintains lunar evidence. Moon Commons selects an edition for play, records the sources used and keeps visitor objects independent. |
 | Reusable browser controls | Touch, optional phone tilt, keyboard and gamepad inputs expressed as actions. Accessible prompts and remapping. | A shared project could maintain device support with [Game Labs](https://github.com/uwarring82/game-labs). Each game assigns meaning to actions. |
 | Brick building | A kit edition, parts and connections, assembly instructions and usable seats, wheels and sockets. | Kit maintainers [map physical builds to game equipment](building-table.md). The world keeps each placed copy's identity independently of its visual model. |
 | Mission planning | A [flight plan](flight.md) links suits, landing zones, rover payloads, launch opportunities and flight events to dated sources and assumptions. | Moon Commons selects a scenario. The world service handles entry to the shared surface once per expedition. |
@@ -22,6 +23,8 @@ The existing repositories are Moon Twin, Earth Phases, Game Labs and this design
 | Moon Commons | Connects these layers into a browser visit. Defines travel, vehicle behaviour, settlement rules and the editions that work together. | The game selects compatible releases and checks that old visits still resolve. |
 
 Keep the game, its world rules and the first exhibition together during design. Split the building or museum layer when another project needs it or its curators need independent releases. A separately operated world service can still share this repository. A public code repository is a poor place to store live visitor records.
+
+Keep the public source connections reusable across games and exhibitions. Each should return dated values with units, coverage, uncertainty, source and reuse terms. Put the rules for turning a predicted pass into a visitor challenge in Moon Commons. Compare new calculations with [Moon Twin's benchmarks](https://github.com/uwarring82/moon-twin/tree/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/benchmarks) before changing an existing scene.
 
 ## The controls deserve a separate test
 

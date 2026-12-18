@@ -20,6 +20,12 @@ You can spend a whole visit on Earth. Build a replacement hinge, pack it into a 
 
 [Take a shift on Earth](docs/earth.md) · [Compare a satellite view with Moon Twin today](https://uwarring82.github.io/earth-phases/live.html)
 
+## What arrived since your last visit?
+
+Mission control should follow real spacecraft as well as visitor expeditions. Watch a new orbiter appear, compare its predicted path with a later reconstruction, then plan a trip to see a newly mapped lander. Open any marker to check its source, date and uncertainty. A mission ending leaves its hardware in the historical record.
+
+The [world update proposal](docs/world-updates.md) connects public observations, orbital calculations and flight simulations. Follow Blue Ghost 1 from lunar orbit to the surface or [suggest a mission update](https://github.com/uwarring82/moon-commons/issues/new?template=04-mission-update.md).
+
 ## Four ways into the same world
 
 | Start here | What you can do | What the next visitor finds |

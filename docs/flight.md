@@ -52,6 +52,8 @@ Start with paper flight cards and a map. Give two visitors the same kit and ask 
 
 For a future simulation, give two visitors identical manifests and the same scenario. Run one flight at 1× and accelerate the other. At the same mission event, compare spacecraft state, consumables, cargo identity and suit readiness. Then have a third visitor occupy the planned parking spot. Can both crews explain why the flight results match but their arrival options differ?
 
+Use [public flight tools and mission records](world-updates.md) to compare a simulated arrival with a documented flight. Check the same event times, reference frames and units before interpreting any difference. Keep the simulation inputs fixed during a flight so a newly published real trajectory cannot change the outcome halfway through.
+
 No trajectory, landing ellipse, payload budget or suit endurance has been validated for these missions.
 
 [Next · What survives a visit?](visits.md)

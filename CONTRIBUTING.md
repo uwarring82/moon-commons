@@ -10,6 +10,7 @@ Moon Commons is in design. You can contribute now by describing something you wo
 | --- | --- | --- |
 | Create a mission or change a rule | Try the [folding antenna challenge](docs/contributions.md) with three people. Where did someone get stuck? | [Visitor idea or playtest](https://github.com/uwarring82/moon-commons/issues/new?template=01-visitor-idea.md) |
 | Help with science, history, language or accessibility | Check one [flight claim](docs/flight.md), translate a radio call or suggest how to convey it without sound. | [Correction or improvement](https://github.com/uwarring82/moon-commons/issues/new?template=02-improvement.md) |
+| Report new hardware or a correction | Use the [Blue Ghost example](docs/world-updates.md) to distinguish the event time, publication date and source of a position. | [Mission update](https://github.com/uwarring82/moon-commons/issues/new?template=04-mission-update.md) |
 | Work on the technology | Sketch how a keyboard, phone and gamepad would all let a visitor fold the mast. What happens if a device disconnects? | [Development proposal](https://github.com/uwarring82/moon-commons/issues/new?template=03-development.md) |
 
 You can also [start with a blank issue](https://github.com/uwarring82/moon-commons/issues/new). If someone has already raised the idea, add an example or a test result to that conversation. A short contribution in your own words is welcome.

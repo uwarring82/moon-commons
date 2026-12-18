@@ -21,9 +21,10 @@ The original builder can open the repair history months later. The person who pa
 
 ## What changed since yesterday?
 
-Show **Earth and Moon side by side** at the start of each shift. Keep two entries in the daily log.
+Show **Earth and Moon side by side** at the start of each shift. Keep three entries in the daily log.
 
 - **The sky.** Choose a dated satellite scan in [Live Earth](https://uwarring82.github.io/earth-phases/live.html), then follow the comparison to Moon Twin. The Earth panel shows a CIRA/NOAA GeoColor observation from Earth orbit. The lunar panel models the view back towards Earth from Apollo 11 at the same UTC instant. Which part of Earth is lit? Could you see Earth at all from the Chang’e 4 site? Come back tomorrow and compare both days.
+- **Real missions.** Review [new arrivals, departures and corrections](world-updates.md). Compare an earlier forecast with the latest reported event. If the sources are overdue, say when the board was last checked.
 - **The crews.** Show what people actually changed in the game since the last visit. Follow a spare from the workshop, see which cargo has arrived and look for the reply from the ridge. Offer one task that can be finished now and one that needs another crew.
 
 Keep observation time, source, viewing position and model status on screen. If a feed stalls, retain the last dated image with its age. If its capture time is missing, disable the same-time comparison. A simulated view cannot fill a gap in measured data. A museum can still use a dated replay and the shared work log.
