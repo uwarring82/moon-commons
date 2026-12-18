@@ -19,7 +19,7 @@ The existing repositories are Moon Twin, Earth Phases, Game Labs and this design
 | Brick building | A kit edition, parts and connections, assembly instructions and usable seats, wheels and sockets. | Kit maintainers [map physical builds to game equipment](building-table.md). The world keeps each placed copy's identity independently of its visual model. |
 | Mission planning | A [flight plan](flight.md) links suits, landing zones, rover payloads, launch opportunities and flight events to dated sources and assumptions. | Moon Commons selects a scenario. The world service handles entry to the shared surface once per expedition. |
 | Shared world | Visits, character growth, stock on Earth and the Moon, shipments, permissions, locations, discovery, signals, loans and pickups. | The world service accepts changes and resolves conflicting actions. Browsers and exhibits read the confirmed result. |
-| [Command Center](first-signal.md) | Private written and recorded reports, receipts, replies and links to the build a visitor tested. | The support team reviews issues in a separate inbox. Simulated radio conditions have no effect on access to help. |
+| [Command Center](first-signal.md) | Selectable prompts, optional text, a receipt for each saved report and **What's new** for each release. | A designated reviewer handles reports privately and publishes a summary of changes. Simulated radio conditions have no effect on access to help. |
 | Museum exhibition | Curated records, accessible labels, tours and links to places and builds. | Curators select and date stories. A label gives no permission to edit the featured object. |
 | Moon Commons | Connects these layers into a browser visit. Defines travel, vehicle behaviour, settlement rules and the editions that work together. | The game selects compatible releases and checks that old visits still resolve. |
 
@@ -63,7 +63,7 @@ Try a terrain upgrade under the parked rover. Keep the horizontal address and pr
 
 ## Follow one signal across repositories
 
-1. A builder selects **Shelter needed** on the mast. The world saves the signal with the mast's identity and position. Start public rover broadcasts with a few translated calls and replies that also work without sound. The private Command Center supports voice notes and text from the first visitor release. Open conversations between crews would need their own moderation plan.
+1. A builder selects **Shelter needed** on the mast. The world saves the signal with the mast's identity and position. Start public rover broadcasts with a few translated calls and replies that also work without sound. Keep these calls separate from private reports to Command Center. [D-02](decisions.md) defers voice and private follow-up threads to a later release. Open conversations between crews would need their own moderation plan.
 2. The gallery links that signal to a place and an approved visitor story. It can separately link to a dated mission record and, where available, a technical or cultural interpretation following [Moon Twin's roadmap](https://github.com/uwarring82/moon-twin/blob/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/docs/roadmap.md). Each link keeps its source, revision, date, curator and reuse terms.
 3. If an interpretation is unavailable, the route and mast still work. If the world service is offline, show the last confirmed state and clearly mark it read-only. When the mast is collected, stop broadcasting and retain the visit record.
 
