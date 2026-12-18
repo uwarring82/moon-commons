@@ -52,6 +52,8 @@ The transition at arrival is a game convention for personal starter expeditions.
 
 [Trial 05 · Far side delivery](../fifth-signal/README.md) rehearses one cargo flight with two approaches. Compare battery use, event times and a relay receipt across speeds. A checkpoint reopens at a frozen moment. Time away, live traffic, shared stock and crew operations are outside the rehearsal.
 
+[Trial 06 · Departure window](../sixth-signal/README.md) reconstructs two historical departures. Compare the parking inclinations, restart locations and transfer paths of Apollo 11 and Apollo 17. Try omitting the fitted midcourse correction. The rehearsal stops at the scheduled start of lunar braking. A cargo mission requires its own trajectory and arrival evidence.
+
 Start with paper flight cards and a map. Give two visitors the same kit and ask one to land near Apollo 11 and the other near Chang’e 4. Which equipment do they take, and how does each crew get a message home?
 
 For a future simulation, give two visitors identical manifests and the same scenario. Run one flight at 1× and accelerate the other. At the same mission event, compare spacecraft state, consumables, cargo identity and suit readiness. At 3,600× cross a decision time in one display frame. The flight must stop there. Close and reopen it, choose once and retry arrival twice. Check for one event and one rover. Then have a third visitor occupy the planned parking spot. Can both crews explain why the flight results match but their arrival options differ?
