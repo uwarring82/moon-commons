@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1016">
+  <title>Fold for flight · Moon Commons</title>
+  <style>
+:root {
+  color-scheme:dark;
+  --bg:#0b1016; --line:#2c3946; --faint:#aebdcb; --ink:#f3f6f7;
+  --gold:#ffc263; --mint:#86edcc; --bad:#ff9e7c;
+  --mono:ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body,h1,h2,p,ol,fieldset { margin:0 }
+body { background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif }
+.wrap { width:min(92%,1400px); margin:auto }
+header { background:#080d12; border-bottom:1px solid var(--line) }
+.bar,.brand,button,.viewbar,.kitbar,.caption,footer,.intro { display:flex; align-items:center }
+.bar { gap:14px; min-height:64px }
+.brand { gap:9px; font-size:19px; letter-spacing:-.6px; white-space:nowrap }
+.brand svg { width:40px }
+button,summary { font:inherit; font-weight:600; color:inherit; cursor:pointer; touch-action:manipulation }
+button {
+  background:transparent; min-height:44px; min-width:44px; font-size:15px;
+  padding:6px 12px; border-radius:8px; border:1px solid transparent;
+  gap:8px; justify-content:center;
+}
+button svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; fill:none }
+button:focus-visible,summary:focus-visible,a:focus-visible { outline:3px solid #9edbff; outline-offset:3px }
+@media(hover:hover) { button:hover { background:#202d39 } }
+#language { margin-left:auto }
+#versions,small,.code,legend,#steps,footer { font:600 12px/1.4 var(--mono); letter-spacing:.075em; text-transform:uppercase }
+#versions,small { color:var(--gold) }
+#versions { gap:5px; font-size:13px }
+#versions span+span { font-size:20px; line-height:1 }
+#reset { padding-inline:8px }
+.intro { padding:clamp(18px,3.8vh,46px) 0; gap:4vw; justify-content:space-between }
+.intro small { letter-spacing:.14em }
+h1 { margin-top:5px; font-size:clamp(38px,4.2vw,64px); letter-spacing:-.05em; line-height:1.06 }
+.intro p { width:min(42%,520px); text-wrap:pretty; font-size:clamp(17px,1.4vw,21px); color:#c8d3dd }
+.bench { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(365px,1fr); gap:clamp(20px,2.4vw,42px) }
+.view,.kit { display:flex; flex-direction:column; min-width:0 }
+.view {
+  border-radius:15px; border:1px solid #344655; overflow:hidden;
+  background:radial-gradient(ellipse at 42% 60%,#203547,#101c28 70%);
+}
+.viewbar,.caption,.kitbar,footer { gap:8px; justify-content:space-between }
+.viewbar,.caption { padding:12px clamp(14px,1.55vw,26px); background:#101a24 }
+.viewbar { border-bottom:1px solid #344655; min-height:54px }
+.viewbar small { color:#e4edf5 }
+.code { text-transform:none; color:var(--gold); text-align:right; font-size:13px }
+.stage { flex:1; position:relative; min-height:295px }
+.stage svg { display:block; position:absolute; width:100%; height:100%; overflow:hidden }
+.stage text { font:600 20px var(--mono); fill:#c6d6e5; text-anchor:middle; paint-order:stroke; stroke:#142332; stroke-width:5px }
+.stage text[text-anchor=start] { text-anchor:start }
+.stage text[text-anchor=end] { text-anchor:end }
+.stage #gapLabel { font-size:32px; fill:var(--gold) }
+.guide { stroke:#98b2c8; stroke-width:1.5; fill:none }
+.socket { stroke:#b0c1d2; stroke-width:3; fill:#263746 }
+.caption { color:#c8d5df; font-size:15px; min-height:66px; border-top:1px solid #344655 }
+#swap { color:var(--gold); flex-shrink:0; border:1px solid #56616b }
+.kitbar { min-height:44px }
+h2 { font-size:clamp(21px,1.75vw,26px); line-height:1.2; letter-spacing:-.025em }
+#history { font-size:14px; padding:4px; color:#d5e0e9 }
+#count { font:600 13px var(--mono); padding:5px 8px; background:#25323e; border-radius:5px }
+fieldset { border:0; padding:0; min-width:0; margin-top:13px }
+legend { color:var(--faint); padding:0 0 6px }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:9px }
+.pair button { border:1px solid #384756; min-width:0; min-height:48px; background:#141d27; padding:7px; color:#dae4ee; line-height:1.2 }
+.pair button[aria-pressed=true] { border-color:var(--gold); color:#ffd896; background:#2d2418; box-shadow:inset 0 0 0 .5px var(--gold) }
+.pair i,.pair em { font:500 14px var(--mono); color:inherit; white-space:nowrap }
+.pair em { font-size:13px }
+.pair i { opacity:.9 }
+#left i,#right i { font-size:21px }
+@media(hover:hover) { .pair button:hover { border-color:#f5e4c4 } }
+.test { margin-top:auto; padding-top:23px }
+#steps { display:flex; list-style:none; padding:0; gap:7px; counter-reset:stage; color:var(--faint) }
+#steps li { flex:1; border-top:3px solid #35424e; padding-top:7px; counter-increment:stage }
+#steps li::before { content:counter(stage) ' ' }
+#steps .next { color:var(--gold); border-color:currentColor }
+#steps .pass { color:var(--mint); border-color:currentColor }
+#steps .pass::before { content:'✓ ' }
+#steps .fail { color:var(--bad); border-color:currentColor }
+#steps .fail::before { content:'× ' }
+#status { line-height:1.38; min-height:4.15em; margin:14px 0 10px; text-wrap:pretty }
+#run { background:var(--gold); color:#211605; width:100%; font-size:17px; min-height:51px; justify-content:space-between; padding-inline:18px }
+#run::after { content:'→'; font-size:24px; font-weight:400 }
+#run[aria-disabled=true] { background:#d3bc93 }
+#run[data-state=clear] { background:var(--mint) }
+#run:hover { filter:brightness(1.07) }
+#notes { margin-top:24px; color:var(--faint); border-block:1px solid var(--line); font-size:15px }
+summary { padding:15px 0; color:#dde4ea }
+#notes div { max-width:76ch; padding-bottom:18px }
+#notes p,dialog p { margin-bottom:12px }
+footer { color:#96aabc; padding:16px 0 22px; font-size:11px; font-weight:400; text-transform:none; letter-spacing:.015em }
+dialog { width:min(94vw,620px); max-height:88svh; border:1px solid #475b6d; border-radius:14px; color:var(--ink); background:#101a24; padding:0 22px 24px }
+dialog::backdrop { background:#03070cce }
+dialog .kitbar { background:#101a24; position:sticky; top:0; padding:12px 0 }
+#close { border-color:#475b6d; font-size:22px }
+dialog p { color:#c8d5df }
+a { color:#99d9ff; text-underline-offset:3px }
+#archive a { display:block; padding:12px 0 }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:15px }
+th,td { border-bottom:1px solid #354554; padding:10px 6px }
+td:last-child { font-weight:600; color:var(--bad) }
+td.success { color:var(--mint) }
+#empty { margin-top:16px }
+@media(max-width:1070px) {
+  .wrap { width:94% }
+  .bench { grid-template-columns:minmax(0,1fr) 345px }
+  .pair button { font-size:14px; gap:6px }
+  .pair em { font-size:12px }
+}
+@media(max-width:820px) {
+  .bar { min-height:56px; gap:6px }
+  .intro { padding:18px 0; align-items:flex-start; flex-direction:column; gap:9px }
+  .intro p { width:auto; font-size:16px }
+  .bench { display:flex; flex-direction:column; gap:12px }
+  .viewbar,.caption { min-height:42px; padding:8px 13px }
+  .caption { font-size:14px }
+  .stage { flex:none; min-height:0; height:min(55vw,330px) }
+  .pair button { font-size:15px }
+  fieldset { margin-top:8px }
+  .test { padding-top:3px; margin:0 0 6px }
+  #status { min-height:2.8em }
+  #notes { margin-top:16px }
+}
+@media(max-width:545px) {
+  .wrap { width:92% }
+  .brand { font-size:15px; gap:5px }
+  .brand svg { width:30px }
+  .bar { gap:3px }
+  .bar button { padding:4px }
+  #versions span:first-child,#reset span { display:none }
+  h1 { font-size:34px }
+  .viewbar small,.code { font-size:11px; letter-spacing:.025em }
+  .stage { height:58vw }
+  .stage text { font-size:25px }
+  .caption { flex-wrap:wrap }
+  #swap { width:100% }
+  .pair button { gap:5px; font-size:14px }
+  .pair button:has(em) { flex-direction:column; gap:2px }
+  .kitbar h2 { font-size:21px }
+  #steps { font-size:11px }
+  #status { min-height:4.15em }
+  dialog { padding:0 12px 16px }
+  table { font-size:13px }
+  th,td { padding:8px 2px; overflow-wrap:anywhere }
+  footer { flex-direction:column; align-items:flex-start }
+}
+@media(max-width:355px) {
+  .bar { gap:0 }
+  .brand { font-size:14px }
+  .brand svg { width:24px }
+  .pair button { padding-inline:3px; font-size:13px }
+  #steps { letter-spacing:0 }
+}
+@media(forced-colors:active) {
+  button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-4px }
+}
+#padHint { color:var(--faint); font-size:14px; margin-bottom:14px }
+body:has(#padHint:not([hidden])) :is(button,summary):focus { outline:3px solid #9edbff; outline-offset:3px }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><svg viewBox="0 0 46 38" aria-hidden="true"><circle cx="23" cy="19" r="15" fill="#eef2f5"/><path d="M12 9a15 15 0 0 0 22 20A30 30 0 0 1 12 9" fill="#8f9da9"/><ellipse cx="23" cy="19" rx="23" ry="6" fill="none" stroke="#ffc263" stroke-width="2.2" transform="rotate(-27 23 19)"/></svg>Moon Commons</strong>
+    <button id="versions" aria-haspopup="dialog"><span data-t="trial"></span> 03 <span aria-hidden="true">⌄</span></button>
+    <button id="language">DE</button>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg><span data-t="reset"></span></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><small data-t="workshop"></small><h1 data-t="title"></h1></div>
+    <p data-t="mission"></p>
+  </div>
+  <p id="padHint" data-t="pad" hidden></p>
+  <div class="bench">
+    <section class="view" aria-labelledby="viewTitle">
+      <div class="viewbar"><small id="viewTitle"></small><span class="code" id="readout"></span></div>
+      <div class="stage">
+        <svg id="drawing" viewBox="-76 -92 812 495" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="100" height="100" x="30" y="36" patternUnits="userSpaceOnUse">
+              <path d="M0 0H100V100" fill="none" stroke="#6086a5" stroke-opacity=".23" stroke-width="2"/>
+              <path d="M0 5V0H5" fill="none" stroke="#99b1c9" stroke-opacity=".5" stroke-width="2"/>
+            </pattern>
+            <radialGradient id="shadow"><stop stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></radialGradient>
+            <pattern id="warning" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="6" height="12" fill="#ff865f" opacity=".65"/>
+            </pattern>
+          </defs>
+          <rect x="-600" y="-650" width="2000" height="1200" fill="url(#grid)"/>
+          <path d="M-400 336H1080" stroke="#668396" stroke-width="1.5"/>
+          <ellipse cx="330" cy="337" rx="359" ry="22" fill="url(#shadow)"/>
+          <image id="vehicle" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NjAgMzM2Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icnYtc2hlbGwiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmZjZWYiLz48c3RvcCBvZmZzZXQ9Ii40MyIgc3RvcC1jb2xvcj0iI2RkZGVkYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii45MiIgc3RvcC1jb2xvcj0iI2E4YmFjNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc3OGU5YyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icnYtc3RlZWwiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNiNmM0Y2UiLz48c3RvcCBvZmZzZXQ9Ii4xNyIgc3RvcC1jb2xvcj0iI2ZmZmVmYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzk3YWZiZiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjNTI2Njc2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzg3OWFhYSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icnYtZGFyayIgeDI9Ii4yNCIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNTQ2YTc5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMyZTQwNGUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTExODIwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJydi1hbWJlciIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmYmM1NCIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjZmY4ZDI0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2NjNTUxOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icnYtdmlzb3IiIHgyPSIuOTMiIHkyPSIuNTMiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZWFiMTZiIi8+PHN0b3Agb2Zmc2V0PSIuMjEiIHN0b3AtY29sb3I9IiNhMTVhMjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMjQiIHN0b3AtY29sb3I9IiNlYmFkNTQiLz48c3RvcCBvZmZzZXQ9Ii40MSIgc3RvcC1jb2xvcj0iIzc1NDExNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjMzIyNjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYmE3MjI4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJydi1nbGFzcyIgeDI9Ii42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM3Njk4YTkiIHN0b3Atb3BhY2l0eT0iLjg1Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMzMjUwNWUiIHN0b3Atb3BhY2l0eT0iLjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTIyNDM0IiBzdG9wLW9wYWNpdHk9Ii45MiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icnYtcmltIiBjeD0iLjM1IiBjeT0iLjIiIHI9Ii43NSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmMmY0ZTkiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzk5YWRiNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MzU1NjUiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cGF0dGVybiBpZD0icnYtZm9pbCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjMyIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHJlY3Qgd2lkdGg9IjQ2IiBoZWlnaHQ9IjMyIiBmaWxsPSIjYzE4YTNkIi8+CiAgICAgIDxwYXRoIGQ9Ik0wIDAgOCAyMCAxNyAxOCA0MiAwIDI5IDkgMjMgME00NiA3IDI4IDExIDM2IDMySDQ2TDM5IDIwWiIgZmlsbD0iI2YzYmQ2NCIvPgogICAgICA8cGF0aCBkPSJNMCAwIDIyIDE3IDAgMjdaTTE1IDAgMjkgOSAyMSAzTTQ2IDcgMjggMTEgNDAgMTRNMTUgMzIgMjggMTEgMjkgMjUiIGZpbGw9IiM5NzU3MWMiLz4KICAgICAgPHBhdGggZD0iTTAgMiAxNSAxMyA4IDZNNCAzMiAyMyAxNiAzMSAxNiAyMCAxOU00NiAzMiAzOCAyNCA0MSAzMCIgZmlsbD0iI2ZmZGQ4ZiIvPgogICAgICA8cGF0aCBkPSJNMCAyNiAxMCAyOSAxNSAzMk0yMSAzMiAyOCAyMiAyOSAyOCA0NiAyMCIgZmlsbD0iIzc0NDExYSIvPgogICAgPC9wYXR0ZXJuPgogICAgPHBhdHRlcm4gaWQ9InJ2LW1lc2giIHdpZHRoPSI3IiBoZWlnaHQ9IjUiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8cGF0aCBkPSJNMCAwIDcgNU03IDAgMCA1IiBzdHJva2U9IiNhM2IyYmIiIHN0cm9rZS13aWR0aD0iLjgiIG9wYWNpdHk9Ii44Ii8+CiAgICA8L3BhdHRlcm4+CiAgICA8cGF0dGVybiBpZD0icnYtc2xvdHMiIHdpZHRoPSI2IiBoZWlnaHQ9IjEyIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBhdGggZD0iTTEgMFYxMiIgc3Ryb2tlPSIjMGYxODIyIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNCAwVjEyIiBzdHJva2U9IiNhMWIxYjgiLz4KICAgIDwvcGF0dGVybj4KICAgIDxnIGlkPSJydi1ib2x0Ij4KICAgICAgPGNpcmNsZSByPSIyLjYiIGZpbGw9IiM2ODc5ODQiIHN0cm9rZT0iI2VlZjRlYyIvPgogICAgICA8Y2lyY2xlIHI9IjEuMjUiIGZpbGw9IiMxMjIxMzEiLz4KICAgIDwvZz4KICAgIDwhLS0gQSB0cmVhZCBzZWN0aW9uIHJlcGVhdHMgZXZlcnkgZm9ydHktZml2ZSBkZWdyZWVzLiAtLT4KICAgIDxnIGlkPSJydi1sdWciPgogICAgICA8cGF0aCBkPSJNLTMtNzMuOEgzTDUtNjggMS02MkgtMkwxLTY4WiIgZmlsbD0iIzg2OThhMiIvPgogICAgICA8cGF0aCBkPSJNLTMtNzNIMkw0LTY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNkMGQ1ZDQiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICA8L2c+CiAgICA8ZyBpZD0icnYtdHJlYWQiPgogICAgICA8dXNlIGhyZWY9IiNydi1sdWciLz48dXNlIGhyZWY9IiNydi1sdWciIHRyYW5zZm9ybT0icm90YXRlKDExLjI1KSIvPgogICAgICA8dXNlIGhyZWY9IiNydi1sdWciIHRyYW5zZm9ybT0icm90YXRlKDIyLjUpIi8+PHVzZSBocmVmPSIjcnYtbHVnIiB0cmFuc2Zvcm09InJvdGF0ZSgzMy43NSkiLz4KICAgIDwvZz4KICAgIDxnIGlkPSJydi1zcG9rZSI+CiAgICAgIDxwYXRoIGQ9Ik0tNi00NC00LTI0IDAtMTkgNi0yNCA4LTQ0WiIgZmlsbD0idXJsKCNydi1zaGVsbCkiLz4KICAgICAgPHBhdGggZD0iTS0zLTQyLTItMjkgMS0yNiAzLTQyWiIgZmlsbD0iIzUzNjY3NiIvPgogICAgICA8dXNlIGhyZWY9IiNydi1ib2x0IiB5PSItMzUiLz4KICAgIDwvZz4KICAgIDxnIGlkPSJydi13aGVlbCI+CiAgICAgIDxjaXJjbGUgcj0iNzMuNSIgZmlsbD0iIzE1MjIyZSIgc3Ryb2tlPSIjODk5ZGE4Ii8+CiAgICAgIDxjaXJjbGUgcj0iNjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQwNTE1YyIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICAgIDx1c2UgaHJlZj0iI3J2LXRyZWFkIi8+PHVzZSBocmVmPSIjcnYtdHJlYWQiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIvPgogICAgICA8dXNlIGhyZWY9IiNydi10cmVhZCIgdHJhbnNmb3JtPSJyb3RhdGUoOTApIi8+PHVzZSBocmVmPSIjcnYtdHJlYWQiIHRyYW5zZm9ybT0icm90YXRlKDEzNSkiLz4KICAgICAgPHVzZSBocmVmPSIjcnYtdHJlYWQiIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiLz48dXNlIGhyZWY9IiNydi10cmVhZCIgdHJhbnNmb3JtPSJyb3RhdGUoMjI1KSIvPgogICAgICA8dXNlIGhyZWY9IiNydi10cmVhZCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPjx1c2UgaHJlZj0iI3J2LXRyZWFkIiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUpIi8+CiAgICAgIDxjaXJjbGUgcj0iNjAuNSIgZmlsbD0idXJsKCNydi1tZXNoKSIgc3Ryb2tlPSIjYjFiYmMxIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPGNpcmNsZSByPSI1MiIgc3Ryb2tlPSIjMTkyNjJmIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9InVybCgjcnYtcmltKSIvPgogICAgICA8Y2lyY2xlIHI9IjUxIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGYzZTciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iMiA4Ii8+CiAgICAgIDxjaXJjbGUgcj0iNDQiIGZpbGw9InVybCgjcnYtZGFyaykiIHN0cm9rZT0iIzM4NDg1MiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxjaXJjbGUgcj0iNDEuNSIgZmlsbD0iIzE0MjIyZCIgc3Ryb2tlPSIjYTViNGI4Ii8+CiAgICAgIDx1c2UgaHJlZj0iI3J2LXNwb2tlIi8+PHVzZSBocmVmPSIjcnYtc3Bva2UiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIvPgogICAgICA8dXNlIGhyZWY9IiNydi1zcG9rZSIgdHJhbnNmb3JtPSJyb3RhdGUoOTApIi8+PHVzZSBocmVmPSIjcnYtc3Bva2UiIHRyYW5zZm9ybT0icm90YXRlKDEzNSkiLz4KICAgICAgPHVzZSBocmVmPSIjcnYtc3Bva2UiIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiLz48dXNlIGhyZWY9IiNydi1zcG9rZSIgdHJhbnNmb3JtPSJyb3RhdGUoMjI1KSIvPgogICAgICA8dXNlIGhyZWY9IiNydi1zcG9rZSIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPjx1c2UgaHJlZj0iI3J2LXNwb2tlIiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUpIi8+CiAgICAgIDxjaXJjbGUgcj0iMjUiIGZpbGw9InVybCgjcnYtc3RlZWwpIiBzdHJva2U9IiMxMjIzMzMiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICA8Y2lyY2xlIHI9IjE5LjUiIGZpbGw9IiM0MDUyNWUiIHN0cm9rZT0iI2ZjOGYzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxwYXRoIGQ9Ik0tMTUgMC04LTEzSDhMMTUgMCA4IDEzSC04WiIgZmlsbD0idXJsKCNydi1zaGVsbCkiLz4KICAgICAgPGNpcmNsZSByPSI3IiBmaWxsPSIjMTQyNTM3Ii8+PGNpcmNsZSByPSI0IiBmaWxsPSJ1cmwoI3J2LXN0ZWVsKSIvPgogICAgPC9nPgogICAgPGcgaWQ9InJ2LXN1c3BlbnNpb24iIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICAgIDxwYXRoIGQ9Ik02IDQgMTIwLTI4SDE3ME0xOC0xMSAxMzgtNjVNNDAtNTEgMTA5LTMgMTY3LTQ4IiBzdHJva2U9IiMxYjJiMzgiIHN0cm9rZS13aWR0aD0iMTYiLz4KICAgICAgPHBhdGggZD0iTTYgNCAxMjAtMjhIMTcwTTE4LTExIDEzOC02NU00MC01MSAxMDktMyAxNjctNDgiIHN0cm9rZT0iIzcyODY5NCIgc3Ryb2tlLXdpZHRoPSI5Ii8+CiAgICAgIDxwYXRoIGQ9Ik02IDEgMTIwLTMxSDE3ME0xOC0xNCAxMzgtNjhNNDAtNTQgMTA5LTYgMTY3LTUxIiBzdHJva2U9IiNjY2RiZGUiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg2IDApIHJvdGF0ZSgtNTIpIj4KICAgICAgICA8cmVjdCB4PSIxIiB5PSItNSIgd2lkdGg9Ijg1IiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0idXJsKCNydi1zdGVlbCkiIHN0cm9rZT0iIzI3MzUzZiIvPgogICAgICAgIDxyZWN0IHg9IjIzIiB5PSItOSIgd2lkdGg9IjUwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0idXJsKCNydi1hbWJlcikiIHN0cm9rZT0iIzI2MzAzYiIvPgogICAgICAgIDxwYXRoIGQ9Ik0yNy05IDI0IDlNMzYtOSAzMyA5TTQ1LTkgNDIgOU01NC05IDUxIDlNNjMtOSA2MCA5TTcyLTkgNjkgOSIgc3Ryb2tlPSIjNjgyZTFhIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgICAgPC9nPgogICAgICA8Y2lyY2xlIGN4PSI4NyIgcj0iOCIgZmlsbD0iIzQ1NTc2NCIgc3Ryb2tlPSIjYjBjMmM5IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgICAgPHVzZSBocmVmPSIjcnYtYm9sdCIgeD0iODciLz4KICAgIDwvZz4KICAgIDxnIGlkPSJydi1mZW5kZXIiPgogICAgICA8cGF0aCBkPSJNLTk5LTktOTMtNDktNTAtODhINDlMOTAtNTggMTAwLTE3IDg0LTEwIDczLTQzIDQyLTcxSC00MEwtNzQtNDMtODMtOVoiIGZpbGw9IiMyODM5NDYiIHN0cm9rZT0iIzgxOTVhMyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgIDxwYXRoIGQ9Ik0tOTgtMjItOTMtNTktNTItOTZINTBMOTItNjIgOTgtMzAgODktMjkgODItNTMgNDUtODJILTQ3TC04My01Mi04OS0yMloiIGZpbGw9InVybCgjcnYtc2hlbGwpIiBzdHJva2U9IiNkZmViZTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tODctNTMtNDktODdINDZMODYtNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2NzkyOSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tNTMtOTRINTFMNDItODlILTQ1WiIgZmlsbD0iI2ZmZmRmMyIvPgogICAgICA8dXNlIGhyZWY9IiNydi1ib2x0IiB4PSItODkiIHk9Ii01MyIvPjx1c2UgaHJlZj0iI3J2LWJvbHQiIHg9Ijg2IiB5PSItNTYiLz4KICAgICAgPHBhdGggZD0iTS04Mi00Ny01Ny02N001Ny02OCA4Mi00NyIgc3Ryb2tlPSIjMTQyMzMxIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDwvZz4KICA8L2RlZnM+CgogIDwhLS0gQ2hhc3NpcyBhbmQgdGhlIHR3byBpbmRlcGVuZGVudCBzdXNwZW5zaW9uIGFybXMgaW4gc2lkZSBlbGV2YXRpb24uIC0tPgogIDxwYXRoIGQ9Ik0xMSAxNzRINjUwVjIwNEw1OTEgMjIwSDQ4Mkw0MzkgMjQ3SDIyMkwxNzIgMjE4SDUwTDExIDIwNloiIGZpbGw9InVybCgjcnYtZGFyaykiIHN0cm9rZT0iIzgyOTI5YyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iMjUzIiB5PSIyMTUiIHdpZHRoPSIxNTMiIGhlaWdodD0iMzkiIHJ4PSI4IiBmaWxsPSJ1cmwoI3J2LWZvaWwpIiBzdHJva2U9IiMzYTQ1NGMiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGQ9Ik0yNTcgMjQwSDQwMk0yNzQgMjM2VjI1NE0zODcgMjM2VjI1NCIgc3Ryb2tlPSIjNjg3MDc5IiBzdHJva2Utd2lkdGg9IjUiLz4KICA8cGF0aCBkPSJNMjU2IDIzOEg0MDUiIHN0cm9rZT0iI2Q0ZDdjZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHVzZSBocmVmPSIjcnYtc3VzcGVuc2lvbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTExIDI2MikiLz4KICA8dXNlIGhyZWY9IiNydi1zdXNwZW5zaW9uIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NDkgMjYyKSBzY2FsZSgtMSAxKSIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCI+CiAgICA8cGF0aCBkPSJNMTc0IDE5M1ExOTIgMjM4IDI0MSAyMjlUMzAzIDIxNk00OTMgMTgxUTQ3NiAyNDUgNDQ3IDI0MUwzOTcgMjI0IiBzdHJva2U9IiMxNTFlMjkiIHN0cm9rZS13aWR0aD0iMTAiLz4KICAgIDxwYXRoIGQ9Ik0xNzQgMTkzUTE5MiAyMzggMjQxIDIyOVQzMDMgMjE2IiBzdHJva2U9IiNmMzgzMzIiLz4KICAgIDxwYXRoIGQ9Ik00OTUgMTgxUTQ3OCAyNDUgNDQ5IDI0MUwzOTcgMjI0IiBzdHJva2U9IiNiZWNmZDUiLz4KICAgIDxwYXRoIGQ9Ik00ODUgMTgxUTQ3MCAyMzcgNDQ0IDIzNUwzOTcgMjE4IiBzdHJva2U9IiNlNjk4NDgiLz4KICA8L2c+CiAgPHVzZSBocmVmPSIjcnYtd2hlZWwiIHg9IjExMSIgeT0iMjYyIi8+PHVzZSBocmVmPSIjcnYtd2hlZWwiIHg9IjU0OSIgeT0iMjYyIi8+CiAgPHVzZSBocmVmPSIjcnYtZmVuZGVyIiB4PSIxMTEiIHk9IjI2MiIvPjx1c2UgaHJlZj0iI3J2LWZlbmRlciIgeD0iNTQ5IiB5PSIyNjIiLz4KCiAgPCEtLSBBZnQgYmF0dGVyeSwgcmFkaWF0b3IgYW5kIHN0cnVjdHVyYWwgZGVjay4gVGhlIHBhZCBzdXJmYWNlIGlzIGF0IHk9MTUyLiAtLT4KICA8cGF0aCBkPSJNMTg5IDE1OUg0NjlMNDUzIDIwNCA0MjEgMjI5SDIzNkwyMDYgMjA4WiIgZmlsbD0idXJsKCNydi1zaGVsbCkiIHN0cm9rZT0iIzI2Mzc0MyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTE5OCAxNjdINDYxTDQ1MiAxOTRIMjA2WiIgZmlsbD0iIzNjNTA1ZSIvPgogIDxwYXRoIGQ9Ik0yMjIgMTgySDI5MkwzMTAgMjEzIDMwMCAyMjFIMjM5TDIyMiAyMDlaIiBmaWxsPSJ1cmwoI3J2LWZvaWwpIiBzdHJva2U9IiMyNTM0NDIiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxyZWN0IHg9IjI0NCIgeT0iMTgwIiB3aWR0aD0iNyIgaGVpZ2h0PSI0MyIgZmlsbD0idXJsKCNydi1zdGVlbCkiLz4KICA8cmVjdCB4PSIyNzciIHk9IjE4MCIgd2lkdGg9IjciIGhlaWdodD0iNDMiIGZpbGw9InVybCgjcnYtc3RlZWwpIi8+CiAgPHBhdGggZD0iTTMxOCAxODBINDM3VjIwNUw0MjAgMjIwSDMxOFoiIGZpbGw9IiMyMDMwM2MiIHN0cm9rZT0iI2VmZjRlZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iMzI4IiB5PSIxODgiIHdpZHRoPSI5MSIgaGVpZ2h0PSIxOCIgZmlsbD0idXJsKCNydi1zbG90cykiLz4KICA8cGF0aCBkPSJNMzI5IDIxMkgzNTMiIHN0cm9rZT0iI2ZmYzI1NSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHBhdGggZD0iTTM1OSAyMTJIMzY1TTM3MSAyMTJIMzc3IiBzdHJva2U9IiM4NmYzZTIiIHN0cm9rZS13aWR0aD0iNCIvPgogIDx1c2UgaHJlZj0iI3J2LWJvbHQiIHg9IjMyMiIgeT0iMTg1Ii8+PHVzZSBocmVmPSIjcnYtYm9sdCIgeD0iNDMxIiB5PSIxODUiLz4KICA8dXNlIGhyZWY9IiNydi1ib2x0IiB4PSIzMjIiIHk9IjIxNSIvPjx1c2UgaHJlZj0iI3J2LWJvbHQiIHg9IjQxNSIgeT0iMjE0Ii8+CiAgPHBhdGggZD0iTTAgMTUySDY2MFYxNzNIOEwwIDE2NloiIGZpbGw9InVybCgjcnYtc3RlZWwpIi8+CiAgPHJlY3QgeD0iMiIgeT0iMTUzIiB3aWR0aD0iNjU2IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmZkZWUiLz4KICA8cGF0aCBkPSJNMjk1IDE2Nkg2NDAiIHN0cm9rZT0iIzM1NDQ0ZCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTI5OCAxNjZINjM5IiBzdHJva2U9IiM4ZmE1YWYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTggOCIvPgogIDxwYXRoIGQ9Ik02NDUgMTUzSDY1OFYxNzRMNjQ1IDE4MFoiIGZpbGw9InVybCgjcnYtYW1iZXIpIi8+CiAgPHJlY3QgeD0iMzEyIiB5PSIxNTMiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxOSIgcng9IjIiIGZpbGw9InVybCgjcnYtc2hlbGwpIi8+CiAgPHJlY3QgeD0iNTEyIiB5PSIxNTMiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxOSIgcng9IjIiIGZpbGw9InVybCgjcnYtc2hlbGwpIi8+CiAgPHVzZSBocmVmPSIjcnYtYm9sdCIgeD0iMzIwIiB5PSIxNjMiLz48dXNlIGhyZWY9IiNydi1ib2x0IiB4PSIzNDAiIHk9IjE2MyIvPgogIDx1c2UgaHJlZj0iI3J2LWJvbHQiIHg9IjUyMCIgeT0iMTYzIi8+PHVzZSBocmVmPSIjcnYtYm9sdCIgeD0iNTQwIiB5PSIxNjMiLz4KCiAgPCEtLSBOb3NlLCBydW5uaW5nIGxpZ2h0LCBmb2lsLXdyYXBwZWQgaW5zdHJ1bWVudHMgYW5kIGFuZ2xlZCBjYWIuIC0tPgogIDxwYXRoIGQ9Ik00IDE1MSAyNSAxMjggOTMgMTE4IDEyOCAxMjUgMTQyIDE1NEg0WiIgZmlsbD0idXJsKCNydi1zaGVsbCkiIHN0cm9rZT0iIzYwNzU4MyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTYgMTUxIDI5IDEzMSA2OCAxMjYgNzggMTQ5WiIgZmlsbD0idXJsKCNydi1hbWJlcikiLz4KICA8cGF0aCBkPSJNNzYgMTI4IDEwMyAxMjQgMTE3IDE0N0g4NFoiIGZpbGw9InVybCgjcnYtZm9pbCkiIHN0cm9rZT0iIzVmNTc0NiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iNyIgeT0iMTMzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjQiIHJ4PSI1IiBmaWxsPSIjMzU0NTUzIiBzdHJva2U9IiNkMmUxZGYiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjgiIHk9IjEzNiIgd2lkdGg9IjkiIGhlaWdodD0iMTciIHJ4PSIzIiBmaWxsPSIjZWFmZmZkIi8+CiAgPHBhdGggZD0iTTM1IDEzOUg2M00zNSAxNDRINjMiIHN0cm9rZT0iIzQ3MzkzNCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cGF0aCBkPSJNMCAxNTlINTJMNjIgMTcxSDhaIiBmaWxsPSJ1cmwoI3J2LWRhcmspIi8+CiAgPHBhdGggZD0iTTExMCAxMjggMTQ2IDI2SDI3NVYxNTFIMTEwWiIgZmlsbD0idXJsKCNydi1nbGFzcykiLz4KICA8cGF0aCBkPSJNMTIxIDEwNSAxNDkgMzFIMTkwTDE0MSAxMDZaIiBmaWxsPSIjOWNjNGQzIiBvcGFjaXR5PSIuMiIvPgogIDxwYXRoIGQ9Ik0xMzkgMTA4IDE5MSAzMUgxOTlMMTUzIDEwM1oiIGZpbGw9IiNjZmU0ZTciIG9wYWNpdHk9Ii4xMyIvPgogIDxwYXRoIGQ9Ik0xMTUgMTIxIDE1MCAyNiIgc3Ryb2tlPSIjMWQzMzQzIiBzdHJva2Utd2lkdGg9IjEyIi8+CiAgPHBhdGggZD0iTTExNCAxMjEgMTQ5IDI2IiBzdHJva2U9InVybCgjcnYtc2hlbGwpIiBzdHJva2Utd2lkdGg9IjciLz4KICA8cGF0aCBkPSJNMTE0IDExNiAxNDcgMjYiIHN0cm9rZT0iI2Y5ZjhlYiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTEyOSA2NiAxNDYgMjdIMjEwTDE3NyA1M1oiIGZpbGw9InVybCgjcnYtdmlzb3IpIiBzdHJva2U9IiNmZmQ0ODQiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Ik0xMTAgMTE5IDEzNCA5OSAxNTUgMTAyIDE2MSAxMjMgMTg4IDEzMEgyNjBWMTUySDExMFoiIGZpbGw9InVybCgjcnYtc2hlbGwpIi8+CiAgPHBhdGggZD0iTTEzNSAxMDAgMTQ5IDg3IDE2NyA5MSAxNTQgMTA3WiIgZmlsbD0iIzI2MzUzZCIgc3Ryb2tlPSIjODg5ZGFhIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMTQ5IDkzIDE1OSA5NSIgc3Ryb2tlPSIjODdmN2RlIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTUxIDExOSAxNzkgOTkgMTgxIDg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiY2M5Y2MiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxwYXRoIGQ9Ik0xNzQgODAgMTkwIDk2IiBzdHJva2U9IiMxNzJjM2MiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE3NCA3OSAxOTAgOTUiIHN0cm9rZT0iIzc2ODk5YSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjUwIDQxSDI2NVYxNDJIMTkzVjEyNkgyMzBaIiBmaWxsPSJ1cmwoI3J2LXN0ZWVsKSIvPgogIDxwYXRoIGQ9Ik0xODUgMTE2IDIyNSAxMTIgMjM5IDY2IDI1NiA3MCAyNDUgMTI3IDIwMyAxMzQgMTc5IDEyOFoiIGZpbGw9InVybCgjcnYtZGFyaykiIHN0cm9rZT0iIzEwMWMyNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTE4NSAxMTcgMjI1IDExNCAyNDAgNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgxOThhNSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTIzNCA0MUgyNTNMMjU3IDQ2IDI1NCA2MkgyMzRMMjI5IDU4VjQ2WiIgZmlsbD0idXJsKCNydi1kYXJrKSIgc3Ryb2tlPSIjMTQyMzMwIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjQzIDcyIDIyNiAxMTkgMjA5IDEyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU4ZDMwIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8cmVjdCB4PSIyMTkiIHk9IjEwOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0idXJsKCNydi1zdGVlbCkiIHN0cm9rZT0iIzI0Mzg0MSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTExMCAxMjEgMTQ2IDEyNyAxNzcgMTM5SDI3NlYxNTNIMTEwWiIgZmlsbD0idXJsKCNydi1zaGVsbCkiLz4KICA8cGF0aCBkPSJNMTEyIDEzMiAxNTMgMTM4IDE2NSAxNDdIMTEyWiIgZmlsbD0iIzRhNjE3MSIvPgogIDxwYXRoIGQ9Ik0yNTAgMjZIMjc2VjE1MkgyNTNMMjU4IDgyWiIgZmlsbD0idXJsKCNydi1zaGVsbCkiLz4KICA8cGF0aCBkPSJNMjY1IDI2SDI3NlYxNTJIMjY1WiIgZmlsbD0idXJsKCNydi1hbWJlcikiLz4KICA8cGF0aCBkPSJNMjc0IDI2VjE1MiIgc3Ryb2tlPSIjZmZjZTc3IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIyNjAiIHk9IjUyIiB3aWR0aD0iNyIgaGVpZ2h0PSI2NSIgcng9IjMiIGZpbGw9IiMzYjRlNWUiLz4KICA8dXNlIGhyZWY9IiNydi1ib2x0IiB4PSIyNjAiIHk9IjM3Ii8+PHVzZSBocmVmPSIjcnYtYm9sdCIgeD0iMjYxIiB5PSIxMzQiLz4KICA8cmVjdCB4PSIxMDUiIHk9IjE1MCIgd2lkdGg9IjE3MSIgaGVpZ2h0PSIxNCIgcng9IjQiIGZpbGw9InVybCgjcnYtc3RlZWwpIi8+CiAgPHBhdGggZD0iTTEzOSAxNTdIMjI4IiBzdHJva2U9IiMxZTMwM2QiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iOSAzIi8+CgogIDwhLS0gQ2Fub3B5IGxpcCBoYXMgYSBzcXVhcmUgbG93ZXIgY29ybmVyIGF0ICgzNTQsMjYpLiAtLT4KICA8cmVjdCB4PSIxMTAiIHdpZHRoPSIyNDQiIGhlaWdodD0iMjYiIGZpbGw9InVybCgjcnYtc2hlbGwpIi8+CiAgPHJlY3QgeD0iMTEwIiB5PSIxIiB3aWR0aD0iMjQ0IiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmZlZjAiLz4KICA8cGF0aCBkPSJNMTEwIDZIMTI3TDEyMSAyM0gxMTBaIiBmaWxsPSJ1cmwoI3J2LWFtYmVyKSIvPgogIDxwYXRoIGQ9Ik0xMzQgNkgzMTBMMzE4IDE4SDEzMFoiIGZpbGw9IiMzMzQ1NTEiLz4KICA8cGF0aCBkPSJNMTM3IDhIMzA4TDMxMyAxNkgxMzRaIiBmaWxsPSIjNTQ3MzgyIi8+CiAgPHBhdGggZD0iTTE0MCA4IDEzNyAxNk0xNTcgOCAxNTQgMTZNMTc0IDggMTcxIDE2TTE5MSA4IDE4OCAxNk0yMDggOCAyMDUgMTZNMjI1IDggMjIyIDE2TTI0MiA4IDIzOSAxNk0yNTkgOCAyNTYgMTZNMjc2IDggMjczIDE2TTI5MyA4IDI5MCAxNiIgc3Ryb2tlPSIjYWJjMmM0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxyZWN0IHg9IjMzNiIgeT0iMiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjI0IiBmaWxsPSJ1cmwoI3J2LWFtYmVyKSIvPgogIDxwYXRoIGQ9Ik0yNzYgMjRIMzU0IiBzdHJva2U9IiNmZmRkOGUiIHN0cm9rZS13aWR0aD0iNCIvPgogIDx1c2UgaHJlZj0iI3J2LWJvbHQiIHg9IjMyNiIgeT0iMTIiLz48dXNlIGhyZWY9IiNydi1ib2x0IiB4PSIzNDQiIHk9IjEyIi8+Cjwvc3ZnPgo=" width="660" height="336"/>
+          <g class="guide">
+            <path d="M0 337v38m660-239v239M0 365h265m130 0h265"/>
+            <path d="M9 361L0 365l9 4m642-8 9 4-9 4"/>
+            <path d="M660 136V-25" stroke-dasharray="5 6" stroke="#ffd494"/>
+          </g>
+          <text x="330" y="372" id="spanLabel"></text>
+          <g id="annotations">
+            <path class="guide" d="M264 1l-34-42h-25M330 165v29m200-29v29"/>
+            <text id="visor" x="191" y="-34" text-anchor="end" data-t="visor"></text>
+            <g fill="#101b25" stroke="#698198" stroke-width="1.5">
+              <rect x="305" y="194" width="50" height="33" rx="8"/>
+              <rect x="505" y="194" width="50" height="33" rx="8"/>
+            </g>
+            <text id="mark1" x="330" y="218">01</text>
+            <text id="mark2" x="530" y="218">02</text>
+          </g>
+          <rect id="obstacle" fill="url(#warning)" stroke="#ff865f" stroke-width="3" visibility="hidden"/>
+          <path d="M309 155h42m158 0h42" stroke="#90a5bb" stroke-width="6"/>
+          <g id="frontHinge" class="socket" transform="translate(330 136)"><path d="M-25 16L-13-7h26l12 23Z"/><circle r="11"/></g>
+          <g id="rearHinge" class="socket" transform="translate(530 136)"><path d="M-25 16L-13-7h26l12 23Z"/><circle r="11"/></g>
+          <path id="arc" fill="none" stroke="#ffc263" stroke-opacity=".8" stroke-dasharray="6 6" stroke-width="2"/>
+          <g id="rod">
+            <path id="shaft" stroke="#ffc263" stroke-width="16" stroke-linecap="round"/>
+            <path id="core" stroke="#ffedc5" stroke-width="4"/>
+            <path id="sleeves" stroke="#96582a" stroke-width="14" stroke-dasharray="4 28"/>
+            <circle id="tip" r="7" stroke="#fff4dd" stroke-width="2" fill="#ff9e26"/>
+          </g>
+          <g id="hinge"><circle r="17" fill="#101b25" stroke="#ffc263" stroke-width="4"/><circle r="7" fill="#ffc263"/></g>
+          <g id="collision" stroke="#ff8f6c" stroke-width="4" visibility="hidden">
+            <circle r="17" fill="#231719"/><path d="M-7-7L7 7M7-7L-7 7"/>
+          </g>
+        </svg>
+        <svg id="profile" viewBox="0 0 812 465" aria-hidden="true" hidden>
+          <defs><linearGradient id="soil" x2="0" y2="1"><stop stop-color="#607b91"/><stop offset="1" stop-color="#142536"/></linearGradient></defs>
+          <path d="M54 90H760M54 170H760M54 250H760M54 330H760M54 410H760" stroke="#334858"/>
+          <path id="terrain" fill="url(#soil)" stroke="#8ba3b7" stroke-width="2"/>
+          <path id="towers" stroke="#ecf1f3" stroke-width="5"/>
+          <path id="beam" stroke-width="4"/>
+          <path id="gap" stroke="#ffcb70" stroke-width="5"/>
+          <circle id="point" r="6" fill="#ffcb70"/>
+          <text x="54" y="40" text-anchor="start" data-t="roverB"></text>
+          <text x="758" y="40" text-anchor="end" data-t="relay"></text>
+          <text x="405" y="448" data-t="axis"></text>
+          <text x="408" y="86" id="gapLabel"></text>
+        </svg>
+      </div>
+      <div class="caption"><span id="caption"></span><button id="swap" hidden></button></div>
+    </section>
+    <section class="kit" aria-labelledby="partsTitle">
+      <div class="kitbar"><h2 id="partsTitle" data-t="parts"></h2>
+        <button id="history" aria-haspopup="dialog"><span data-t="log"></span> <b id="count">0</b></button>
+      </div>
+      <fieldset><legend data-t="mast"></legend>
+        <div class="pair">
+          <button id="short"><span data-t="short"></span><em id="shortLen"></em></button>
+          <button id="tall"><span data-t="tall"></span><em id="tallLen"></em></button>
+        </div>
+      </fieldset>
+      <fieldset><legend data-t="socket"></legend>
+        <div class="pair">
+          <button id="front"><i>01</i><span data-t="front"></span></button>
+          <button id="rear"><i>02</i><span data-t="rear"></span></button>
+        </div>
+      </fieldset>
+      <fieldset><legend data-t="fold"></legend>
+        <div class="pair">
+          <button id="left"><i aria-hidden="true">←</i><span data-t="left"></span></button>
+          <button id="right"><span data-t="right"></span><i aria-hidden="true">→</i></button>
+        </div>
+      </fieldset>
+      <div class="test">
+        <ol id="steps"><li data-t="pack"></li><li data-t="deploy"></li><li data-t="call"></li></ol>
+        <p id="status" role="status" aria-atomic="true"></p>
+        <button id="run" data-state="ready"></button>
+      </div>
+    </section>
+  </div>
+  <details id="notes"><summary data-t="method"></summary>
+    <div><p data-t="geometry"></p><p data-t="science"></p><p data-t="privacy"></p>
+    <a target="_blank" rel="noopener" href="https://github.com/uwarring82/moon-commons/blob/main/docs/course-validation.md" data-t="source"></a></div>
+  </details>
+  <footer><span data-t="credit"></span><span data-t="simulation"></span></footer>
+  <noscript>Enable JavaScript to build. Zum Bauen JavaScript aktivieren.</noscript>
+</main>
+<dialog id="log" aria-labelledby="dialogTitle">
+  <div class="kitbar"><h2 id="dialogTitle"></h2><button id="close">×</button></div>
+  <div id="book"><p data-t="compare"></p>
+    <table><thead><tr><th data-t="mastCol"></th><th data-t="socketCol"></th><th data-t="foldCol"></th><th data-t="result"></th></tr></thead><tbody id="rows"></tbody></table>
+    <p id="empty" data-t="empty"></p>
+  </div>
+  <div id="archive" hidden>
+    <p data-t="other"></p>
+    <a href="https://uwarring82.github.io/moon-commons/second-signal/" target="_blank" rel="noopener">02 · Over the ridge ↗</a>
+    <a href="https://uwarring82.github.io/moon-commons/first-signal/" target="_blank" rel="noopener">01 · First Signal ↗</a>
+  </div>
+</dialog>
+<script>
+// Generated by fan.py from Moon Twin fe359da. See SECTION.md.
+// First row, base height, successive northward differences (cm).
+globalThis.SignalFan = [
+  [0, -389, -7],
+  [0, -345, -5],
+  [0, -299, -4],
+  [0, -257, -3],
+  [0, -221, -2],
+  [0, -187, -3],
+  [0, -154, -6],
+  [0, -123, -6],
+  [0, -93, -7],
+  [0, -64, -9],
+  [0, -37, -10],
+  [0, -12, -13],
+  [0, 12, -15],
+  [0, 35, -15],
+  [0, 58, -15],
+  [0, 81, -14],
+  [0, 105, -14],
+  [0, 127, -12],
+  [0, 148, -11],
+  [0, 167, -9],
+  [0, 186, -8],
+  [0, 205, -8],
+  [0, 222, -6],
+  [0, 238, -6],
+  [0, 252, -7],
+  [0, 262, -8],
+  [0, 268, -8, -8],
+  [0, 271, -9, -8],
+  [0, 271, -9, -7],
+  [0, 268, -7, -7],
+  [0, 263, -5, -5],
+  [0, 258, -4, -4],
+  [0, 253, -3, -4],
+  [0, 248, -3, -6],
+  [0, 242, -4, -8],
+  [0, 235, -7, -10],
+  [0, 224, -9, -10],
+  [0, 213, -12, -10],
+  [0, 201, -13, -10],
+  [0, 189, -13, -10],
+  [0, 177, -12, -11],
+  [0, 167, -13, -10],
+  [0, 156, -11, -10],
+  [0, 145, -10, -8],
+  [0, 134, -9, -7],
+  [0, 123, -9, -7],
+  [0, 111, -8, -8],
+  [0, 100, -9, -8],
+  [0, 91, -10, -9],
+  [0, 83, -11, -9],
+  [0, 74, -11, -10],
+  [1, 54, -10],
+  [1, 44, -8],
+  [1, 36, -8, -6],
+  [1, 29, -7, -5],
+  [1, 24, -4, -4],
+  [1, 22, -2, -1],
+  [1, 23, 0, 1],
+  [1, 24, 2, 2],
+  [1, 24, 4, 2],
+  [1, 22, 4, 3],
+  [1, 18, 4, 2],
+  [1, 12, 4, 2],
+  [1, 7, 3, 1],
+  [1, 2, 2, 1],
+  [1, -2, 3, 0],
+  [1, -4, 2, 1],
+  [1, -6, 3, 2],
+  [1, -8, 4, 4],
+  [1, -9, 4, 4],
+  [1, -10, 4, 5],
+  [1, -11, 6, 6],
+  [1, -10, 8, 8],
+  [2, 1, 8],
+  [2, 1, 8],
+  [2, -2, 7],
+  [2, -9, 2],
+  [2, -19, -3],
+  [2, -29, -5],
+  [2, -35, -5],
+  [2, -39, -4, -5],
+  [2, -39, -4, -7],
+  [2, -37, -5, -9],
+  [2, -34, -7, -12],
+  [2, -33, -10, -13],
+  [2, -36, -11, -12],
+  [2, -39, -11, -11],
+  [2, -42, -10, -10],
+  [2, -42, -11, -10],
+  [2, -43, -11, -10],
+  [2, -43, -11, -10],
+  [2, -41, -12, -11],
+  [2, -39, -12, -12],
+  [2, -36, -13, -13],
+  [2, -33, -13, -14],
+  [3, -44, -15],
+  [3, -43, -16],
+  [3, -43, -16],
+  [3, -44, -16],
+  [3, -46, -15],
+  [3, -48, -14],
+  [3, -48, -14],
+  [3, -48, -13],
+  [3, -46, -12],
+  [3, -43, -12],
+  [3, -39, -11],
+  [3, -34, -12, -12],
+  [3, -29, -12, -11],
+  [3, -25, -10, -10],
+  [3, -20, -10, -8],
+  [3, -15, -9, -7],
+  [3, -10, -7, -7],
+  [3, -7, -5, -5],
+  [3, -6, -2, -5],
+  [3, -7, 0, -3],
+  [3, -11, 3, -2],
+  [3, -15, 4, 1],
+  [4, -14, 3],
+  [4, -17, 6],
+  [4, -19, 6],
+  [4, -22, 7],
+  [4, -25, 6],
+  [4, -29, 6],
+  [4, -34, 6],
+  [4, -38, 6],
+  [4, -42, 8],
+  [4, -45, 9],
+  [4, -48, 8],
+  [4, -50, 7],
+  [4, -54, 7],
+  [4, -57, 7],
+  [4, -58, 6],
+  [4, -58, 6],
+  [4, -59, 6, 6],
+  [4, -60, 5, 6],
+  [4, -63, 5, 5],
+  [4, -67, 4, 5],
+  [4, -71, 3, 4],
+  [4, -76, 3, 3],
+  [5, -78, 2],
+  [5, -84, 2],
+  [5, -90, 2],
+  [5, -96, 2],
+  [5, -103, 3],
+  [5, -110, 4],
+  [5, -117, 5],
+  [5, -124, 5],
+  [5, -132, 5],
+  [5, -139, 5],
+  [5, -145, 3],
+  [5, -151, 2],
+  [5, -157, 1],
+  [5, -164, 0],
+  [5, -170, -1],
+  [5, -177, 0],
+  [5, -184, 0],
+  [5, -190, 0],
+  [5, -196, 0],
+  [5, -203, -1],
+  [5, -211, -1],
+  [5, -220, -2],
+];
+
+</script>
+<script>
+// Continuous section along the oblique path to the relay, using only the
+// columns crossed by the fan of possible rays. See SECTION.md.
+(function (fan) {
+  'use strict';
+  const columns = fan.map(([row, cm, ...differences], i) => {
+    const z = [cm / 100];
+    for (const d of differences) z.push(z.at(-1) + d / 100);
+    const bump = Math.exp(-0.5 * ((2*i - 56)/8)**2);
+    return {row, z, bump};
+  });
+
+  function path(west, raised, bump = false) {
+    if (!Number.isFinite(west) || west < 180 || west > 236) throw new RangeError('Outside track');
+    // x and y in grid intervals east and north from (-236,120).
+    const x0 = (236 - west)/2, dx = 160 - x0;
+    const bulge = ((2*dx)**2 + 12**2) / (2 * 1737400);
+    const westAt = t => west - 2*dx*t;
+    function column(i, y) {
+      const c = columns[i], v = y - c.row;
+      const j = Math.min(Math.floor(v), c.z.length - 2);
+      return c.z[j] + (v - j)*(c.z[j+1] - c.z[j]) + (bump ? c.bump : 0);
+    }
+    function ground(t) {
+      const x = x0 + t*dx, i = Math.min(Math.floor(x), 159);
+      const left = column(i, 6*t), right = column(i+1, 6*t);
+      return left + (x-i)*(right-left) + bulge*t*(1-t);
+    }
+    const tip = ground(0) + (raised ? 3.5 : 1.5), relayTip = ground(1) + 3;
+    const gap = t => tip*(1-t) + relayTip*t - ground(t);
+
+    const cuts = [0, 1];
+    for (let i = Math.floor(x0) + 1; i < 160; i++) cuts.push((i-x0)/dx);
+    for (let j = 1; j < 6; j++) cuts.push(j/6);
+    cuts.sort((a,b) => a-b);
+
+    const points = [{t:0, z:ground(0)}];
+    let margin = gap(0), minimumWest = west, hitWest = null;
+    function visit(t, clearance) {
+      if (clearance < margin) { margin = clearance; minimumWest = westAt(t); }
+      if (clearance <= 0 && hitWest === null) {
+        let lo = points.at(-1).t, hi = t;
+        for (let i = 0; i < 42; i++) {
+          const mid = (lo+hi)/2;
+          if (gap(mid) > 0) lo = mid;
+          else hi = mid;
+        }
+        hitWest = westAt(hi);
+        if (hi < t) points.push({t:hi, z:ground(hi)});
+      }
+      points.push({t, z:ground(t)});
+    }
+
+    let a = 0, ga = margin;
+    for (const b of cuts) {
+      if (a === b) continue;
+      const gb = gap(b);
+      // Inside one cell, gap(s) = ga + linear*s + quadratic*s² for
+      // s=(t-a)/(b-a). Only the xy term and curvature contribute to s².
+      const mid = (a+b)/2, i = Math.floor(x0 + dx*mid), j = Math.floor(6*mid);
+      const slope = k => fan[k][2 + j - fan[k][0]] / 100;
+      const quadratic = (bulge - 6*dx*(slope(i+1) - slope(i))) * (b-a)**2;
+      const linear = gb - ga - quadratic;
+      const s = -linear / (2*quadratic);
+      if (s > 0 && s < 1) {
+        const t = a + s*(b-a);
+        if (t > a && t < b) visit(t, gap(t));
+      }
+      visit(b, gb);
+      a = b;
+      ga = gb;
+    }
+    return {margin, hitWest, tip, relayTip, minimumWest, points};
+  }
+
+  globalThis.Course = Object.freeze({...globalThis.Course, path});
+  if (typeof module !== 'undefined') module.exports = {path};
+})(globalThis.SignalFan);
+
+</script>
+<script>
+// Trial 03. Fixed planar kit in metres. Capsule contact counts as a collision.
+(() => {
+  'use strict';
+  const radius = .04, pivot = 1, seatEdge = 1.38, tail = 3.30;
+  const lipEdge = 1.77, lipBase = 1.55;
+
+  function evaluate({tall, rear, left}) {
+    if (![tall, rear, left].every(value => typeof value === 'boolean')) {
+      throw new TypeError('Expected boolean tall, rear and left choices');
+    }
+    const x = rear ? 2.65 : 1.65;
+    const length = tall ? .95 : .50, extended = tall ? 2.50 : .50;
+    const build = {x, length, extended, fit:false, deploy:false, angle:0, margin:null};
+
+    // At hinge height the seat is the first limit to the left. During
+    // rotation the horizontal extent only shrinks, so neither limit recurs.
+    if (left && x - length - radius <= seatEdge) return {...build, reason:'seat'};
+    if (!left && x + length + radius >= tail) return {...build, reason:'tail'};
+    build.fit = true;
+
+    // Only the long mast under the lip can reach it. At the rear socket
+    // even the nearest corner is farther away than the swept radius.
+    const dx = lipEdge - x, dz = lipBase - pivot;
+    if (length + radius >= dz && dx >= 0) {
+      // Here the stowed rod points right. The lower right corner touches
+      // the shaft when dz*cos(angle) - dx*sin(angle) first equals radius.
+      const angle = Math.atan2(dz, dx) - Math.asin(radius / Math.hypot(dx, dz));
+      return {...build, reason:'canopy', angle};
+    }
+
+    // The short mast never extends. The only remaining telescopic build
+    // extends vertically at the rear, beyond the seat and canopy.
+    const {margin} = globalThis.Course.path(210, tall);
+    return {...build, deploy:true, angle:Math.PI / 2, reason:null, margin};
+  }
+
+  globalThis.Kit = Object.freeze({evaluate});
+  if (typeof module !== 'undefined') module.exports = globalThis.Kit;
+})();
+
+</script>
+<script>
+globalThis.Phrases = {
+  title:['Fold for flight','Startklar verstaut'],
+  trial:['Trial','Versuch'], reset:['Restart','Neustart'],
+  workshop:['Building table   /   Apollo 11','Bautisch   /   Apollo 11'],
+  mission:['Build a mast that packs flat, swings past the canopy and reaches the relay from stop B.',
+    'Baue einen Mast, der flach auf den Rover passt, am Dach vorbeischwenkt und von B aus das Relais erreicht.'],
+  view:['Rover · Side view','Rover · Seitenansicht'], visor:['Canopy','Dach'],
+  profile:['Line of sight','Sichtlinie'], roverB:['B · Rover','B · Rover'], relay:['Relay','Relais'],
+  axis:['294 m east · height exaggerated','294 m östlich · Höhe überhöht'],
+  viewKit:['Show rover','Zum Rover'], viewPath:['Show path','Zum Profil'],
+  stowed:['Folded','Verstaut'], raised:['Upright','Aufgerichtet'],
+  detail:['Packed length','Packlänge'], height:['Tip height','Masthöhe'],
+  ridge:['Minimum gap','Kleinster Abstand'],
+  parts:['Your build','Dein Entwurf'], log:['Test log','Protokoll'],
+  mast:['Mast · height when raised','Mast · Höhe aufgerichtet'],
+  short:['Fixed','Starr'], tall:['Telescopic','Teleskop'],
+  socket:['Hinge socket','Gelenkaufnahme'], front:['Midship','Mitte'], rear:['Rear','Heck'],
+  fold:['Fold toward','Klapprichtung'], left:['Cab','Kabine'], right:['Tail','Heck'],
+  pack:['Pack','Packen'], deploy:['Raise','Aufstellen'], call:['Call','Senden'],
+  ready:['Try this build or change a part. Will the folded mast fit between the seat and the rear edge?',
+    'Teste diesen Entwurf oder wechsle ein Teil. Passt der Mast liegend zwischen Sitz und Heck?'],
+  packed:['It fits flat. Will it clear the canopy through the whole turn?',
+    'Er passt liegend. Kommt er beim Aufrichten am Dach vorbei?'],
+  moving:['Raising the mast…','Der Mast schwenkt nach oben …'],
+  deployed:['Mast upright. Will a test pulse from B clear the ridge?',
+    'Der Mast steht. Kommt ein Testimpuls von B über den Kamm?'],
+  seat:['The mast overlaps the seat. Move the hinge or reverse the fold.',
+    'Der Mast ragt in den Sitz. Versetze das Gelenk oder klappe den Mast in die andere Richtung.'],
+  tail:['The mast sticks out beyond the rear edge. Try folding toward the cab.',
+    'Der Mast ragt über das Heck hinaus. Klappe ihn zur Kabine.'],
+  canopy:['The mast catches the canopy at {angle}°. Can you give it more room to turn?',
+    'Bei {angle}° stößt der Mast ans Dach. Wo hat er mehr Platz zum Schwenken?'],
+  blocked:['No reply at B. Minimum gap {gap}. The terrain blocks the path. Try a higher tip.',
+    'Keine Antwort bei B. Kleinster Abstand {gap}. Das Gelände blockiert den Weg. Versuche es mit mehr Höhe.'],
+  clear:['Reply from B! Minimum gap {gap}. Check the log. Would a shorter mast work at the same socket?',
+    'Antwort bei B! Kleinster Abstand {gap}. Schau ins Protokoll. Ginge es am selben Gelenk auch mit weniger Höhe?'],
+  check:['Check packing','Packmaß prüfen'], lift:['Raise mast','Mast aufrichten'], send:['Send test pulse','Testimpuls senden'],
+  again:['Back to assembly','Zurück zum Bauen'],
+  caption:['Gold marks your mast and hinge. The dashed line on the right is the packing limit.',
+    'Mast und Gelenk sind goldfarben. Die gestrichelte Linie rechts markiert die Packgrenze.'],
+  arc:['The arc traces the folded tip. The telescopic mast extends only after it stands upright.',
+    'Der Bogen zeigt die Bahn der Spitze. Der Teleskopmast fährt erst in senkrechter Stellung aus.'],
+  plot:['The gold bar marks the smallest gap. Terrain errors can change the result. The relay is 12 m north of the track.',
+    'Der goldene Balken markiert den kleinsten Abstand. Höhenfehler können das Ergebnis ändern. Das Relais liegt 12 m nördlich der Fahrspur.'],
+  method:['How the checks work','Wie die Prüfungen funktionieren'],
+  geometry:['This invented 2D kit uses a 3.30 m deck and a pivot 1 m above ground. Each mast has a 4 cm radius. Touching the seat, canopy or packing boundary fails a check. The telescopic mast swings through 90° before extending. The drawing shows idealised clearance, without loads or flexibility.',
+    'Der erfundene 2D-Bausatz hat ein 3,30 m langes Deck und ein Gelenk 1 m über dem Boden. Beide Masten haben 4 cm Radius. Schon eine Berührung mit Sitz, Dach oder Packgrenze zählt als Kollision. Der Teleskopmast schwenkt um 90° und fährt dann aus. Lasten und Verformung bleiben unberücksichtigt.'],
+  science:['For every build we place the hinge above B, 210 m west and 120 m north of Eagle. We use Trial 02’s straight sightline over the 2 m Moon Twin terrain grid. Only the antenna height changes. A positive gap triggers a simulated reply. The digits describe the calculation. Neither actual terrain accuracy nor radio reception follows from it.',
+    'Bei jedem Versuch steht das Gelenk über B, 210 m westlich und 120 m nördlich von Eagle. Wir verwenden die Sichtlinie aus Versuch 02 über dem 2-m-Geländeraster von Moon Twin. Nur die Antennenhöhe ändert sich. Ein positiver Abstand löst eine simulierte Antwort aus. Die Ziffern beschreiben die Rechnung. Die tatsächliche Höhengenauigkeit und der Funkempfang bleiben offen.'],
+  pad:["Gamepad · D-pad moves focus, bottom button selects, right stick scrolls. Right button closes a panel.",
+    "Gamepad · Steuerkreuz zur Auswahl, untere Taste zum Bestätigen, rechter Stick zum Scrollen. Rechte Taste schließt das Fenster."],
+  privacy:['Choose with touch or Tab and Enter. Restart or reload to clear this page’s test log. No accounts, uploads or saved visits.',
+    'Wähle per Touch oder mit Tab und Eingabe. Ein Neustart oder Neuladen löscht das Protokoll. Keine Konten, Übertragung oder gespeicherten Besuche.'],
+  source:['Read the terrain audit on GitHub ↗','Geländeprüfung auf GitHub lesen (Englisch) ↗'],
+  credit:['LROC stereo terrain · NASA/GSFC/Arizona State University','LROC-Stereogelände · NASA/GSFC/Arizona State University'],
+  simulation:['Practice model · Simulated replies','Übungsmodell · Simulierte Antworten'],
+  close:['Close','Schließen'], compare:['One result per build. Compare two rows that differ in just one part or setting.',
+    'Ein Ergebnis pro Entwurf. Vergleiche zwei Zeilen, die sich nur in einem Teil oder einer Einstellung unterscheiden.'],
+  mastCol:['Mast','Mast'], socketCol:['Socket','Gelenk'], foldCol:['Fold','Richtung'], result:['Result','Ergebnis'],
+  empty:['No completed tests yet.','Noch keine abgeschlossenen Tests.'],
+  seatLog:['Seat','Sitz'], tailLog:['Overhang','Überstand'], canopyLog:['Canopy','Dach'],
+  clearLog:['Clear','Frei'], blockedLog:['Blocked','Blockiert'],
+  other:['You are building in Trial 03. Open an earlier trial online in a new tab.',
+    'Du baust in Versuch 03. Öffne einen früheren Versuch online in einem neuen Tab.'],
+  versions:['Choose a trial','Versuch wählen']
+};
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const attr = (node, values) => {
+    for (const [k,v] of Object.entries(values)) node.setAttribute(k, v);
+  };
+  const names = {tall:['short','tall'], rear:['front','rear'], left:['right','left']};
+  const defaults = {tall:false, rear:false, left:false};
+  const log = new Map();
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let de = navigator.language.toLowerCase().startsWith('de');
+  let parts = {...defaults}, kit = Kit.evaluate(parts), state = 'ready', profile = false;
+  let animation, opener;
+  const tr = id => Phrases[id][+de];
+  const num = (x, digits=1) => x.toFixed(digits).replace('.', de ? ',' : '.');
+  const gap = value => (value > 0 ? '+' : '−') + num(Math.abs(value), 2) + ' m';
+  const tested = () => state === 'clear' || state === 'blocked';
+
+  // Keep the active control beside the diagram on small screens. Preserve
+  // reading order and keep the assembly controls available at every step.
+  const compact = matchMedia('(max-width:820px)');
+  const test = document.querySelector('.test');
+  const view = document.querySelector('.view');
+  function layout() {
+    const focus = test.contains(document.activeElement);
+    if (compact.matches) view.after(test);
+    else document.querySelector('.kit').append(test);
+    if (focus) $('run').focus({preventScroll:true});
+  }
+  layout();
+  compact.addEventListener('change',layout);
+
+  // 200 diagram units per metre. The hinge is 1 m above the baseline.
+  function pose(angle, length) {
+    const x = kit.x * 200, sign = parts.left ? -1 : 1;
+    const dy = -length * 200 * Math.sin(angle);
+    const top = Math.min(-92, 136 + dy - 50);
+    $('drawing').setAttribute('viewBox', [-76, top, 812, 403-top].join(' '));
+    $('frontHinge').setAttribute('visibility',parts.rear?'hidden':'visible');
+    $('rearHinge').setAttribute('visibility',parts.rear?'visible':'hidden');
+    $('hinge').setAttribute('transform', 'translate('+x+' 136)');
+    const degrees = angle * 180/Math.PI;
+    $('rod').setAttribute('transform', 'translate('+x+' 136) rotate('+(parts.left ? 180+degrees : -degrees)+')');
+    const end = length * 200;
+    $('shaft').setAttribute('d','M0 0H'+end);
+    $('core').setAttribute('d','M0 -3H'+end);
+    $('sleeves').setAttribute('d',parts.tall ? 'M25 0H'+end : '');
+    $('tip').setAttribute('cx',end);
+    const r = kit.length*200;
+    const arc = 'M'+(x+sign*r)+' 136 A'+r+' '+r+' 0 0 '+(+parts.left)+' '+x+' '+(136-r);
+    $('arc').setAttribute('d',state === 'ready' || !kit.fit ? '' : arc);
+    const hit = state === 'seat' || state === 'tail' || state === 'canopy';
+    $('collision').setAttribute('visibility',hit ? 'visible':'hidden');
+    $('obstacle').setAttribute('visibility',hit ? 'visible':'hidden');
+    if (hit) {
+      const [cx,cy,bx,by,w,h] = {
+        seat:[276,136,110,26,166,126], tail:[660,136,660,122,length*200+x-652,28],
+        canopy:[354,26,110,0,244,26]
+      }[state];
+      $('collision').setAttribute('transform','translate('+cx+' '+cy+')');
+      attr($('obstacle'),{x:bx,y:by,width:w,height:h});
+    }
+    $('mark1').style.fill = parts.rear ? '' : '#ffc263';
+    $('mark2').style.fill = parts.rear ? '#ffc263' : '';
+  }
+
+  // Both masts use the same height scale so the ridge stays put.
+  const tallTip = Course.path(210, true).tip;
+  function plot() {
+    const {tip, relayTip, points, minimumWest, margin} = Course.path(210, parts.tall);
+    const floor = Math.min(...points.map(p => p.z));
+    const ceiling = Math.max(tallTip, relayTip, ...points.map(p => p.z));
+    const x = t => 54+706*t, y = z => 387-(z-floor)*265/(ceiling-floor);
+    const t = (210-minimumWest)/294;
+    const beam = tip*(1-t) + relayTip*t;
+    const path = points.map(p => 'L'+x(p.t)+' '+y(p.z)).join(' ');
+    $('terrain').setAttribute('d','M54 410 '+path+' V410 Z');
+    $('towers').setAttribute('d','M54 '+y(points[0].z)+'V'+y(tip)+' M760 '+y(points.at(-1).z)+'V'+y(relayTip));
+    attr($('beam'),{d:'M54 '+y(tip)+' L760 '+y(relayTip), stroke:margin>0?'#86edcc':'#ff9e7c',
+      'stroke-dasharray':margin>0?'none':'10 5'});
+    $('gap').setAttribute('d','M'+x(t)+' '+y(beam)+'V'+y(beam-margin));
+    attr($('point'),{cx:x(t),cy:y(beam)});
+    $('gapLabel').textContent = tr('ridge')+'  '+gap(margin);
+  }
+
+  function render() {
+    for (const [key, ids] of Object.entries(names)) {
+      ids.forEach((id,i) => $(id).setAttribute('aria-pressed',String(i===+parts[key])));
+    }
+    const up = tested() || state === 'deployed';
+    if (state !== 'moving') pose(up || state==='canopy' ? kit.angle : 0, up ? kit.extended : kit.length);
+    $('profile').toggleAttribute('hidden',!profile);
+    $('drawing').toggleAttribute('hidden',profile);
+    $('swap').hidden = !tested();
+    $('swap').textContent = tr(profile?'viewKit':'viewPath');
+    $('caption').textContent = tr(profile?'plot':state==='ready'||!kit.fit?'caption':'arc');
+    $('viewTitle').textContent = tr(profile?'profile':'view');
+    $('readout').textContent = profile ? tr(state+'Log') : up
+      ? tr('height')+' '+num(1+kit.extended)+' m' : tr('detail')+' '+num(kit.length,2)+' m';
+    if (profile) plot();
+    const done = {ready:0, seat:0, tail:0, packed:1, moving:1, canopy:1, deployed:2, blocked:2, clear:3}[state];
+    const action = {ready:'check', packed:'lift', moving:'moving', deployed:'send'}[state];
+    [...$('steps').children].forEach((el,i) => {
+      el.className = i<done ? 'pass' : i===done ? (action?'next':'fail') : '';
+    });
+    $('run').dataset.state = state;
+    $('run').setAttribute('aria-disabled',String(state==='moving'));
+    $('run').textContent = tr(action || 'again');
+    $('status').textContent = tr(state).replace('{gap}',tested()?gap(kit.margin):'')
+      .replace('{angle}',num(kit.angle*180/Math.PI));
+    $('count').textContent = log.size;
+  }
+
+  function finish(outcome) {
+    state = outcome;
+    profile = tested();
+    if (tested() || ['seat','tail','canopy'].includes(state)) {
+      const id = Object.keys(names).map(k => +parts[k]).join('');
+      log.set(id,{...parts, outcome, margin:kit.margin});
+      if ($('log').open && !$('book').hidden) renderLog();
+    }
+    render();
+  }
+
+  function assemble() {
+    cancelAnimationFrame(animation);
+    kit = Kit.evaluate(parts);
+    finish('ready');
+  }
+
+  function lift() {
+    const result = kit.deploy ? 'deployed' : 'canopy';
+    if (motion.matches) return finish(result);
+    finish('moving');
+    const start = performance.now(), extend = kit.deploy && parts.tall;
+    const ease = t => (1-Math.cos(Math.PI*Math.min(1,Math.max(0,t))))/2;
+    function frame(t) {
+      const ms = t - start;
+      if (motion.matches || ms >= (extend ? 1300 : 780)) return finish(result);
+      const length = kit.length + (extend ? ease((ms-780)/520)*(kit.extended-kit.length) : 0);
+      pose(kit.angle*ease(ms/780),length);
+      animation = requestAnimationFrame(frame);
+    }
+    animation = requestAnimationFrame(frame);
+  }
+
+  $('run').onclick = () => {
+    switch (state) {
+      case 'ready': finish(kit.fit ? 'packed' : kit.reason); break;
+      case 'packed': lift(); break;
+      case 'moving': return;
+      case 'deployed': finish(kit.margin>0?'clear':'blocked'); break;
+      default: assemble();
+    }
+    if (compact.matches) {
+      const top = view.getBoundingClientRect().top;
+      const bottom = test.getBoundingClientRect().bottom;
+      if (top < 0 && bottom-top <= innerHeight) view.scrollIntoView({block:'start'});
+      else if (bottom > innerHeight) test.scrollIntoView({block:'nearest'});
+    }
+  };
+  for (const [key,ids] of Object.entries(names)) ids.forEach((id,i) => {
+    $(id).onclick = () => {
+      if (parts[key] === !!i) return;
+      parts[key] = !!i;
+      assemble();
+    };
+  });
+  $('swap').onclick = () => { profile = !profile; render(); };
+  $('reset').onclick = () => {
+    parts = {...defaults};
+    log.clear();
+    $('rows').replaceChildren();
+    assemble();
+  };
+
+  function renderLog() {
+    $('empty').hidden = log.size > 0;
+    $('rows').replaceChildren();
+    for (const entry of log.values()) {
+      const row = $('rows').insertRow();
+      for (const [key, ids] of Object.entries(names)) row.insertCell().textContent = tr(ids[+entry[key]]);
+      const result = row.insertCell();
+      result.textContent = tr(entry.outcome+'Log')+(entry.margin==null ? '' : ' '+gap(entry.margin));
+      if (entry.outcome==='clear') result.className='success';
+    }
+  }
+
+  function show(button) {
+    opener = button;
+    const history = button.id === 'history';
+    $('dialogTitle').textContent = tr(history?'log':'versions');
+    $('book').hidden = !history;
+    $('archive').hidden = history;
+    if (history) renderLog();
+    $('log').showModal();
+    $('log').scrollTop = 0;
+    $('close').focus();
+  }
+  for (const id of ['history','versions']) $(id).onclick = () => show($(id));
+  $('close').onclick = () => $('log').close();
+  $('log').onclose = () => opener.focus();
+
+  function translate() {
+    document.documentElement.lang = de ? 'de' : 'en';
+    document.title = tr('title')+' · Moon Commons';
+    $('language').textContent = de ? 'EN' : 'DE';
+    $('language').lang = de ? 'en' : 'de';
+    $('language').setAttribute('aria-label',de ? 'English' : 'Deutsch');
+    $('versions').setAttribute('aria-label',tr('versions')+' · '+tr('trial')+' 03');
+    for (const id of ['reset','close']) $(id).setAttribute('aria-label',tr(id));
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = tr(el.dataset.t); });
+    $('shortLen').textContent = num(1.5)+' m';
+    $('tallLen').textContent = num(3.5)+' m';
+    $('spanLabel').textContent = num(3.3,2)+' m';
+    render();
+  }
+  $('language').onclick = () => { de = !de; translate(); };
+  translate();
+})();
+
+</script>
+<script>
+// Treat the D-pad like forward/backward Tab. Only operate local controls.
+(() => {
+  'use strict';
+  const dialog = document.getElementById('log');
+  const hint = document.getElementById('padHint');
+  const forget = () => { armed = false; };
+  let armed = false, index, id, inDialog = false, last;
+  addEventListener('blur', forget);
+  addEventListener('gamepaddisconnected', forget);
+  document.addEventListener('visibilitychange', forget);
+
+  function move(direction) {
+    const controls = [...document.querySelectorAll('button, summary')]
+      .filter(el => el.getClientRects().length && !dialog.contains(el));
+    const i = controls.indexOf(document.activeElement);
+    const target = i < 0 ? document.getElementById('short')
+      : controls[(i+direction+controls.length) % controls.length];
+    target.focus();
+  }
+
+  function tick(time) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(100,time-(last ?? time))/1000;
+    last = time;
+    if (document.hidden || !document.hasFocus()) return;
+    let pad;
+    try { pad = Array.from(navigator.getGamepads?.() || []).find(p => p?.mapping==='standard'); }
+    catch { /* No gamepad access. Touch and keyboard remain available. */ }
+    if (!pad) {
+      if (!hint.hidden) hint.hidden = true;
+      armed = false;
+      return;
+    }
+    if (hint.hidden) hint.hidden = false;
+    if (index!==pad.index || id!==pad.id || inDialog!==dialog.open) {
+      index = pad.index;
+      id = pad.id;
+      inDialog = dialog.open;
+      armed = false;
+    }
+    const pressed = i => pad.buttons[i]?.pressed;
+    const button = [0,1,12,13,14,15].find(pressed);
+    const scroll = Math.abs(pad.axes[3]) > .35 ? pad.axes[3] : 0;
+    if (!armed) {
+      armed = !scroll && button===undefined;
+      return;
+    }
+    if (button!==undefined) {
+      armed = false;
+      if (dialog.open) {
+        if (button===0 || button===1) dialog.close();
+      } else if (button===0) {
+        const focus = document.activeElement;
+        if (focus.matches('button, summary')) focus.click();
+        else move(1);
+      } else if (button>=12) {
+        move(button===12 || button===14 ? -1 : 1);
+      }
+    } else if (scroll) {
+      (dialog.open ? dialog : window).scrollBy(0,scroll*420*dt);
+    }
+  }
+
+  if (navigator.getGamepads) requestAnimationFrame(tick);
+})();
+
+</script>
+</body>
+</html>
