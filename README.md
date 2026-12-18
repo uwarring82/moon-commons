@@ -64,6 +64,7 @@ Moon Twin already has [global lunar relief](https://github.com/uwarring82/moon-t
 1. [What survives a visit?](docs/visits.md) Follow two crews through closing time, a return from home and a pickup. Test ownership and the return pass.
 2. [Which project owns what?](docs/layers.md) Trace a rover from a phone, keyboard or gamepad to a saved place and a museum label. Explore shared controls with [Game Labs](https://github.com/uwarring82/game-labs).
 3. [Join the discussion](https://github.com/uwarring82/moon-commons/issues). Try changing one rule in the story above. What happens to the second crew?
+4. [What is settled?](docs/decisions.md) See which rules are proposed, tested on paper or agreed, and which choices are still open. The [glossary](docs/glossary.md) explains the terms.
 
 **Status** · Public design discussion. There is no playable client, live world or visitor database here. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
 

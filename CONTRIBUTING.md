@@ -1,6 +1,6 @@
 # Help shape Moon Commons
 
-[About the project](README.md) · [Contributions through play](docs/contributions.md) · [Open issues](https://github.com/uwarring82/moon-commons/issues)
+[About the project](README.md) · [Contributions through play](docs/contributions.md) · [What is settled?](docs/decisions.md) · [Glossary](docs/glossary.md) · [Open issues](https://github.com/uwarring82/moon-commons/issues)
 
 Moon Commons is in design. You can contribute now by describing something you would like to do, trying a paper exercise, checking evidence or improving a page. No programming experience is needed. There is no game to install yet.
 
@@ -42,4 +42,4 @@ Maintainers can use these questions in review. Contributors can answer the ones 
 - Does a returning crew still have its possessions, location, privacy and credit?
 - Can someone repeat the example and tell which parts are observed, simulated or assumed?
 
-Keep the outcome with the issue or pull request. Explain what changed, what needs another test or why an idea was set aside. Feedback on the decision is welcome. Treat the person who found the problem with the same respect as the person who solved it.
+Keep the outcome with the issue or pull request, and update its row in the [decision log](docs/decisions.md). Explain what changed, what needs another test or why an idea was set aside. Feedback on the decision is welcome. Treat the person who found the problem with the same respect as the person who solved it.

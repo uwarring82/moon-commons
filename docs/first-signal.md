@@ -17,7 +17,34 @@ Open the browser directly into a small lunar test area near Apollo 11. Label the
 
 Build the course so both solutions can be discovered. Test the line between antenna tips against the same terrain the visitor sees. Explain that this exercise models a clear path between two radios. A clear path alone cannot establish that real equipment would connect.
 
+Browsers stay silent until the visitor interacts with the page. Let the first action, fitting the mast, unlock sound. Never wait for a sound to confirm a result.
+
 Keep all essential feedback readable with sound and vibration off. Provide equivalent controls for touch, keyboard and gamepad. Show a short build identifier, **What's new** and **Known issues**. Keep earlier milestones available for comparison with separate practice saves. Visitors should be able to try a change that they suggested.
+
+## A candidate course on measured ground
+
+**Proposed, [D-10](decisions.md).** The course need not be invented. Moon Twin's [close Apollo 11 survey](https://github.com/uwarring82/moon-twin/blob/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/docs/terrain.md) covers 512 m around Eagle at 2 m spacing, and it contains a rise that does what this page asks for.
+
+About 250 m west-north-west of Eagle, the survey's western edge cuts through a crater. Its floor lies at least 8 m below the landing point, and the lowest ground may be outside the survey. Its eastern rim crests 182 m west and 120 m north of Eagle, 2.7 m above the landing point. Put the simulated relay 84 m east and 132 m north of Eagle, 156 m from the lander, with its tip 3 m above the ground. A rover that drives west from the crest descends the inner wall at about 9° and loses the relay behind the rim.
+
+| Park this far west of Eagle, 120 m north | Ground height | Mast lowered, tip at 1.5 m | Mast raised, tip at 3.5 m |
+| --- | --- | --- | --- |
+| 180 m, on the crest | +2.7 m | Clear by 1.5 m | Clear by 2.4 m |
+| 196 m | +1.9 m | Clear by 0.5 m | Clear by 2.2 m |
+| 212 m | +0.1 m | Blocked by 1.1 m | Clear by 0.7 m |
+| 220 m | −0.9 m | Blocked by 2.0 m | Blocked by 0.3 m |
+| 236 m | −3.9 m | Blocked by 4.5 m | Blocked by 2.8 m |
+
+The three outcomes this page wants sit within 56 m of driving. Near the crest the link works either way. Part of the way down, raising the mast restores it. Further down, only driving back up will do.
+
+Each figure is the least height of the straight path between the two tips above the measured ground, with the Moon's curvature included. [Reproduce the table](checks/first-signal-course.py) from the pinned grid. Moving the relay 12 m in any direction leaves every outcome in the table unchanged, and the three narrowest figures move by 0.1 m.
+
+What this does and does not establish:
+
+- The ground is **measured**. The relay, both mast heights and the rover are **game assumptions**. If this course is adopted, label each accordingly. The line above that calls the whole practice course simulated would then change.
+- A margin under a metre is small beside the uncertainty of a stereo survey. Check the two narrow cases against the [survey's confidence map](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11) before relying on them, or choose mast heights that widen them.
+- The straight path passes 129 m from Eagle at its closest. In Moon Twin's [site plan](https://uwarring82.github.io/moon-twin/docs/apollo11-site.html) every mapped piece of equipment, route and photograph station lies within 60 m of the lander. Agree a keep-clear radius before fixing the course.
+- The crater has no name in the survey. Do not invent one for the exhibit without saying so.
 
 ## Let visitors try every milestone
 

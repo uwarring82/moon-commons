@@ -23,7 +23,7 @@ The original builder can open the repair history months later. The person who pa
 
 Show **Earth and Moon side by side** at the start of each shift. Keep three entries in the daily log.
 
-- **The sky.** Choose a dated satellite scan in [Live Earth](https://uwarring82.github.io/earth-phases/live.html), then follow the comparison to Moon Twin. The Earth panel shows a CIRA/NOAA GeoColor observation from Earth orbit. The lunar panel models the view back towards Earth from Apollo 11 at the same UTC instant. Which part of Earth is lit? Could you see Earth at all from the Chang’e 4 site? Come back tomorrow and compare both days.
+- **The sky.** Choose a dated satellite scan in [Live Earth](https://uwarring82.github.io/earth-phases/live.html), then follow the comparison to Moon Twin. The Earth panel shows a CIRA/NOAA GeoColor observation from Earth orbit. The lunar panel models the view back towards Earth from Apollo 11 at the same UTC instant. Which part of Earth is lit? Could you see Earth at all from the Chang’e 4 site? Let visitors predict the answer, then give it: never. The site lies about 135° from the point on the Moon that faces Earth, far more than the Moon's libration of about 8° can bring into view. Come back tomorrow and compare both days.
 - **Real missions.** Review [new arrivals, departures and corrections](world-updates.md). Compare an earlier forecast with the latest reported event. If the sources are overdue, say when the board was last checked.
 - **The crews.** Show what people actually changed in the game since the last visit. Follow a spare from the workshop, see which cargo has arrived and look for the reply from the ridge. Offer one task that can be finished now and one that needs another crew.
 
@@ -40,6 +40,22 @@ The [Earth Phases comparison](https://github.com/uwarring82/earth-phases/blob/ba
 | Observation time | The moment an image was captured or a comparison was calculated. Looking back at yesterday leaves today's stock and visitors alone. |
 
 Use the fast option for a visitor's starter expedition. Permit shared contributions only when that expedition has joined the current world. Show **Preview** over any future view of a shared shipment. Confirm arrival once, on the shared schedule.
+
+### What keeps running while you are away?
+
+The table collects what the pages already say about each kind of state. Two rows are open. Filling them is a [decision](decisions.md), since the walk-back rule in the [flight plan](flight.md) only bites if driving costs time or charge.
+
+| State | Clock | While its owner is offline | Stated in |
+| --- | --- | --- | --- |
+| Position and orientation of an astronaut, rover or build | None. It changes only through a confirmed action. | Stays put. | [Visits](visits.md) |
+| Suit reserves | Personal, paused | Kept at the last confirmed value. | [Visits](visits.md) |
+| Mast power | Shared | Can run down. The mast stays in place. | [Visits](visits.md) |
+| Sunlight, earthlight and radio paths | Shared | Move on. Recheck them on return. | [Visits](visits.md), [flight](flight.md) |
+| Stock, shipments and deliveries | Shared | Continue on the shared schedule. | This page |
+| Character age | Shared calendar | Advances. | This page |
+| Outbound flight | Personal | In real time it continues and waits at the next decision. The visitor sees the elapsed time on return. | [Flight](flight.md) |
+| Rover charge | Open, D-06 | Open | [Flight](flight.md) asks the visitor to check it and says no more. |
+| Surface driving, including long trips on the route map | Open, D-07 | Open | [Layers](layers.md) |
 
 ## Growing up with the Moon
 

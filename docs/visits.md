@@ -1,8 +1,8 @@
 # What survives a visit?
 
-[Moon Commons](../README.md) · Design discussion
+[Moon Commons](../README.md) · Design discussion · [What is settled?](decisions.md) · [Glossary](glossary.md)
 
-**Agreed direction.** Every visit leaves a record. The astronaut, rover and individual builds stay where the visitor left them until collected. Others can inspect them and build nearby. Moving a rover requires ownership or an explicit loan. The browser kit is open to everyone, with a matching physical kit as an option at the museum.
+**Current direction.** Every visit leaves a record. The astronaut, rover and individual builds stay where the visitor left them until collected. Others can inspect them and build nearby. Moving a rover requires ownership or an explicit loan. The browser kit is open to everyone, with a matching physical kit as an option at the museum.
 
 The rules below are proposals. Try the story with two people, a paper map and a few bricks before choosing software.
 
@@ -14,9 +14,9 @@ The rules below are proposals. Try the story with two people, a paper map and a 
 | After the [accelerated flight](flight.md) | A finds the delivered rover, drives east, deploys the mast and walks uphill. | Three objects have separate identities and positions. The rover faces east, the astronaut stands uphill and the powered mast broadcasts **Shelter needed**. |
 | Closing time | The kiosk clears. The last browser tab closes. | The visit ends. The rover stays parked. An offline marker preserves the astronaut's last pose and suit reserves at the ridge. |
 | Saturday, at home | Crew B follows the signal, inspects the rover and builds a shelter beside the mast. | A second visit adds a shelter owned by B and a **Shelter ready** reply. A's three objects stay put. |
-| Sunday, on a phone | A uses the pass to resume, looks at the shelter and packs up the rover and astronaut separately. | A third visit records two pickups. The mast and shelter remain, and the gallery can explain what changed. |
+| The following Friday, on a phone | A uses the pass to resume, looks at the shelter and packs up the rover and astronaut separately. | A third visit records two pickups. The mast and shelter remain, and the gallery can explain what changed. |
 
-Two weeks later, someone should be able to follow the same route even if neither builder is online. A mast can run out of power and remain in place. A saved avatar marks a paused excursion. It makes no claim that a person could live outside in a suit for weeks. On return, recheck daylight, radio coverage and the walk back before resuming.
+Two weeks later, someone should be able to follow the same route even if neither builder is online. A mast can run out of power and remain in place. A saved avatar marks a paused excursion. It makes no claim that a person could live outside in a suit for weeks. On return, recheck daylight, radio coverage and the walk back before resuming. A week moves the Sun about 85° across the lunar sky, so a Friday in daylight can be followed by a Friday at night. [How the game handles night is still open](decisions.md).
 
 ## A return ticket for the Moon
 
