@@ -48,14 +48,14 @@ Run the [check](checks/first-signal-course.py) with Python 3 and NumPy from the 
 python3 docs/checks/first-signal-course.py ../moon-twin/data/terrain/apollo11-relief.i16
 ```
 
-Clearance is the smallest sampled height of the line between antenna tips above the terrain. The script samples about every metre, interpolates the grid bilinearly and accounts for lunar curvature. Check the outcomes against the actual rendered surface before adopting the course. Moon Twin draws triangles between posts.
+Clearance is the smallest sampled height of the line between antenna tips above the terrain. The script samples about every metre, interpolates the grid bilinearly and accounts for lunar curvature. The [terrain audit](course-validation.md) compares these samples with continuous bilinear terrain and the triangles in the pinned Moon Twin base mesh. All guided signs agree, with four discrepancies near grazing elsewhere on the track.
 
 - Moving the relay 12 m in each of 24 directions, 15° apart, preserved every outcome in the table. All sub-metre margins changed by less than 0.1 m.
 - Separately, with the relay fixed, sampling ±2 m in both axes at 0.5 m spacing gave the intended outcomes at all 81 positions around each guided stop.
 
 ### Limits of the evidence
 
-- The original five rows had three sub-metre margins (196 m lowered, 212 m raised, 220 m raised). Both values at the new 210 m stop also fall below one metre. The [LROC survey](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11) reports 0.77 m [relative vertical precision at 90% confidence](https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_NAC_DTMS). That statistic applies to relative heights. The uncertainty of the minimum clearance along each path remains unknown. Check the [confidence map](https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_CONF) at the endpoints and intervening terrain before making claims about the actual site.
+- The original five rows had three sub-metre margins (196 m lowered, 212 m raised, 220 m raised). Both values at the new 210 m stop also fall below one metre. The [LROC survey](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11) reports 0.77 m [relative vertical precision at 90% confidence](https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_NAC_DTMS). That statistic applies to relative heights. The uncertainty of the minimum clearance along each path remains unknown. The [confidence audit](confidence.md) found successful local stereo correlations at the endpoints and nominal bilinear minima, plus suspicious pixels along each ray. A [coherent change to the ridge](course-validation.md) can reverse the high-mast result at B.
 - In plan view the nearest nominal ray passes 128.05 m from Eagle. The rover track stays at least 216.33 m away. All equipment, routes and photograph stations in [Moon Twin's pinned site plan](https://github.com/uwarring82/moon-twin/blob/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/data/sites/apollo11/site.json) lie within about 60 m. This checks separation from mapped features only. Agree a keep-clear radius before fixing the course.
 - The crater has no name in the survey. Do not invent one for the exhibit without saying so.
 

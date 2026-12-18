@@ -6,7 +6,7 @@
 
 Use touch or a keyboard. No installation or account is needed. This single-player trial resets when you reload.
 
-[Controls and offline version](first-signal/README.md) · [Terrain and model checks](first-signal/MODEL.md)
+[Controls and offline version](first-signal/README.md) · [Original model](first-signal/MODEL.md) · [Terrain validation and limits](docs/course-validation.md)
 
 ## The shared Moon we are designing
 

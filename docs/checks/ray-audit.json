@@ -1,0 +1,564 @@
+{
+  "moon_twin_revision": "fe359da06f908c9222ec32c2ecd5d74619ecaa5b",
+  "grid_sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+  "en_origin": "Eagle, east and north in metres",
+  "relay_tip_m": 3.0,
+  "stress": {
+    "registration": "Common endpoint shifts on each axis from -2 to +2 m every 0.5 m",
+    "ridge": "Change all posts by -1 or +1 m times exp(-0.5*((east_m+180)/8)^2)",
+    "interpretation": "Deterministic scenarios. Recompute both antenna elevations each time."
+  },
+  "paths": [
+    {
+      "stop": "A",
+      "tip_m": 1.5,
+      "rover_en_m": [
+        -180,
+        120.0
+      ],
+      "relay_en_m": [
+        84.0,
+        132.0
+      ],
+      "methods": {
+        "sampled": {
+          "clearance_m": 1.50375,
+          "minimum_en_m": [
+            -179.0,
+            120.045455
+          ],
+          "first_hit_en_m": null
+        },
+        "bilinear": {
+          "clearance_m": 1.5,
+          "minimum_en_m": [
+            -180.0,
+            120.0
+          ],
+          "first_hit_en_m": null
+        },
+        "SW-NE": {
+          "clearance_m": 1.5,
+          "minimum_en_m": [
+            -180.0,
+            120.0
+          ],
+          "first_hit_en_m": null
+        },
+        "NW-SE": {
+          "clearance_m": 1.5,
+          "minimum_en_m": [
+            -180.0,
+            120.0
+          ],
+          "first_hit_en_m": null
+        },
+        "moon-twin": {
+          "clearance_m": 1.5,
+          "minimum_en_m": [
+            -180,
+            120
+          ],
+          "first_hit_en_m": null
+        }
+      },
+      "bilinear_stress": {
+        "registration_min_max_m": [
+          1.466367,
+          1.5
+        ],
+        "ridge_minus_plus_m": [
+          0.968665,
+          1.5
+        ]
+      }
+    },
+    {
+      "stop": "A",
+      "tip_m": 3.5,
+      "rover_en_m": [
+        -180,
+        120.0
+      ],
+      "relay_en_m": [
+        84.0,
+        132.0
+      ],
+      "methods": {
+        "sampled": {
+          "clearance_m": 2.392142,
+          "minimum_en_m": [
+            34.0,
+            129.727273
+          ],
+          "first_hit_en_m": null
+        },
+        "bilinear": {
+          "clearance_m": 2.392142,
+          "minimum_en_m": [
+            34.0,
+            129.727273
+          ],
+          "first_hit_en_m": null
+        },
+        "SW-NE": {
+          "clearance_m": 2.392142,
+          "minimum_en_m": [
+            34.0,
+            129.727273
+          ],
+          "first_hit_en_m": null
+        },
+        "NW-SE": {
+          "clearance_m": 2.391709,
+          "minimum_en_m": [
+            34.26087,
+            129.73913
+          ],
+          "first_hit_en_m": null
+        },
+        "moon-twin": {
+          "clearance_m": 2.392142,
+          "minimum_en_m": [
+            34,
+            129.727273
+          ],
+          "first_hit_en_m": null
+        }
+      },
+      "bilinear_stress": {
+        "registration_min_max_m": [
+          2.253336,
+          2.498875
+        ],
+        "ridge_minus_plus_m": [
+          2.202748,
+          2.578851
+        ]
+      }
+    },
+    {
+      "stop": "B",
+      "tip_m": 1.5,
+      "rover_en_m": [
+        -210,
+        120.0
+      ],
+      "relay_en_m": [
+        84.0,
+        132.0
+      ],
+      "methods": {
+        "sampled": {
+          "clearance_m": -0.916365,
+          "minimum_en_m": [
+            -180.0,
+            121.22449
+          ],
+          "first_hit_en_m": [
+            -196.398589,
+            120.55516
+          ]
+        },
+        "bilinear": {
+          "clearance_m": -0.916365,
+          "minimum_en_m": [
+            -180.0,
+            121.22449
+          ],
+          "first_hit_en_m": [
+            -196.398341,
+            120.55517
+          ]
+        },
+        "SW-NE": {
+          "clearance_m": -0.916365,
+          "minimum_en_m": [
+            -180.0,
+            121.22449
+          ],
+          "first_hit_en_m": [
+            -196.404036,
+            120.554937
+          ]
+        },
+        "NW-SE": {
+          "clearance_m": -0.916365,
+          "minimum_en_m": [
+            -180.0,
+            121.22449
+          ],
+          "first_hit_en_m": [
+            -196.384246,
+            120.555745
+          ]
+        },
+        "moon-twin": {
+          "clearance_m": -0.916364,
+          "minimum_en_m": [
+            -180,
+            121.22449
+          ],
+          "first_hit_en_m": [
+            -196.404031,
+            120.554938
+          ]
+        }
+      },
+      "bilinear_stress": {
+        "registration_min_max_m": [
+          -1.175274,
+          -0.633099
+        ],
+        "ridge_minus_plus_m": [
+          -0.384936,
+          -1.915571
+        ]
+      }
+    },
+    {
+      "stop": "B",
+      "tip_m": 3.5,
+      "rover_en_m": [
+        -210,
+        120.0
+      ],
+      "relay_en_m": [
+        84.0,
+        132.0
+      ],
+      "methods": {
+        "sampled": {
+          "clearance_m": 0.879148,
+          "minimum_en_m": [
+            -178.0,
+            121.306122
+          ],
+          "first_hit_en_m": null
+        },
+        "bilinear": {
+          "clearance_m": 0.879148,
+          "minimum_en_m": [
+            -178.0,
+            121.306122
+          ],
+          "first_hit_en_m": null
+        },
+        "SW-NE": {
+          "clearance_m": 0.874865,
+          "minimum_en_m": [
+            -178.723404,
+            121.276596
+          ],
+          "first_hit_en_m": null
+        },
+        "NW-SE": {
+          "clearance_m": 0.879148,
+          "minimum_en_m": [
+            -178.0,
+            121.306122
+          ],
+          "first_hit_en_m": null
+        },
+        "moon-twin": {
+          "clearance_m": 0.87597,
+          "minimum_en_m": [
+            -178.536842,
+            121.284211
+          ],
+          "first_hit_en_m": null
+        }
+      },
+      "bilinear_stress": {
+        "registration_min_max_m": [
+          0.601873,
+          1.176424
+        ],
+        "ridge_minus_plus_m": [
+          1.315744,
+          -0.119653
+        ]
+      }
+    },
+    {
+      "stop": "C",
+      "tip_m": 1.5,
+      "rover_en_m": [
+        -236,
+        120.0
+      ],
+      "relay_en_m": [
+        84.0,
+        132.0
+      ],
+      "methods": {
+        "sampled": {
+          "clearance_m": -4.480891,
+          "minimum_en_m": [
+            -184.0,
+            121.95
+          ],
+          "first_hit_en_m": [
+            -228.577658,
+            120.278338
+          ]
+        },
+        "bilinear": {
+          "clearance_m": -4.480891,
+          "minimum_en_m": [
+            -184.0,
+            121.95
+          ],
+          "first_hit_en_m": [
+            -228.577525,
+            120.278343
+          ]
+        },
+        "SW-NE": {
+          "clearance_m": -4.480891,
+          "minimum_en_m": [
+            -184.0,
+            121.95
+          ],
+          "first_hit_en_m": [
+            -228.579891,
+            120.278254
+          ]
+        },
+        "NW-SE": {
+          "clearance_m": -4.481067,
+          "minimum_en_m": [
+            -183.951807,
+            121.951807
+          ],
+          "first_hit_en_m": [
+            -228.571689,
+            120.278562
+          ]
+        },
+        "moon-twin": {
+          "clearance_m": -4.480891,
+          "minimum_en_m": [
+            -184,
+            121.95
+          ],
+          "first_hit_en_m": [
+            -228.579889,
+            120.278254
+          ]
+        }
+      },
+      "bilinear_stress": {
+        "registration_min_max_m": [
+          -4.798765,
+          -4.117016
+        ],
+        "ridge_minus_plus_m": [
+          -3.808361,
+          -5.456011
+        ]
+      }
+    },
+    {
+      "stop": "C",
+      "tip_m": 3.5,
+      "rover_en_m": [
+        -236,
+        120.0
+      ],
+      "relay_en_m": [
+        84.0,
+        132.0
+      ],
+      "methods": {
+        "sampled": {
+          "clearance_m": -2.815702,
+          "minimum_en_m": [
+            -182.0,
+            122.025
+          ],
+          "first_hit_en_m": [
+            -215.217762,
+            120.779334
+          ]
+        },
+        "bilinear": {
+          "clearance_m": -2.815702,
+          "minimum_en_m": [
+            -182.0,
+            122.025
+          ],
+          "first_hit_en_m": [
+            -215.218184,
+            120.779318
+          ]
+        },
+        "SW-NE": {
+          "clearance_m": -2.815702,
+          "minimum_en_m": [
+            -182.0,
+            122.025
+          ],
+          "first_hit_en_m": [
+            -215.158344,
+            120.781562
+          ]
+        },
+        "NW-SE": {
+          "clearance_m": -2.815702,
+          "minimum_en_m": [
+            -182.0,
+            122.025
+          ],
+          "first_hit_en_m": [
+            -215.256408,
+            120.777885
+          ]
+        },
+        "moon-twin": {
+          "clearance_m": -2.815702,
+          "minimum_en_m": [
+            -182,
+            122.025
+          ],
+          "first_hit_en_m": [
+            -215.15834,
+            120.781562
+          ]
+        }
+      },
+      "bilinear_stress": {
+        "registration_min_max_m": [
+          -3.148011,
+          -2.44539
+        ],
+        "ridge_minus_plus_m": [
+          -2.179661,
+          -3.806011
+        ]
+      }
+    }
+  ],
+  "scan_180_to_236_west_step_0.01_m": {
+    "sampled": [
+      {
+        "tip_m": 1.5,
+        "sign_change_brackets_west_m": [
+          [
+            201.5,
+            201.51
+          ]
+        ],
+        "different_from_sampled_count": 0,
+        "max_abs_delta_from_sampled_m": 0.0
+      },
+      {
+        "tip_m": 3.5,
+        "sign_change_brackets_west_m": [
+          [
+            217.62,
+            217.63
+          ]
+        ],
+        "different_from_sampled_count": 0,
+        "max_abs_delta_from_sampled_m": 0.0
+      }
+    ],
+    "bilinear": [
+      {
+        "tip_m": 1.5,
+        "sign_change_brackets_west_m": [
+          [
+            201.47,
+            201.48
+          ]
+        ],
+        "different_from_sampled_count": 3,
+        "max_abs_delta_from_sampled_m": 0.00375
+      },
+      {
+        "tip_m": 3.5,
+        "sign_change_brackets_west_m": [
+          [
+            217.61,
+            217.62
+          ]
+        ],
+        "different_from_sampled_count": 1,
+        "max_abs_delta_from_sampled_m": 0.00246
+      }
+    ],
+    "SW-NE": [
+      {
+        "tip_m": 1.5,
+        "sign_change_brackets_west_m": [
+          [
+            201.47,
+            201.48
+          ]
+        ],
+        "different_from_sampled_count": 3,
+        "max_abs_delta_from_sampled_m": 0.004539
+      },
+      {
+        "tip_m": 3.5,
+        "sign_change_brackets_west_m": [
+          [
+            217.61,
+            217.62
+          ]
+        ],
+        "different_from_sampled_count": 1,
+        "max_abs_delta_from_sampled_m": 0.004908
+      }
+    ],
+    "NW-SE": [
+      {
+        "tip_m": 1.5,
+        "sign_change_brackets_west_m": [
+          [
+            201.47,
+            201.48
+          ]
+        ],
+        "different_from_sampled_count": 3,
+        "max_abs_delta_from_sampled_m": 0.00375
+      },
+      {
+        "tip_m": 3.5,
+        "sign_change_brackets_west_m": [
+          [
+            217.61,
+            217.62
+          ]
+        ],
+        "different_from_sampled_count": 1,
+        "max_abs_delta_from_sampled_m": 0.00246
+      }
+    ],
+    "moon-twin": [
+      {
+        "tip_m": 1.5,
+        "sign_change_brackets_west_m": [
+          [
+            201.47,
+            201.48
+          ]
+        ],
+        "different_from_sampled_count": 3,
+        "max_abs_delta_from_sampled_m": 0.00375
+      },
+      {
+        "tip_m": 3.5,
+        "sign_change_brackets_west_m": [
+          [
+            217.61,
+            217.62
+          ]
+        ],
+        "different_from_sampled_count": 1,
+        "max_abs_delta_from_sampled_m": 0.003941
+      }
+    ]
+  }
+}

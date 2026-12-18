@@ -37,6 +37,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /data/terrain/apollo11-relief.i16
+            /data/terrain/apollo11-regional.i16
+            /data/terrain/grids.json
+            /explorer/terrain.js
             /explorer/ephemeris.mjs
             /explorer/history.mjs
             /explorer/vision.mjs
@@ -48,6 +51,8 @@ jobs:
           grid=moon-twin/data/terrain/apollo11-relief.i16
           python docs/checks/first-signal-course.py "$grid"
           python first-signal/derive.py "$grid" --check
+          python -m unittest discover -s docs/checks
+          python docs/checks/ray-audit.py "$grid" --check
 
   rover:
     name: Rover model and Chromium

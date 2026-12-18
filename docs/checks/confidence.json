@@ -1,0 +1,330 @@
+{
+  "pds_directory": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/",
+  "pds_sha256": {
+    "NAC_DTM_APOLLO11_E008N0234.IMG": "cfdd25a32cabc3ef6306269a59b7d466c09fbd7b83f6b9dfdb7ee24df78eee44",
+    "NAC_DTM_APOLLO11_CONF.IMG": "463a2e30192b784ff41f12ace7bf6d5985fcdcfb1a66dc65b00f1718ee36ba9c",
+    "NAC_DTM_APOLLO11_README.TXT": "175d0fe1dc363d733c4e5dcbc44b8e0f2aae21a9172e9725a853f0e021a6925d"
+  },
+  "grid_sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+  "centre_rc_zero_based": [
+    8526.10503903,
+    1528.53800339
+  ],
+  "posts_reproduced": 66049,
+  "changed_posts_one_pixel_control": {
+    "east": 65897,
+    "south": 65629
+  },
+  "counts": "Distinct native pixels by categorical code, shared zero separate. See ray-audit.json for positions.",
+  "stress": "bilinear_shifted keys give metres added to every code 3 native height.",
+  "shared_zero": {
+    "3": 4
+  },
+  "relay": {
+    "13": 2,
+    "14": 2
+  },
+  "paths": {
+    "A": {
+      "rover": {
+        "12": 1,
+        "13": 3
+      },
+      "path": {
+        "3": 15,
+        "10": 1,
+        "11": 5,
+        "12": 35,
+        "13": 196,
+        "14": 160
+      },
+      "1.5": {
+        "sampled": {
+          "minimum": {
+            "12": 1,
+            "13": 8
+          },
+          "first_hit": null,
+          "first_hit_code3_rc0": []
+        },
+        "bilinear": {
+          "minimum": {
+            "12": 1,
+            "13": 3
+          },
+          "first_hit": null,
+          "first_hit_code3_rc0": []
+        },
+        "bilinear_shifted": {
+          "-1": {
+            "clearance_m": 1.5,
+            "minimum_en_m": [
+              -180.0,
+              120.0
+            ],
+            "first_hit_en_m": null
+          },
+          "1": {
+            "clearance_m": 1.5,
+            "minimum_en_m": [
+              -180.0,
+              120.0
+            ],
+            "first_hit_en_m": null
+          }
+        }
+      },
+      "3.5": {
+        "sampled": {
+          "minimum": {
+            "14": 6
+          },
+          "first_hit": null,
+          "first_hit_code3_rc0": []
+        },
+        "bilinear": {
+          "minimum": {
+            "14": 6
+          },
+          "first_hit": null,
+          "first_hit_code3_rc0": []
+        },
+        "bilinear_shifted": {
+          "-1": {
+            "clearance_m": 2.392142,
+            "minimum_en_m": [
+              34.0,
+              129.727273
+            ],
+            "first_hit_en_m": null
+          },
+          "1": {
+            "clearance_m": 1.808763,
+            "minimum_en_m": [
+              70.0,
+              131.363636
+            ],
+            "first_hit_en_m": null
+          }
+        }
+      }
+    },
+    "B": {
+      "rover": {
+        "13": 3,
+        "14": 1
+      },
+      "path": {
+        "3": 16,
+        "10": 1,
+        "11": 5,
+        "12": 40,
+        "13": 220,
+        "14": 178
+      },
+      "1.5": {
+        "sampled": {
+          "minimum": {
+            "12": 1,
+            "13": 5
+          },
+          "first_hit": {
+            "11": 1,
+            "12": 1,
+            "13": 7
+          },
+          "first_hit_code3_rc0": []
+        },
+        "bilinear": {
+          "minimum": {
+            "12": 1,
+            "13": 5
+          },
+          "first_hit": {
+            "11": 1,
+            "12": 1,
+            "13": 7
+          },
+          "first_hit_code3_rc0": []
+        },
+        "bilinear_shifted": {
+          "-1": {
+            "clearance_m": -0.916365,
+            "minimum_en_m": [
+              -180.0,
+              121.22449
+            ],
+            "first_hit_en_m": [
+              -196.398341,
+              120.55517
+            ]
+          },
+          "1": {
+            "clearance_m": -0.916365,
+            "minimum_en_m": [
+              -180.0,
+              121.22449
+            ],
+            "first_hit_en_m": [
+              -196.398341,
+              120.55517
+            ]
+          }
+        }
+      },
+      "3.5": {
+        "sampled": {
+          "minimum": {
+            "12": 1,
+            "13": 5
+          },
+          "first_hit": null,
+          "first_hit_code3_rc0": []
+        },
+        "bilinear": {
+          "minimum": {
+            "12": 1,
+            "13": 5
+          },
+          "first_hit": null,
+          "first_hit_code3_rc0": []
+        },
+        "bilinear_shifted": {
+          "-1": {
+            "clearance_m": 0.879148,
+            "minimum_en_m": [
+              -178.0,
+              121.306122
+            ],
+            "first_hit_en_m": null
+          },
+          "1": {
+            "clearance_m": 0.879148,
+            "minimum_en_m": [
+              -178.0,
+              121.306122
+            ],
+            "first_hit_en_m": null
+          }
+        }
+      }
+    },
+    "C": {
+      "rover": {
+        "12": 4
+      },
+      "path": {
+        "3": 22,
+        "10": 1,
+        "11": 5,
+        "12": 45,
+        "13": 241,
+        "14": 186
+      },
+      "1.5": {
+        "sampled": {
+          "minimum": {
+            "13": 6
+          },
+          "first_hit": {
+            "3": 1,
+            "13": 8
+          },
+          "first_hit_code3_rc0": [
+            [
+              8466,
+              1414
+            ]
+          ]
+        },
+        "bilinear": {
+          "minimum": {
+            "13": 6
+          },
+          "first_hit": {
+            "3": 1,
+            "13": 8
+          },
+          "first_hit_code3_rc0": [
+            [
+              8466,
+              1414
+            ]
+          ]
+        },
+        "bilinear_shifted": {
+          "-1": {
+            "clearance_m": -4.480891,
+            "minimum_en_m": [
+              -184.0,
+              121.95
+            ],
+            "first_hit_en_m": [
+              -227.204063,
+              120.329848
+            ]
+          },
+          "1": {
+            "clearance_m": -4.480891,
+            "minimum_en_m": [
+              -184.0,
+              121.95
+            ],
+            "first_hit_en_m": [
+              -230.930607,
+              120.190102
+            ]
+          }
+        }
+      },
+      "3.5": {
+        "sampled": {
+          "minimum": {
+            "13": 4,
+            "14": 2
+          },
+          "first_hit": {
+            "12": 1,
+            "13": 8
+          },
+          "first_hit_code3_rc0": []
+        },
+        "bilinear": {
+          "minimum": {
+            "13": 4,
+            "14": 2
+          },
+          "first_hit": {
+            "12": 1,
+            "13": 8
+          },
+          "first_hit_code3_rc0": []
+        },
+        "bilinear_shifted": {
+          "-1": {
+            "clearance_m": -2.815702,
+            "minimum_en_m": [
+              -182.0,
+              122.025
+            ],
+            "first_hit_en_m": [
+              -215.218184,
+              120.779318
+            ]
+          },
+          "1": {
+            "clearance_m": -2.815702,
+            "minimum_en_m": [
+              -182.0,
+              122.025
+            ],
+            "first_hit_en_m": [
+              -215.218184,
+              120.779318
+            ]
+          }
+        }
+      }
+    }
+  }
+}
