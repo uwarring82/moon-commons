@@ -8,6 +8,8 @@ The rules below are proposals. Try the story with two people, a paper map and a 
 
 ## The closing-time test
 
+![Three visits leave a mast and shelter on the ridge after Crew A collects its rover and astronaut.](figures/closing-time.svg)
+
 | Moment | What the visitors see | What the world remembers |
 | --- | --- | --- |
 | Friday, at the museum | Crew A chooses a suit, selects a landing zone near Apollo 11, builds a rover with a mast and takes a return pass. | The visit and expedition begin. The manifest identifies the build, equipment and destination. The physical tray can be reused. |

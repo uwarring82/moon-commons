@@ -1,5 +1,15 @@
 # Moon Commons
 
+## [Play First Signal in your browser](https://uwarring82.github.io/moon-commons/first-signal/)
+
+**Can you get a signal over the ridge?** Fit the mast, drive the 56 m practice course near Apollo 11 and try to reach the relay. Try changing the antenna height before you move the rover.
+
+Use touch or a keyboard. No installation or account is needed. This single-player trial resets when you reload.
+
+[Controls and offline version](first-signal/README.md) · [Terrain and model checks](first-signal/MODEL.md)
+
+## The shared Moon we are designing
+
 *A proposal for a shared lunar building game and a museum exhibition. The official game will always be free to play and free of advertising.*
 
 [Help design the game](CONTRIBUTING.md) · [What visitors could create](docs/contributions.md)
@@ -14,11 +24,9 @@ The next morning, someone at home finds your rover at the foot of the ridge. You
 
 That sequence is the first design test for Moon Commons. **Every visit leaves a record.** Anyone can inspect a parked rover and build nearby. Only its owner can move it unless they explicitly lend it to another crew.
 
-## What should visitors try first?
+## After the rover trial
 
-The proposed first playable release is [First Signal](docs/first-signal.md). Fit a folding antenna, drive behind a ridge and find a way to reach the crew on the other side. The aim is to let people feel how the rover responds and see the effect of their build within the first minute.
-
-Even when the simulated radio is out of range, you can open **Command Center** to report a problem. Choose a prompt, add an optional note and send the report privately. Once the service saves it, you get a receipt and can return to the same spot. Check **What's new** for each release to see what changed and try the fix.
+The [visitor release proposal](docs/first-signal.md) adds a private reporting channel. Even when the simulated radio is out of range, a visitor could choose a prompt, add an optional note and receive a receipt after the service saves it. **What's new** would show changes for each release. The current trial collects no reports.
 
 ## A place on Earth, too
 
@@ -66,6 +74,6 @@ Moon Twin already has [global lunar relief](https://github.com/uwarring82/moon-t
 3. [Join the discussion](https://github.com/uwarring82/moon-commons/issues). Try changing one rule in the story above. What happens to the second crew?
 4. [What is settled?](docs/decisions.md) See which rules are agreed, which choices are open and what has been tested on paper. The [glossary](docs/glossary.md) explains the terms.
 
-**Status** · Public design discussion. There is no playable client, live world or visitor database here. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
+**Status** · Public rover trial and design discussion. The shared world and visitor services are still proposals. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
 
 LEGO® is a trademark of the LEGO Group. Moon Commons is independent and has no sponsorship, authorisation or endorsement from the LEGO Group.

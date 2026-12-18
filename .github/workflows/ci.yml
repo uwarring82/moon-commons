@@ -1,0 +1,76 @@
+name: First Signal CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: Documentation and Moon Twin checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Check local links, diagram XML and public play link
+        run: python docs/checks/links.py
+      - name: Read the pinned survey and sky model
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: uwarring82/moon-twin
+          ref: fe359da06f908c9222ec32c2ecd5d74619ecaa5b
+          path: moon-twin
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/terrain/apollo11-relief.i16
+            /explorer/ephemeris.mjs
+            /explorer/history.mjs
+            /explorer/vision.mjs
+            /explorer/vendor/astronomy-2.1.19.mjs
+      - name: Reproduce daylight, Friday return, course and interpolated paths
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5
+          node docs/checks/practice-sky.mjs moon-twin
+          grid=moon-twin/data/terrain/apollo11-relief.i16
+          python docs/checks/first-signal-course.py "$grid"
+          python first-signal/derive.py "$grid" --check
+
+  rover:
+    name: Rover model and Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Check course outcomes, brakes and motion
+        run: node --test first-signal/model.test.cjs
+      - name: Install locked Playwright and its Chromium shell
+        working-directory: first-signal
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps --only-shell chromium
+      - name: Exercise browser controls and complete the challenge from source
+        run: node --test first-signal/browser.test.cjs
+      - name: Pack and test the single-page build
+        run: |
+          python3 first-signal/pack.py > First-Signal.html
+          sha256sum First-Signal.html
+          TRIAL_HTML=First-Signal.html node --test first-signal/browser.test.cjs

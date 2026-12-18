@@ -8,6 +8,8 @@ The museum wants to answer **What was here?** A returning player wants to know *
 
 ## Proposed dependencies
 
+![Moon Commons selects evidence and inputs for play. The proposed world service, museum gallery and Command Center each have separate responsibilities.](figures/layers.svg)
+
 The existing repositories are Moon Twin, Earth Phases, Game Labs and this design project. The table proposes how they could work together and where new repositories might help.
 
 | Layer | What it provides to Moon Commons | Who decides what changes? |
