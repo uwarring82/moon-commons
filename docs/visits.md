@@ -10,13 +10,13 @@ The rules below are proposals. Try the story with two people, a paper map and a 
 
 | Moment | What the visitors see | What the world remembers |
 | --- | --- | --- |
-| Friday, at the museum | Crew A opens a browser, chooses Apollo 11 and builds a rover and a mast. They take a private return pass. | One visit begins. The build has a parts list, assembly and revision. The physical tray can be reused. |
-| Five minutes later | A drives east, deploys the mast and walks uphill. | Three objects have separate identities and positions. The rover faces east, the astronaut stands uphill and the mast broadcasts **Shelter needed**. |
-| Closing time | The kiosk clears. The last browser tab closes. | The visit ends. The rover is parked and the resting figure is visibly offline. Nothing returns to the launch point. |
+| Friday, at the museum | Crew A chooses a suit, selects a landing zone near Apollo 11, builds a rover with a mast and takes a return pass. | The visit and expedition begin. The manifest identifies the build, equipment and destination. The physical tray can be reused. |
+| After the [accelerated flight](flight.md) | A finds the delivered rover, drives east, deploys the mast and walks uphill. | Three objects have separate identities and positions. The rover faces east, the astronaut stands uphill and the powered mast broadcasts **Shelter needed**. |
+| Closing time | The kiosk clears. The last browser tab closes. | The visit ends. The rover stays parked. An offline marker preserves the astronaut's last pose and suit reserves at the ridge. |
 | Saturday, at home | Crew B follows the signal, inspects the rover and builds a shelter beside the mast. | A second visit adds a shelter owned by B and a **Shelter ready** reply. A's three objects stay put. |
 | Sunday, on a phone | A uses the pass to resume, looks at the shelter and packs up the rover and astronaut separately. | A third visit records two pickups. The mast and shelter remain, and the gallery can explain what changed. |
 
-Two weeks later, someone should be able to follow the same route even if neither builder is online. That is the attraction of starting with **cooperation across visits**. Live crews can meet in the same world later.
+Two weeks later, someone should be able to follow the same route even if neither builder is online. A mast can run out of power and remain in place. A saved avatar marks a paused excursion. It makes no claim that a person could live outside in a suit for weeks. On return, recheck daylight, radio coverage and the walk back before resuming.
 
 ## A return ticket for the Moon
 
@@ -33,13 +33,14 @@ An account makes recovery easier but can turn a five-minute museum visit into a 
 
 **Build together.** Start settlements with separately owned modules. Crews can connect a relay, power unit and shelter through agreed attachment points. Removing a power unit leaves an unpowered shelter that its owner can reconnect. Preview the effect before pickup. A parked object gives no claim to the surrounding land. Keep shared approaches usable and protect mission exhibits from construction.
 
-**Pick up.** Show the selected object and anything travelling inside it. Resolve passengers and loans before collection. Move the object into its owner's private inventory, ending its public presence. Redeployment should preserve its identity. Decide separately whether visitors should also be able to export a parts list or erase a build permanently.
+**Pick up.** Show the selected object and anything travelling inside it. Resolve passengers and loans before collection. Move the object into its owner's private inventory, ending its public presence. This is a game editing action. A simulated return flight or transport to a new landing region would need its own cargo plan. Redeployment should preserve the object's identity.
 
 ## What should the museum keep?
 
 | Record | Purpose | Who needs it? |
 | --- | --- | --- |
 | Visit | A new visit ID, entry place, start and end, and links to confirmed actions. Include visits with no builds. | Restricted world service. The visitor can review their own trips. |
+| Expedition | One mission across visits. Record the suit and rover, chosen landing zone, flight profiles, capability labels, elapsed mission time, pace changes and arrival status. | A returning crew can resume a real-time coast at home after the museum closes. |
 | Object and changes | Current assembly, position, orientation, occupants, owner, loan and revision, with dated moves, edits and pickups. | The game publishes the visible state. It keeps control credentials and private history separate. |
 | Exhibition entry | A selected build, caption, place, date, permission and link to its current status. | A curator and the public, with the builder's opt-in. |
 

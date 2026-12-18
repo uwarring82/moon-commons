@@ -12,7 +12,8 @@ The three existing repositories are Moon Twin, Game Labs and this design project
 | --- | --- | --- |
 | [Moon Twin](https://github.com/uwarring82/moon-twin) | Versioned site references, global relief, local surveys, sky and mission evidence with credits and limits. | Moon Twin maintains the science. Game events stay in the play world. |
 | Reusable browser controls | Touch, optional phone tilt, keyboard and gamepad inputs expressed as actions. Accessible prompts and remapping. | A shared project could maintain device support with [Game Labs](https://github.com/uwarring82/game-labs). Each game assigns meaning to actions. |
-| Brick building | A kit edition, parts and connections, assembly instructions and usable seats, wheels and sockets. | Kit maintainers keep the browser and optional physical instructions in step. Each placed copy has its own identity in the world. |
+| Brick building | A kit edition, parts and connections, assembly instructions and usable seats, wheels and sockets. | Kit maintainers [map physical builds to game equipment](building-table.md). The world keeps each placed copy's identity independently of its visual model. |
+| Mission planning | A [flight plan](flight.md) links suits, landing zones, rover payloads, launch opportunities and flight events to dated sources and assumptions. | Moon Commons selects a scenario. The world service handles entry to the shared surface once per expedition. |
 | Shared world | Visits, permissions, locations, discovery, signals, loans and pickup history. | The world service accepts changes and resolves conflicting actions. Browsers and exhibits read the confirmed result. |
 | Museum exhibition | Curated records, accessible labels, tours and links to places and builds. | Curators select and date stories. A label gives no permission to edit the featured object. |
 | Moon Commons | Connects these layers into a browser visit. Defines travel, vehicle behaviour, settlement rules and the editions that work together. | The game selects compatible releases and checks that old visits still resolve. |
@@ -36,7 +37,7 @@ The reusable part handles calibration, dead zones, focus, remapping and stopping
 
 ## One lunar address throughout the journey
 
-Use the [four current site references](https://github.com/uwarring82/moon-twin/blob/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/README.md#explore-four-landing-sites) as gateways. The proposed activities below are fiction.
+Use the [four current site references](https://github.com/uwarring82/moon-twin/blob/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/README.md#explore-four-landing-sites) as regions for the preflight landing selector. Preserve the chosen landing coordinates separately from the historical reference. The proposed activities below are fiction.
 
 | Gateway | Invitation to play | What the exhibit should explain |
 | --- | --- | --- |
