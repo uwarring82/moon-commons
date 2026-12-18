@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e16">
+  <title>Departure window · Moon Commons</title>
+  <style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#29394a;--panel:#101d2c;--dim:#b6c7d9;--gold:#ffca76;--green:#84edcb}
+body{margin:0;background:radial-gradient(ellipse at 30% 0,#122338,transparent 58%),#080f19;color:#f0f5ff;font:16px/1.48 system-ui,sans-serif}
+[hidden],details:not([open]) .detailsBody{display:none!important}
+.wrap{width:min(1210px,94%);margin:auto}
+header{background:#080f19c9;border-bottom:1px solid var(--line)}
+.bar,.brand,.intro,.tag,.fact,.scrub,footer,.legend{display:flex;align-items:center;gap:12px}
+.bar{min-height:68px}
+.brand{font-size:1.04rem;letter-spacing:-.03em;gap:9px}
+.brand svg{width:42px}
+button,summary,input{cursor:pointer;touch-action:manipulation}
+button{color:inherit;background:#182839;border:1px solid #35495f;min-height:44px;font:inherit;font-weight:600;line-height:1.25;border-radius:10px;padding:8px 14px}
+button:disabled{opacity:.55;cursor:default}
+button:hover:enabled,summary:hover{background:#283e56}
+button[aria-pressed=true],button[aria-current=step]{background:#143439;color:var(--green);border-color:#53b6a0}
+.primary,.primary:hover:enabled{color:#211800;background:var(--gold);border-color:#ffdd9b}
+.primary:hover:enabled{filter:brightness(1.12)}
+:focus-visible{outline:3px solid #f6f7ff;outline-offset:3px}
+.bar button{background:transparent;font-size:.88rem;min-width:44px}
+#versions{border:none;color:var(--dim)}
+#language,#close{margin-left:auto}
+#reset svg{width:18px;vertical-align:-4px;stroke:currentColor;fill:none;stroke-width:2;margin-right:8px}
+.intro,.tag,.fact,footer,.legend{justify-content:space-between}
+.intro{padding:27px 0 23px}
+h1,h2,h3,p,dl{margin:0}
+h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2rem,4vw,3rem);margin-top:5px}
+h2{font-size:clamp(1.55rem,2.4vw,2rem)}
+small{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#missions button{padding:10px 24px;text-align:left;font-size:1.12rem}
+#missions span,#events span{display:block;color:var(--dim);font-size:.83rem;margin-top:3px;font-weight:450}
+#game{display:grid;grid-template-columns:1.95fr 1fr;gap:16px}
+#screen,.controls,details,.track,dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px;min-width:0}
+#screen{overflow:hidden;display:flex;flex-direction:column}
+#maps{background:#060d19;flex:auto;display:flex;flex-direction:column;justify-content:space-between}
+.views{display:flex;gap:4px;padding:9px 13px 0}
+.views button,.legend button{background:transparent;color:var(--dim);border-color:transparent;font-size:.88rem;padding:5px 13px}
+.views button[aria-pressed=true]{color:var(--gold);background:#292520;border-color:#654924}
+canvas{display:block;width:100%;height:auto}
+.legend{color:var(--dim);font-size:.86rem;padding:0 15px 6px 21px;line-height:1.22}
+.legend button{flex-shrink:0;border-color:var(--line)}
+.legend button[aria-pressed=true]{color:var(--green);border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:17px 0;border-top:1px solid var(--line)}
+.stats div{padding:0 9%;min-width:0}
+.stats div+div{border-left:1px solid var(--line)}
+dt,footer{font-size:.85rem;color:var(--dim)}
+dd,#rate,#events span,.fact b{font-variant-numeric:tabular-nums}
+dd{font-size:clamp(1.2rem,1.8vw,1.63rem);font-weight:550;margin:3px 0 0;line-height:1.15;letter-spacing:-.035em}
+dd#clock{color:var(--green)}
+.controls{padding:clamp(18px,2.1vw,30px);display:flex;flex-direction:column;gap:19px}
+#phase{letter-spacing:.07em}
+#rate{color:var(--green);font-weight:600}
+#status,.detailsBody p{color:#c8d6e5;line-height:1.59}
+.fact{border-block:1px solid var(--line);padding:17px 0;flex-wrap:wrap;gap:6px;color:var(--dim);font-size:.9rem}
+.fact b{font-size:1.03rem;color:#fff}
+#transport,#routes{margin-top:auto;display:grid;gap:12px}
+#pace button{font-size:.9rem}
+#actions button,#routes button,#retry{min-height:54px;padding-inline:8px}
+#retry{margin-top:auto}
+body[data-phase="4"] #retry,body[data-phase="5"] #retry{margin-top:0}
+.track{margin-top:16px;padding:12px 18px 18px}
+.scrub label{font-size:.86rem;color:var(--dim)}
+input{accent-color:var(--gold);min-height:38px;flex:1;min-width:20px}
+#events{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+#events button{padding:10px 4px;font-size:.9rem}
+details{margin-top:16px}
+summary{padding:16px 21px;font-weight:650;border-radius:16px}
+.detailsBody{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:16px 24px 24px}
+.detailsBody p{margin:10px 0}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:.94rem}
+td,th{padding:8px 5px;border-bottom:1px solid var(--line)}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+a{color:#a7d6ff}
+dialog{padding:18px;width:min(420px,94vw)}
+dialog::backdrop{background:#030911ca}
+dialog a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+footer{padding:20px 0 30px}
+#padHint{margin-bottom:10px}
+@media(max-width:999px){
+ #game{grid-template-columns:1.65fr 1fr}
+ .controls{gap:14px}
+ .fact{display:grid}
+ #events{grid-template-columns:repeat(4,1fr)}
+ .stats div{padding:0 7%}
+}
+@media(max-width:820px){
+ #game,.detailsBody{grid-template-columns:1fr}
+ .intro{padding:14px 0;flex-wrap:wrap}
+ .fact{display:flex;padding:10px 0}
+ .controls{gap:12px}
+ #missions button{padding:8px 14px}
+ #routes{grid-template-columns:1fr 1fr}
+ .stats div{padding:0 6%}
+}
+@media(max-width:550px){
+ body{font-size:15px}
+ .bar{gap:5px;flex-wrap:wrap;min-height:57px}
+ .bar button{font-size:.8rem;padding:5px 8px}
+ .brand{gap:5px;font-size:.94rem}
+ .brand svg{width:30px}
+ #reset svg{margin:0}
+ #reset span{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ #missions{width:100%}
+ #missions button{font-size:1rem;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px}
+ #missions span{margin:0;font-size:.77rem}
+ h1{font-size:1.8rem}
+ small{font-size:.7rem;letter-spacing:.08em}
+ #game{gap:10px}
+ .views{padding:6px 5px 0;gap:0;justify-content:space-evenly}
+ .views button,.legend button{font-size:.8rem;padding:4px 7px}
+ .legend{font-size:.77rem;padding:0 5px 4px 10px;gap:6px}
+ .stats{padding:12px 0}
+ dt{font-size:.72rem}
+ dd{font-size:clamp(.85rem,4.1vw,1.15rem)}
+ .controls{padding:14px;gap:9px}
+ .fact{font-size:.84rem}
+ .fact b{font-size:.92rem}
+ #status{line-height:1.42}
+ .track{padding:6px 10px 12px}
+ #events{grid-template-columns:repeat(3,1fr)}
+ #events button{font-size:.78rem}
+ #events span{font-size:.77rem}
+ .detailsBody{padding:14px;gap:16px}
+ table{font-size:.8rem}
+ td,th{padding:7px 3px}
+ footer{flex-wrap:wrap;gap:5px;font-size:.8rem}
+}
+@media(max-width:380px){
+ .brand svg{display:none}
+ .brand{font-size:.82rem}
+ #versions{font-size:.73rem}
+ .bar{flex-wrap:nowrap}
+ .bar{gap:2px}
+ .bar button{padding:4px}
+ h1{font-size:1.6rem}
+ .stats dt{font-size:.65rem}
+ .views button{font-size:.76rem;padding-inline:5px}
+}
+@media(max-width:550px){
+ #transport,#routes{order:1}
+ .fact{order:2}
+ #status{order:3}
+ #retry{order:4}
+ #phase{font-size:.77rem}
+}
+@media(min-width:1000px) and (max-height:840px) {
+ .bar{min-height:54px}
+ .intro{padding:13px 0}
+ h1{font-size:2.2rem}
+ .wrap{max-width:1120px}
+ .stats{padding:12px 0}
+ .controls{gap:14px}
+}
+.geo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;color:var(--dim);font-size:.86rem}
+.geo b{font-variant-numeric:tabular-nums;color:#eef6ff}
+@media(max-width:550px){.geo{order:2}}
+
+</style>
+</head>
+<body data-phase="0" data-route="open">
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><svg viewBox="0 0 46 38" aria-hidden="true"><circle cx="23" cy="19" r="15" fill="#eef2f5"/><path d="M12 9a15 15 0 0 0 22 20A30 30 0 0 1 12 9" fill="#8f9da9"/><ellipse cx="23" cy="19" rx="23" ry="6" fill="none" stroke="#ffc263" stroke-width="2.2" transform="rotate(-27 23 19)"/></svg>Moon Commons</strong>
+    <button id="versions" aria-haspopup="dialog"><span data-t="trial"></span> 06 <span aria-hidden="true">⌄</span></button>
+    <button id="language">DE</button>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg><span data-t="restart"></span></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><small data-t="kicker"></small><h1 data-t="title"></h1></div>
+    <div id="missions" class="pair">
+      <button id="m11" aria-pressed="true">Apollo 11<span data-t="date11"></span></button>
+      <button id="m17" aria-pressed="false">Apollo 17<span data-t="date17"></span></button>
+    </div>
+  </div>
+  <p id="padHint" hidden data-t="pad"></p>
+  <section id="game" aria-labelledby="turn">
+    <div id="screen">
+      <div id="maps">
+        <div class="views">
+          <button id="frameEarth" data-t="orbit"></button><button id="frameSide" data-t="side"></button>
+          <button id="frameTransfer" data-t="transfer"></button><button id="frameMoon" data-t="moon"></button>
+        </div>
+        <canvas id="map" width="1440" height="800" aria-hidden="true"></canvas>
+        <div class="legend"><span id="projection"></span><button id="follow" data-t="follow"></button></div>
+      </div>
+      <dl class="stats">
+        <div><dt data-t="elapsed"></dt><dd id="clock"></dd></div>
+        <div><dt id="origin"></dt><dd id="height"></dd></div>
+        <div><dt id="speedTitle"></dt><dd id="speed"></dd></div>
+      </dl>
+    </div>
+    <div class="controls">
+      <div class="tag"><small id="phase"></small><span id="rate"></span></div>
+      <h2 id="turn"></h2>
+      <p role="status" id="status" aria-atomic="true"></p>
+      <div class="fact"><span id="measure"></span><b id="read"></b></div>
+      <div class="geo" id="location"><span data-t="ground"></span><b id="subpoint"></b></div>
+      <div id="transport">
+        <div id="pace" class="pair">
+          <button id="auto" data-t="fast"></button><button id="real">1×</button>
+        </div>
+        <div id="actions" class="pair">
+          <button id="play" class="primary" aria-describedby="status"></button>
+          <button id="jump" data-t="jump"></button>
+        </div>
+      </div>
+      <div id="routes" hidden>
+        <button id="adjust" class="primary" data-t="adjust"></button>
+        <button id="skip" data-t="skip"></button>
+      </div>
+      <button id="retry" hidden data-t="retry"></button>
+    </div>
+  </section>
+  <section class="track">
+    <div class="scrub"><label for="slider" data-t="scrub"></label><input id="slider" type="range" min="0" max="10000" value="0"></div>
+    <div id="events">
+      <button id="e0"></button><button id="e1"></button><button id="e2"></button>
+      <button id="e3"></button><button id="e4"></button><button id="e5"></button><button id="e6"></button>
+    </div>
+  </section>
+  <details>
+    <summary data-t="about"></summary>
+    <div class="detailsBody">
+      <div>
+        <h3 data-t="launchTitle"></h3><p data-t="launchInfo"></p>
+        <table>
+          <thead><tr><th data-t="reported"></th><th>Apollo 11</th><th>Apollo 17</th></tr></thead>
+          <tbody id="comparison"></tbody>
+        </table>
+        <p data-t="datum"></p>
+      </div>
+      <div>
+        <h3 data-t="method"></h3><p data-t="methodInfo"></p><p data-t="limits"></p>
+        <div class="links">
+          <a target="_blank" rel="noopener" href="https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf">NASA SP-4029 ↗</a>
+          <a target="_blank" rel="noopener" href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=117">Apollo 11 · 7-II ↗</a>
+          <a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/api/citations/19730015117/downloads/19730015117.pdf#page=22">Apollo 17 · 3-III ↗</a>
+        </div>
+      </div>
+    </div>
+  </details>
+  <footer><span>Moon Commons · A-06.1</span><span data-t="privacy"></span></footer>
+  <noscript>Enable JavaScript to play. Zum Spielen JavaScript aktivieren.</noscript>
+</main>
+<dialog id="log" aria-labelledby="versionsTitle">
+  <div class="bar"><h2 data-t="versions" id="versionsTitle"></h2><button id="close">×</button></div>
+  <a href="https://uwarring82.github.io/moon-commons/fifth-signal/" target="_blank" rel="noopener">05 · Far side delivery ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/fourth-signal/" target="_blank" rel="noopener">04 · The next shift ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/third-signal/" target="_blank" rel="noopener">03 · Fold for flight ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/second-signal/" target="_blank" rel="noopener">02 · Over the ridge ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/first-signal/" target="_blank" rel="noopener">01 · First Signal ↗</a>
+</dialog>
+<script>
+// Apollo 11 / 17 launch reconstruction. See LAUNCH.md for source selection.
+// GET seconds, km, km/s. Equator and equinox frozen at range zero.
+(() => {
+  'use strict';
+  const rad = Math.PI/180, nm = 1.852, ft = .0003048, spin = 7.292115e-5;
+  const a = 6378.137, b = 6356.752;
+  // NASA SP-4029. Ascent rows: GET, nmi, geocentric latitude and east
+  // longitude (deg), inertial ft/s, flight-path and heading angles (deg).
+  // The final TLI row uses altitude in feet instead of nautical miles.
+  const data = {
+    11: {
+      greenwich:137.21178998597767,
+      drift:.88e-6, orbit:[98.9,100.4,88.18,32.521], ignite:9856.20, cutoff:10203.03,
+      ascent:[
+        [.63,.032,28.4470,-80.6041,1340.7,.06,90],
+        [83,7.326,28.4624,-80.5499,2671.9,29.23,82.41],
+        [161.63,35.701,28.7007,-79.6908,9068.6,19.114,75.439],
+        [460.62,97.280,30.9513,-69.4309,18725.5,.897,79.646],
+        [548.22,101.142,31.7089,-64.1983,22690.8,.619,82.396],
+        [699.33,103.202,32.4865,-53.4588,25561.6,.011,88.414],
+        [709.33,103.176,32.5027,-52.6941,25567.9,.012,88.848]
+      ],
+      injection:[10213.03,1097229,9.9204,-164.8373,35545.6,7.367,60.073]
+    },
+    17: {
+      greenwich:159.33987291495342,
+      drift:.61e-6, orbit:[90,90.3,87.83,28.526], ignite:11556.60, cutoff:11907.64,
+      ascent:[
+        [.63,.060,28.4470,-80.6041,1340.6,.05,90],
+        [82.5,6.992,28.4457,-80.5460,2650.5,28.89,91.04],
+        [161.20,35.900,28.4211,-79.6741,9012.1,20.4285,91.718],
+        [461.21,93.420,27.5754,-69.4919,18439.6,-.058,97.647],
+        [559.66,93.182,26.7251,-63.8908,22933.5,.254,100.395],
+        [702.65,92.082,24.7139,-54.4952,25598,.00118,104.718],
+        [712.65,92.057,24.5384,-53.8107,25603.9,.003,105.021]
+      ],
+      injection:[11917.64,1029299,4.6824,-53.1190,35555.3,7.379,118.110]
+    }
+  };
+
+  function profile(id) {
+    const {orbit:[low,high,period,inc],ascent,ignite,cutoff,injection} = data[id];
+    return {greenwich:data[id].greenwich, insert:ascent.at(-1)[0], ignite, cutoff, tli:injection[0],
+      low:low*nm, high:high*nm, period:period*60, inc};
+  }
+
+  function vector(id, [t,h,lat,lon,u,fpa,head], unit) {
+    const phi=lat*rad, theta=(lon+data[id].greenwich)*rad+spin*t;
+    const c=Math.cos(phi), s=Math.sin(phi), x=Math.cos(theta), y=Math.sin(theta);
+    const radius=1/Math.hypot(c/a,s/b)+h*unit;
+    const up=[c*x,c*y,s], north=[-s*x,-s*y,c], east=[-y,x,0];
+    const vertical=Math.sin(fpa*rad), horizontal=Math.cos(fpa*rad);
+    return {t, r:up.map(q=>q*radius), v:up.map((q,i)=>u*ft*(vertical*q+
+      horizontal*(Math.cos(head*rad)*north[i]+Math.sin(head*rad)*east[i])))};
+  }
+
+  // Earth monopole and J2 term, with optional empirical parking drift.
+  function gravity([x,y,z]) {
+    const d2=x*x+y*y+z*z, q=-398600.435507/(d2*Math.sqrt(d2));
+    const j=1.5*.00108263*a*a/d2, k=1+j*(1-5*z*z/d2);
+    return [q*x*k, q*y*k, q*z*(k+2*j)];
+  }
+  function advance(p,dt,gain=0) {
+    const accel=({r,v})=>gravity(r).map((g,i)=>g+gain*v[i]/Math.hypot(...v));
+    const add=(arr,delta,h)=>arr.map((x,i)=>x+delta[i]*h);
+    const step=(v,g,h)=>({r:add(p.r,v,h), v:add(p.v,g,h)});
+    const g=accel(p), q=step(p.v,g,dt/2);
+    const g2=accel(q), u=step(q.v,g2,dt/2);
+    const g3=accel(u), w=step(u.v,g3,dt), g4=accel(w);
+    const sum=(v1,v2,v3,v4)=>v1.map((x,i)=>(x+2*v2[i]+2*v3[i]+v4[i])/6);
+    return {t:p.t+dt,...step(sum(p.v,q.v,u.v,w.v),sum(g,g2,g3,g4),dt)};
+  }
+
+  // Cubic Hermite with a quartic correction for the first ascent leg.
+  function between(p,q,t,firstRise=false) {
+    const dt=q.t-p.t, s=(t-p.t)/dt;
+    const r=[], v=[];
+    for (let i=0;i<3;i++) {
+      const slope=(q.r[i]-p.r[i])/dt;
+      const b=3*slope-2*p.v[i]-q.v[i], c=p.v[i]+q.v[i]-2*slope;
+      // Near the pad, constrain initial acceleration to a vertical rise
+      // and retain both endpoint states.
+      const d=firstRise ? dt*.001*p.r[i]/Math.hypot(...p.r)-b : 0;
+      r.push(p.r[i]+dt*s*(p.v[i]+s*(b+c*s+d*(1-s)**2)));
+      v.push(p.v[i]+s*(2*b+3*c*s+2*d*(1-s)*(1-2*s)));
+    }
+    return {r,v};
+  }
+
+  const cache = new Map();
+  function track(id) {
+    if (cache.has(id)) return cache.get(id);
+    const {ignite,cutoff}=profile(id);
+    const samples=data[id].ascent.map(row=>vector(id,row,nm));
+    const first=samples[0];
+    samples.unshift({t:0,r:first.r.map((x,i)=>x-first.t*first.v[i]),v:first.v});
+    let last=samples.at(-1);
+    // Empirical along-track acceleration until restart preparations.
+    const start=last.t, stop=ignite-578;
+    while (last.t < ignite) {
+      const dt=Math.min(10,(last.t<stop ? stop : ignite)-last.t);
+      const u=(last.t+dt/2-start)/(stop-start);
+      last=advance(last,dt,u<1 ? data[id].drift*(1.9-1.8*u) : 0);
+      samples.push(last);
+    }
+    const end=vector(id,data[id].injection,ft);
+    samples.push(advance(end,cutoff-end.t),end);
+    cache.set(id,samples);
+    return samples;
+  }
+
+  function state(id,t) {
+    const samples=track(id);
+    let lo=0, hi=samples.length-1;
+    if (!Number.isFinite(t) || t<0 || t>samples[hi].t) throw new RangeError('Outside launch');
+    while (hi-lo>1) {
+      const mid=(lo+hi)>>1;
+      if (samples[mid].t<=t) lo=mid;
+      else hi=mid;
+    }
+    return between(samples[lo],samples[hi],t,lo===1);
+  }
+
+  const api=Object.freeze({profile,state,between});
+  if (typeof module!=='undefined') module.exports=api;
+  else globalThis.Launch=api;
+})();
+
+</script>
+<script>
+// Generated by sky.mjs. Distances in km, GET in s.
+globalThis.Sky06 = {"11":{"epoch":"1969-07-16T13:32:00Z","mid":96298.64,"end":272990.37,"target":[-1864.76561,-307.05481,-175.07314],"knots":[[-279876.9295,257758.47407,136211.60435,-61142711.03125,127723620.59337,55391621.71354],
+[-287220.39655,251150.67674,132532.22058,-61431983.25661,127605616.73043,55340445.02382],
+[-294359.47105,244366.57765,128759.40887,-61720982.17712,127487048.74968,55289023.68507],
+[-301288.6322,237410.69302,124895.69576,-62009706.43474,127367917.22214,55237357.94493],
+[-308002.47314,230287.66389,120943.67462,-62298154.67463,127248222.72263,55185448.0527],
+[-314495.70427,223002.25449,116906.00466,-62586325.54519,127127965.82981,55133294.25933],
+[-320763.15655,215559.35064,112785.41007,-62874217.69811,127007147.12612,55080896.81741],
+[-326799.78485,207963.9581,108584.67904,-63161829.7885,126885767.19779,55028255.98117],
+[-332600.67119,200221.20078,104306.66274,-63449160.47494,126763826.63479,54975372.00649],
+[-338161.02806,192336.3191,99954.2744,-63736208.41958,126641326.03087,54922245.15085],
+[-343476.20169,184314.6681,95530.48822,-64022972.28818,126518265.98349,54868875.67335],
+[-348541.67536,176161.7157,91038.33837,-64309450.75024,126394647.09381,54815263.83472],
+[-353353.07262,167883.04084,86480.91793,-64595642.47902,126270469.96669,54761409.89726],
+[-357906.16063,159484.33155,81861.3778,-64881546.15165,126145735.21063,54707314.12489],
+[-362196.85346,150971.38306,77182.92561,-65167160.44919,126020443.43781,54652976.78307],
+[-366221.21536,142350.09583,72448.8246,-65452484.0567,125894595.26398,54598398.13886],
+[-369975.46409,133626.47354,67662.39247,-65737515.66331,125768191.3085,54543578.46086],
+[-373455.97431,124806.62104,62827.00022,-66022253.96226,125641232.19429,54488518.01922],
+[-376659.28088,115896.74226,57946.07094,-66306697.65102,125513718.5478,54433217.08561],
+[-379582.08229,106903.13809,53023.0786,-66590845.43129,125385650.99896,54377675.93322],
+[-382221.24408,97832.20411,48061.54681,-66874696.00911,125257030.18118,54321894.83676],
+[-384573.80227,88690.4284,43065.0475,-67158248.09487,125127856.73129,54265874.07241],
+[-386636.96685,79484.38917,38037.19962,-67441500.4034,124998131.28951,54209613.91781],
+[-388408.1253,70220.75236,32981.66777,-67724451.65401,124867854.4994,54153114.65207],
+[-389884.84617,60906.2692,27902.16082,-68007100.57051,124737027.00783,54096376.55572],
+[-391064.88261,51547.77358,22802.43043,-68289445.88134,124605649.46494,54039399.91072],
+[-391946.17605,42152.17949,17686.26954,-68571486.31948,124473722.52406,53982185.0004],
+[-392526.85982,32726.47817,12557.51088,-68853220.62261,124341246.84171,53924732.10949],
+[-392805.2629,23277.73535,7420.02529,-69134647.53309,124208223.07751,53867041.52405]]},"17":{"epoch":"1972-12-07T05:33:00Z","mid":127799.91,"end":310462.6,"target":[1352.65704,-985.75925,-855.34794],"knots":[[-8957.312,-366264.17234,-171390.88465,-37891828.23089,-130657918.53866,-56658622.70743],
+[1547.03609,-366554.45891,-170515.64597,-37575437.93864,-130732431.59547,-56690934.28671],
+[12048.82629,-366586.9515,-169520.32325,-37258866.07657,-130806309.02128,-56722970.23117],
+[22540.53547,-366361.18291,-168405.42616,-36942114.271,-130879550.41905,-56754730.36863],
+[33014.6238,-365876.84957,-167171.54259,-36625184.14904,-130952155.39705,-56786214.52923],
+[43463.5386,-365133.81249,-165819.33869,-36308077.33846,-131024123.56897,-56817422.54546],
+[53879.71812,-364132.09818,-164349.55895,-35990795.46771,-131095454.55389,-56848354.25214],
+[64255.59541,-362871.8995,-162763.02622,-35673340.16578,-131166147.97637,-56879009.48646],
+[74583.60225,-361353.57645,-161060.64169,-35355713.06211,-131236203.46646,-56909388.088],
+[84856.17294,-359577.65696,-159243.38485,-35037915.78657,-131305620.65973,-56939489.89874],
+[95065.74831,-357544.83763,-157312.31346,-34719949.96934,-131374399.19736,-56969314.76308],
+[105204.77958,-355255.98433,-155268.56349,-34401817.2408,-131442538.7261,-56998862.52783],
+[115265.73231,-352712.13291,-153113.34897,-34083519.23157,-131510038.89836,-57028133.04228],
+[125241.09041,-349914.48979,-150847.96193,-33765057.57228,-131576899.37223,-57057126.15816],
+[135123.3601,-346864.43249,-148473.77223,-33446433.89362,-131643119.81151,-57085841.72968],
+[144905.07391,-343563.51019,-145992.22743,-33127649.82618,-131708699.88573,-57114279.61355],
+[154578.79475,-340013.44421,-143404.85259,-32808707.00044,-131773639.27019,-57142439.66895],
+[164137.12,-336216.1285,-140713.25011,-32489607.04662,-131837937.646,-57170321.75762],
+[173572.68557,-332173.63004,-137919.0995,-32170351.59469,-131901594.70008,-57197925.74378],
+[182878.17009,-327888.18928,-135024.15714,-31850942.27419,-131964610.12518,-57225251.49422],
+[192046.29909,-323362.22045,-132030.25609,-31531380.71425,-132026983.61993,-57252298.87823],
+[201069.84924,-318598.31194,-128939.30574,-31211668.54348,-132088714.88883,-57279067.76769],
+[209941.65265,-313599.22661,-125753.29161,-30891807.38986,-132149803.64228,-57305558.03702],
+[218654.60119,-308367.90198,-122474.27497,-30571798.88073,-132210249.59657,-57331769.56318],
+[227201.65088,-302907.45053,-119104.39256,-30251644.64267,-132270052.47392,-57357702.22573],
+[235575.82641,-297221.15983,-115645.8562,-29931346.30143,-132329212.00246,-57383355.90678],
+[243770.2256,-291312.4927,-112100.95243,-29610905.48189,-132387727.91626,-57408730.491],
+[251778.02405,-285185.08729,-108472.0421,-29290323.80794,-132445599.95528,-57433825.86565],
+[259592.47975,-278842.75711,-104761.55991,-28969602.90242,-132502827.86543,-57458641.92053],
+[267206.93787,-272289.49102,-100972.01398,-28648744.38712,-132559411.39851,-57483178.54802],
+[274614.83556,-265529.45317,-97105.9853,-28327749.8826,-132615350.31222,-57507435.64304],
+[281809.70685,-258566.98282,-93166.12723,-28006621.00818,-132670644.37014,-57531413.10309]]}};
+
+</script>
+<script>
+// A restricted Earth–Moon–Sun coast in the launch frame. See README for the fit.
+(() => {
+  'use strict';
+  const launch = typeof module === 'undefined' ? globalThis.Launch : require('./launch.js');
+  if (typeof module !== 'undefined') require('./sky.js');
+  const sky = globalThis.Sky06;
+  const norm = a => Math.hypot(...a);
+  const add = (a,b,f=1) => a.map((x,i) => x+f*b[i]);
+  const sub = (a,b) => add(a,b,-1);
+  function bodies(id,t) {
+    const x=t/10800, j=Math.floor(x), u=x-j;
+    const k=sky[id].knots;
+    // Local four-point Lagrange interpolation, one ghost knot on either side.
+    const a=-u*(u-1)*(u-2)/6, b=(u+1)*(u-1)*(u-2)/2;
+    const c=-(u+1)*u*(u-2)/2, d=(u+1)*u*(u-1)/6;
+    return k[j].map((p,i) => a*p+b*k[j+1][i]+c*k[j+2][i]+d*k[j+3][i]);
+  }
+  const moon = (id,t) => bodies(id,t).slice(0,3);
+  const moonV = (id,t) => sub(moon(id,t+1),moon(id,Math.max(0,t-1))).map(x=>x/Math.min(2,t+1));
+  function gravity(id,t,r) {
+    const R=norm(r), z=r[2]/R;
+    const j=1.5*0.00108263*(6378.137/R)**2;
+    const g=r.map((x,i)=>-398600.435507*x/R**3*(1+j*((i===2?3:1)-5*z*z)));
+    const s=bodies(id,t);
+    function tide(body,mu) {
+      const q=sub(body,r);
+      const f=mu/norm(q)**3, h=mu/norm(body)**3;
+      for(let i=0;i<3;i++) g[i]+=q[i]*f-body[i]*h;
+    }
+    tide(s.slice(0,3),4902.800118);
+    tide(s.slice(3),132712440041.27942);
+    return g;
+  }
+  function step(id,{t,r,v},h) {
+    const a=gravity(id,t,r);
+    const v2=add(v,a,h/2), b=gravity(id,t+h/2,add(r,v,h/2));
+    const v3=add(v,b,h/2), c=gravity(id,t+h/2,add(r,v2,h/2));
+    const v4=add(v,c,h), d=gravity(id,t+h,add(r,v3,h));
+    const integrate=(x,k,l,m,n)=>x.map((y,i)=>y+h*(k[i]+2*l[i]+2*m[i]+n[i])/6);
+    return {t:t+h, r:integrate(r,v,v2,v3,v4), v:integrate(v,a,b,c,d)};
+  }
+  function propagate(id,start,end,factor=1) {
+    const samples=[start];
+    let p=start;
+    while(p.t<end) {
+      const dt=norm(p.r)<25000 || norm(sub(p.r,moon(id,p.t)))<12000 ? 10 : 120;
+      p=step(id,p,Math.min(end-p.t,dt*factor));
+      samples.push(p);
+    }
+    return samples;
+  }
+  // Effective impulses reconstructed offline by fit.cjs, in km/s.
+  const fits = {
+    11: {sep:16801.72, first:[.001684071548,-.003147709808,-.004954998556],
+      correction:[.004624897952,-.004063965493,-.000008609905]},
+    17: {sep:17102.3, first:[-.000406693308,.000374116387,-.000011906465],
+      correction:[.001307930775,-.002099592489,-.001960151289]},
+  };
+  function legs(id,corrected=true,factor=1) {
+    if (!(factor>0 && Number.isFinite(factor))) throw RangeError('Bad integration step');
+    const {sep,first,correction}=fits[id], {mid,end}=sky[id];
+    const t=launch.profile(id).tli;
+    const run=(p,dv,until)=>propagate(id,{...p,v:add(p.v,dv)},until,factor);
+    const a=propagate(id,{t,...launch.state(id,t)},sep,factor);
+    const b=run(a.at(-1),first,mid);
+    const c=run(b.at(-1),corrected ? correction : [0,0,0],end);
+    return [a,b,c];
+  }
+  const cache=new Map();
+  function state(id,t,corrected=true) {
+    if (!Number.isFinite(t) || t<0 || t>sky[id].end) throw RangeError('Outside flight');
+    if (t<=launch.profile(id).tli) return launch.state(id,t);
+    const key=id+':'+corrected;
+    if (!cache.has(key)) cache.set(key,legs(id,corrected));
+    // Never smooth across impulses. Report the incoming velocity at each event.
+    const arc=cache.get(key).find(samples=>t<=samples.at(-1).t);
+    let lo=0, hi=arc.length-1;
+    while(hi-lo>1) {
+      const i=(hi+lo)>>1;
+      if(arc[i].t<=t) lo=i;
+      else hi=i;
+    }
+    return launch.between(arc[lo],arc[hi],t);
+  }
+  const api={moon,moonV,legs,state,sub,add,norm,propagate,fits};
+  if(typeof module!=='undefined') module.exports=api;
+  else globalThis.Coast=api;
+})();
+
+</script>
+<script>
+// One continuous elapsed-time clock. No wall-clock jumps on tab return.
+(() => {
+  'use strict';
+  const launch = typeof module==='undefined' ? Launch : require('./launch.js');
+  const coast = typeof module==='undefined' ? Coast : require('./coast.js');
+  function plan(id) {
+    const {mid,end}=Sky06[id];
+    const {insert,ignite,tli}=launch.profile(id);
+    return [0,insert,ignite,tli,mid,end-3600,end];
+  }
+  function phase(id,t) {
+    return plan(id).findLastIndex(time=>time<=t);
+  }
+  function rate(id,t,real) {
+    if(real) return 1;
+    const {tli}=launch.profile(id);
+    return [90,540,36,t<tli+650?90:14400,14400,300,0][phase(id,t)];
+  }
+  function tick(id,t,dt,real,route) {
+    const {end,mid}=Sky06[id];
+    const stop=route==='open'?mid:end;
+    const steps=[...plan(id),launch.profile(id).tli+650].sort((a,b)=>a-b);
+    while(dt>0 && t<stop) {
+      const next=steps.find(s=>s>t), speed=rate(id,t,real);
+      if (dt<(next-t)/speed) return Math.min(t+speed*dt,next);
+      dt-=(next-t)/speed;
+      t=next;
+    }
+    return t;
+  }
+  function observe(id,t,corrected) {
+    const {r,v}=coast.state(id,t,corrected);
+    const m=coast.moon(id,t), q=coast.sub(r,m), u=coast.sub(v,coast.moonV(id,t));
+    const s=coast.norm(r), phi=Math.asin(r[2]/s);
+    const ground=1/Math.hypot(Math.cos(phi)/6378.137,Math.sin(phi)/6356.752);
+    const latitude=Math.atan2(r[2]*(6378.137/6356.752)**2,Math.hypot(r[0],r[1]))*180/Math.PI;
+    const angle=(Math.atan2(r[1],r[0])-t*7.292115e-5)*180/Math.PI-launch.profile(id).greenwich;
+    const longitude=((angle+180)%360+360)%360-180;
+    return {r,v,m,q,u,latitude,longitude, earthAlt:s-ground, moonAlt:coast.norm(q)-1737.4,
+      earthSpeed:coast.norm(v), moonSpeed:coast.norm(u)};
+  }
+  const api={plan,phase,rate,tick,observe};
+  if(typeof module!=='undefined') module.exports=api;
+  else globalThis.Timeline=api;
+})();
+
+</script>
+<script>
+globalThis.copy06 = {
+  en:{
+    ground:'Point below the spacecraft',
+    trial:'Trial', versions:'Earlier trials', restart:'Reset', close:'Close',
+    out:'After cutoff, speed begins to fall as the spacecraft climbs. Switch to Transfer to see where the Moon will be at arrival.',
+    kicker:'Flight lab · Historical reconstruction', title:'Departure window',
+    date11:'16 Jul 1969',date17:'7 Dec 1972',
+    pad:'D-pad to move · Bottom button to choose · Right stick to scroll',
+    orbit:'Orbit', side:'Side view',transfer:'Transfer',moon:'Moon', follow:'Auto view',
+    elapsed:'Elapsed',earth:'Earth',height:'Altitude',speed:'Speed',fast:'Flight tour',jump:'Next event',
+    scrub:'Explore this leg',play:'Launch',resume:'Continue',pause:'Pause',adjust:'Apply correction',skip:'Skip correction',
+    retry:'Try the other path', privacy:'Offline · No data collected',
+    events:['Launch','Parking orbit','Restart','Injection','Correction','Final hour','Braking time'],
+    titles:['Launch from Florida','Coast around Earth','Restart the third stage','Outward bound','A small course change','Around the far side','At the braking point'],
+    guide:[
+      'Follow two real departures. Switch missions to compare their parking orbits, then decide whether to correct course on the way to the Moon.',
+      'Gravity bends the flight into a low orbit. The stage must reach the right part of that orbit before it can fire again.',
+      'The S-IVB fires for nearly six minutes. Watch the speed rise as the spacecraft pulls away from its parking orbit.',
+      'The Moon moves while you fly. The transfer view marks its arrival position with a ring. Compare it with the Moon at departure.',
+      'The crew corrected course. Apply the fitted change in velocity or let gravity alone carry you on. Can you reach the same point?',
+      'The Moon view follows the spacecraft relative to the moving Moon. Watch the gap between the two paths.',
+      'The fitted path reaches the historical target. The real crew fired the engine here to enter orbit. This replay ends just before braking.'
+    ],
+    uncertain:'In this model, rounding one input can change whether the path clears the Moon. The 3D offset measures the miss at the planned time. It cannot establish an impact.',
+    off:'Off target', miss:'This simulated coast misses the target at the scheduled burn. The offset is measured in space. It cannot establish whether the actual flight would have cleared the surface.',
+    afterChoice:'Track the spacecraft to the planned braking time. The skipped correction is a model experiment.',
+    applied:'Correction applied',skipped:'Correction skipped', cutoff:'Engine cutoff', tail:'Ten seconds after cutoff, the flight tables record the injection state.',
+    turns:'Turns · approximate', band:'Parking orbit · initial elements', burn:'Burn duration', gap:'Moon centre', delta:'Fitted velocity change',
+    error:'3D target offset',target:'Target',now:'Moon now',later:'At arrival',park:'Orbit',ignition:'Restart',
+    km:'km',deg:'Inclination',equator:'Equator',flight:'Spacecraft',fixed:'Departure replay',
+    projections:['Parking plane · Earth centred','Edge of equator · Earth centred','Earth centred · Moon in motion','Moon centred · Last hour'],
+    about:'Compare the orbits and check the evidence',launchTitle:'Why circle Earth first?',
+    launchInfo:'Both Saturn V flights reached low Earth orbit before the upper stage restarted. Apollo 11 departed over the Pacific on its second pass. Apollo 17 flew a lower orbit and restarted on its third pass near the Caribbean.',
+    reported:'Reported',period:'Period',tli:'Injection speed',refHeight:'Apsides',
+    datum:'The parking heights use NASA’s 3,443.934 nautical mile reference sphere. The live Earth height uses an ellipsoid. The two can differ even at insertion. Speeds are inertial relative to the named body.',
+    method:'What is calculated?',
+    methodInfo:'The replay interpolates reported ascent states and the departure burn. Gravity and a fitted drift drive the parking orbit. Earth, Moon and Sun gravity drive the coast. Two velocity changes are fitted to the midcourse and arrival positions using the Moon Twin sky model. The alternative omits only the second change.',
+    limits:'All views are orthographic, with one scale per view. The dashed track previews the flight. Near the Moon, green marks the fitted path and orange the alternative. The arrow shows projected motion. The side view shows the tilt of the orbital plane. Symbols are enlarged, surface detail is illustrative. Lunar heights use a mean sphere. Apollo 17’s simulated clearance is sensitive to rounding of the inputs. No capture or landing is simulated.'
+  },
+  de:{
+    ground:'Punkt unter dem Raumschiff',
+    trial:'Versuch',versions:'Frühere Versuche',restart:'Neustart',close:'Schließen',
+    out:'Nach Brennschluss nimmt die Geschwindigkeit mit steigender Höhe ab. Die Transferansicht zeigt die Position des Mondes bei Ankunft.',
+    kicker:'Fluglabor · Historische Rekonstruktion',title:'Kurs zum Mond',
+    date11:'16. Juli 1969',date17:'7. Dez. 1972',
+    pad:'Steuerkreuz zum Wechseln · Untere Taste zur Auswahl · Rechter Stick zum Scrollen',
+    orbit:'Umlauf',side:'Seite',transfer:'Transfer',moon:'Mond',follow:'Automatik',
+    elapsed:'Flugzeit',earth:'Erde',height:'Höhe',speed:'Tempo',fast:'Zeitraffer',jump:'Weiter zum Ereignis',
+    scrub:'Flugabschnitt',play:'Starten',resume:'Fortsetzen',pause:'Pause',adjust:'Kurs korrigieren',skip:'Ohne Korrektur',
+    retry:'Anderen Weg testen',privacy:'Offline · Keine Datenerhebung',
+    events:['Start','Parkbahn','Zündung','Einschuss','Korrektur','Letzte Stunde','Bremszeit'],
+    titles:['Start in Florida','Auf der Parkbahn','Dritte Stufe zündet','Zum Mond','Kleine Kursänderung','Zur Mondrückseite','Am Bremspunkt'],
+    guide:[
+      'Verfolge zwei historische Flüge. Wechsle die Mission, vergleiche die Parkbahnen und entscheide dann, ob du den Kurs zum Mond korrigierst.',
+      'Die Erdanziehung krümmt die Bahn. Für den Weiterflug zum Mond muss die Stufe den richtigen Punkt der Parkbahn erreichen.',
+      'Die S-IVB brennt fast sechs Minuten. Beobachte, wie das Raumschiff beschleunigt und die Parkbahn verlässt.',
+      'Der Mond bewegt sich während des Flugs. In der Transferansicht markiert ein Ring seine spätere Position. Vergleiche sie mit der Position beim Abflug.',
+      'Die Besatzung korrigierte ihren Kurs. Übernimm die berechnete Geschwindigkeitsänderung oder fliege allein unter dem Einfluss der Schwerkraft weiter. Erreichst du denselben Punkt?',
+      'Die Mondansicht zeigt die Bewegung relativ zum Mond. Beobachte den Abstand zwischen den beiden Bahnen.',
+      'Die angepasste Bahn erreicht den historischen Zielpunkt. Hier zündete das Triebwerk zum Einschwenken in die Mondbahn. Die Simulation endet direkt davor.'
+    ],
+    uncertain:'Schon eine Rundung kann entscheiden, ob die Bahn im Modell den Mond schneidet. Der Zielfehler gilt für die geplante Bremszeit und belegt keinen Einschlag.',
+    off:'Ziel verfehlt',miss:'Ohne Korrektur verfehlt das Modell zur Bremszeit den Zielpunkt. Der räumliche Abstand erlaubt keine verlässliche Aussage über eine mögliche Kollision beim echten Flug.',
+    afterChoice:'Beobachte den Flug bis zur geplanten Bremszeit. Der Flug ohne Korrektur ist ein Gedankenexperiment im Modell.',
+    applied:'Kurs korrigiert',skipped:'Ohne Korrektur',cutoff:'Brennschluss',tail:'Zehn Sekunden nach Brennschluss ist der Einschuss in die Transferbahn in den Flugtabellen erfasst.',
+    turns:'Umläufe · ungefähr',band:'Parkbahn · Anfangswerte',burn:'Brenndauer',gap:'Zum Mondzentrum',delta:'Berechnete Korrektur',
+    error:'Räumlicher Zielfehler',target:'Ziel',now:'Mond jetzt',later:'Bei Ankunft',park:'Orbit',ignition:'Zündung',
+    km:'km',deg:'Neigung',equator:'Äquator',flight:'Raumschiff',fixed:'Abflugbahn',
+    projections:['Parkbahnebene · Erdzentriert','Blick entlang des Äquators','Erdzentriert · Mond in Bewegung','Mondzentriert · Letzte Stunde'],
+    about:'Bahnen vergleichen und Quellen prüfen',launchTitle:'Warum zuerst die Erde umkreisen?',
+    launchInfo:'Beide Saturn-V-Flüge erreichten zuerst eine niedrige Erdumlaufbahn. Bei Apollo 11 zündete die Oberstufe im zweiten Umlauf über dem Pazifik. Apollo 17 flog tiefer und zündete im dritten Umlauf nahe der Karibik.',
+    reported:'Flugdaten',period:'Periode',tli:'Tempo beim Einschuss',refHeight:'Apsiden',
+    datum:'Die Parkbahnhöhen beziehen sich auf die NASA-Kugel mit 3.443,934 Seemeilen Radius. Die aktuelle Erdhöhe nutzt ein Ellipsoid. Die Werte können schon beim Einschwenken voneinander abweichen. Geschwindigkeiten gelten im Inertialsystem des genannten Körpers.',
+    method:'Was ist berechnet?',
+    methodInfo:'Die Simulation interpoliert den Aufstieg und die Zündung zum Mond anhand von Flugdaten. Erdgravitation und eine angepasste Drift bestimmen die Parkbahn. Danach wirkt die Gravitation von Erde, Mond und Sonne. Zwei Geschwindigkeitsänderungen sind mit dem Himmelsmodell von Moon Twin an zwei Positionen angepasst. Die Alternative lässt die zweite Korrektur aus.',
+    limits:'Alle Ansichten sind orthografisch und jeweils maßstäblich. Gestrichelte Linien zeigen die Vorschau, die Seitenansicht die Neigung. Am Mond ist die angepasste Bahn grün und die Alternative orange. Der Pfeil zeigt die projizierte Bewegung. Symbole sind vergrößert, Oberflächen illustriert. Mondhöhen beziehen sich auf eine mittlere Kugel. Bei Apollo 17 hängt der berechnete Abstand zur Oberfläche stark von Rundungen ab. Abbremsen und Landung sind nicht simuliert.'
+  }
+};
+
+</script>
+<script>
+// Fixed illustrative lighting and invented surface detail. Neither disk supplies
+// coordinates to the flight or visibility model. Bake each texture only once.
+(() => {
+  'use strict';
+  const size = 448;
+  const mix = (a,b,t) => a+(b-a)*t;
+  const unit = x => Math.max(0, Math.min(1,x));
+  const smooth = t => t*t*(3-2*t);
+  function seed(n) {
+    return () => (n = (Math.imul(n,1664525)+1013904223) >>> 0) / 4294967296;
+  }
+  const lattice = Float32Array.from({length:65536},seed(2081));
+  function noise(x,y) {
+    const i=Math.floor(x), j=Math.floor(y), p=i+256*j;
+    const u=smooth(x-i), v=smooth(y-j);
+    return mix(mix(lattice[p&65535],lattice[(p+1)&65535],u),
+      mix(lattice[(p+256)&65535],lattice[(p+257)&65535],u),v)-.5;
+  }
+  function clouds(x,y) {
+    // Stretch along latitude, twist around pressure centres, break into wisps.
+    const ax=x-(y<0?-.64:.94), ay=y-(y<0?-.61:.55);
+    const spin=(y<0?3.5:-4)*Math.exp(-9*(ax*ax+ay*ay));
+    const a=2.8*(x-ax+ax*Math.cos(spin)-ay*Math.sin(spin));
+    const b=6.2*(y-ay+ay*Math.cos(spin)+ax*Math.sin(spin));
+    const u=a+.55*noise(4*a,b)+.16*noise(9*a,3*b);
+    const v=b+.73*noise(2*a,b)+.19*noise(9*a,4*b);
+    const vapor=noise(u,v)+.58*noise(2*u,2*v)+.45*noise(6*u,5*v)+
+      .31*noise(14*u,13*v)+.23*noise(40*u,24*v);
+    return smooth(unit(1.63*vapor+.15+.33*noise(295*x,315*y)));
+  }
+  function earth(p,i,x,y,z,light) {
+    const lon=Math.atan2(.95*x-.31*y,z), lat=Math.asin(.31*x+.95*y);
+    const coast=noise(2*lon,2*lat+31)+.44*noise(5*lon,6*lat)+.2*noise(lon*14,lat*16)
+      +.12*noise(lon*43,lat*39)+.055*noise(lon*103,lat*89);
+    const land=smooth(unit(28*(coast-.14)));
+    const sand=unit(4*noise(3*lon,4*lat+17)+.52);
+    const shelf=unit(1-10*Math.abs(coast-.12));
+    const glint=95*Math.exp(-32*((x+.406)**2+(y+.17)**2));
+    const water=glint*(1-land);
+    const cloud=Math.max(clouds(lon,lat),unit((Math.abs(lat)-1.21)*6));
+    const sun=Math.sqrt(unit(light)), haze=(1-z)**2;
+    const rim=(sun+.08)*(haze+.5*haze**4);
+    const r=mix(9+water,53+143*sand,land);
+    const g=mix(62+water+52*shelf,88+64*sand,land);
+    const b=mix(132+water+37*shelf,63+29*sand,land);
+    p[i]=3+sun*mix(r,255,cloud)+112*rim;
+    p[i+1]=10+sun*mix(g,254,cloud)+168*rim;
+    p[i+2]=24+sun*mix(b,255,cloud)+223*rim;
+  }
+
+  // Project each impact bowl onto the sphere, compressing it towards the limb.
+  function impacts() {
+    const heights=new Float32Array(size*size), rng=seed(1969);
+    for(let n=0;n<2800;n++) {
+      const x=2*rng()-1,y=2*rng()-1,z=Math.sqrt(1-x*x-y*y);
+      if (!(z>.12)) continue;
+      const r=1+30/(1+n/22)*rng()+1.25*rng();
+      const cx=(x+1)*size/2, cy=(y+1)*size/2, bound=1.6*r;
+      for(let j=Math.max(0,Math.floor(cy-bound));j<Math.min(size,cy+bound);j++) {
+        for(let i=Math.max(0,Math.floor(cx-bound));i<Math.min(size,cx+bound);i++) {
+          const u=(i-cx)/r, v=(j-cy)/r, w=(x*u+y*v)/z;
+          const d=Math.sqrt(u*u+v*v+w*w);
+          if(d<1.6) heights[j*size+i]+=r*(.33*Math.exp(-28*(d-1)**2)-unit(1.1-d*d));
+        }
+      }
+    }
+    return heights;
+  }
+
+  function moon(p,i,x,y,z,light,bowls) {
+    const u=Math.atan2(x,z), v=Math.asin(y);
+    const basin=noise(3.1*u+1,3.1*v+3)+.36*noise(6*u,6*v)+.19*noise(17*u,17*v);
+    const high=smooth(unit(basin*6+1.24));
+    const stone=104+84*high+26*noise(12*u,13*v)+41*noise(37*u,38*v)+53*noise(129*u,131*v);
+    const k=i/4;
+    const slope=(bowls[k+1]-bowls[k-1])*.34+(bowls[k+size]-bowls[k-size])*.16;
+    const relief=(slope||0)+(.1+.24*high)*noise(216*u,214*v);
+    const sun=unit(light+.68*relief*unit(8*light+1));
+    const brightness=stone*(.13+.98*Math.sqrt(sun));
+    p[i]=brightness;
+    p[i+1]=brightness+3;
+    p[i+2]=brightness+11-12*sun;
+  }
+
+  function planet(paint) {
+    let disk;
+    return (ctx,x,y,r) => {
+      if (!disk) {
+        disk=document.createElement('canvas');
+        disk.width=disk.height=size;
+        const c=disk.getContext('2d');
+        const image=c.createImageData(size,size);
+        const bowls=paint===moon ? impacts() : null;
+        for(let row=0; row<size; row++) for(let col=0; col<size; col++) {
+          const a=(2*col+1)/size-1, b=(2*row+1)/size-1;
+          const z=Math.sqrt(1-a*a-b*b);
+          if (!(z>=0)) continue;
+          const i=4*(row*size+col);
+          paint(image.data,i,a,b,z,-.738*a-.327*b+.59*z,bowls);
+          image.data[i+3]=255*unit(z*z*size*.32);
+        }
+        c.putImageData(image,0,0);
+      }
+      ctx.save();
+      ctx.imageSmoothingEnabled=true;
+      ctx.imageSmoothingQuality='high';
+      if (paint===earth) {
+        const glow=ctx.createRadialGradient(x,y,r*.99,x,y,r*1.17);
+        glow.addColorStop(0,'#3fbcff82');
+        glow.addColorStop(.23,'#237cff38');
+        glow.addColorStop(1,'#237cff00');
+        ctx.fillStyle=glow;
+        ctx.fillRect(x-1.17*r,y-1.17*r,r*2.34,r*2.34);
+      }
+      ctx.drawImage(disk,x-r,y-r,2*r,2*r);
+      ctx.restore();
+    };
+  }
+  globalThis.Planets=Object.freeze({earth:planet(earth), moon:planet(moon)});
+})();
+
+</script>
+<script>
+// The same 3D trajectory in four orthographic views. No axis warping.
+(() => {
+  'use strict';
+  const canvas=document.getElementById('map'), c=canvas.getContext('2d');
+  if(!c) {
+    document.getElementById('maps').hidden=true;
+    globalThis.Chart06={draw(){}};
+    return;
+  }
+  const tau=Math.PI*2, gold='#ffcb74', green='#82f2d0', ice='#9ccfff', coral='#ff987c';
+  const {norm,sub,add,moon,state}=Coast;
+  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+  const unit=a=>a.map(x=>x/norm(a));
+  const vertical=(x,direction)=>unit(add(direction,x,-dot(x,direction)));
+  const points=(a,b,n,fn)=>Array.from({length:n+1},(_,i)=>fn(i===n?b:a+(b-a)*i/n));
+  const small=()=>canvas.clientWidth<510;
+  function line(path,color,width=4,dash=[]) {
+    c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();
+    for(const [x,y] of path) c.lineTo(x,y);
+    c.stroke(); c.setLineDash([]);
+  }
+  function dotAt([x,y],r,ink,border,width=3) {
+    c.beginPath();c.arc(x,y,r,0,tau);
+    if(ink) { c.fillStyle=ink;c.fill(); }
+    if(border){c.strokeStyle=border;c.lineWidth=width;c.stroke();}
+  }
+  function print(s,x,y,ink='#edf6ff',align='center',size=27) {
+    c.font='600 '+(small()?Math.max(42,size):size)+'px system-ui, sans-serif';
+    c.textAlign=align;c.textBaseline='middle';
+    c.lineWidth=7;c.strokeStyle='#071122';c.strokeText(s,x,y);
+    c.fillStyle=ink;c.fillText(s,x,y);
+  }
+  function scale(k,d) {
+    line([[41,727],[41,744],[41+k*d,744],[41+k*d,727]],'#c5ddf5',3);
+    print(d.toLocaleString('fr-FR')+' km',41,694,'#d1e5fa','left',24);
+  }
+  function ship([x,y],[x2,y2],color=gold) {
+    c.save();c.translate(x,y);c.rotate(Math.atan2(y2-y,x2-x));
+    if(small()) c.scale(1.34,1.34);
+    dotAt([0,0],31,'#031327b3',color,2);
+    c.beginPath();c.moveTo(24,0);c.lineTo(-16,-15);c.lineTo(-9,0);c.lineTo(-16,15);
+    c.closePath();c.fillStyle=color;c.fill();c.restore();
+  }
+  const background=document.createElement('canvas');
+  background.width=1440;background.height=800;
+  const bg=background.getContext('2d');
+  const g=bg.createRadialGradient(400,410,80,540,370,890);
+  g.addColorStop(0,'#1b3859');g.addColorStop(.71,'#081529');g.addColorStop(1,'#060d19');
+  bg.fillStyle=g;bg.fillRect(0,0,1440,800);
+  let seed=8731;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  for(let i=0;i<1650;i++){
+    bg.fillStyle='rgba(195,220,255,'+(.15+random()*.65)+')';
+    bg.beginPath();bg.arc(random()*1440,random()*800,.4+random()**5*1.6,0,tau);bg.fill();
+  }
+  for(let i=60;i<1440;i+=120) for(let j=40;j<800;j+=120){
+    bg.fillStyle='#bad8ff38';bg.fillRect(i-6,j,13,1);bg.fillRect(i,j-6,1,13);
+  }
+
+  // Prepare the projected tracks once per flight, including the two alternatives.
+  const cache=new Map();
+  function track(id,view,corrected) {
+    const key=[id,view,corrected].join('/');
+    if(cache.has(key)) return cache.get(key);
+    const p=Launch.profile(id), {end,target}=Sky06[id];
+    let x,y,k,ox,oy,start=0,stop=end;
+    if(view===0){
+      const a=state(id,p.ignite);
+      const radial=unit(a.r), forward=vertical(radial,a.v);
+      const theta=.53;
+      x=add(radial.map(q=>q*Math.cos(theta)), forward,Math.sin(theta));
+      y=add(forward.map(q=>q*Math.cos(theta)),radial,-Math.sin(theta));
+      ox=446;oy=392;k=.046;stop=p.tli+650;
+    } else if(view===1){
+      // Look along the ascending node so inclination is a true angle.
+      const {r,v}=state(id,p.insert);
+      const node=unit(sub(r.map(a=>a*v[2]),v.map(a=>a*r[2])));
+      x=[-node[1],node[0],0];
+      y=[0,0,1];ox=702;oy=400;k=.053;stop=p.tli+650;
+    } else if(view===2){
+      const a=moon(id,0),b=moon(id,end);
+      x=unit(add(a,b));y=vertical(x,b);
+      k=Math.min(1060/dot(x,b),607/dot(y,sub(b,a)));oy=400;ox=(1440-k*dot(x,b))/2;
+    } else {
+      start=end-3600;
+      const {u}=Timeline.observe(id,end,true);
+      y=unit(target);x=vertical(y,u);
+      ox=1033;oy=440;k=.126;
+    }
+    const project=r=>[ox+k*dot(x,r),oy-k*dot(y,r)];
+    const sample=t=>{
+      const r=state(id,t,corrected).r;
+      return {t,xy:project(view===3?sub(r,moon(id,t)):r)};
+    };
+    const path=view<=1 ? [...points(0,p.insert,96,sample),...points(p.insert,p.ignite,620,sample),
+      ...points(p.ignite,p.tli,100,sample),...points(p.tli,stop,100,sample)] :
+      view===2 ? [...points(0,p.tli,350,sample),...points(p.tli,p.tli+7200,170,sample),
+        ...points(p.tli+7200,end,420,sample)] : points(start,end,210,sample);
+    const result={p,project,path,ox,oy,k,start,stop,sample};
+    cache.set(key,result);
+    return result;
+  }
+
+  function profile(id,t,l,p) {
+    // Time series use independent axes and stay separate from the spatial plot.
+    const burn=t>=p.ignite, parking=!burn && t>=p.insert;
+    const from=burn?p.ignite:parking?p.insert:0, to=burn?p.tli:parking?p.ignite:p.insert;
+    const min=parking?160:0, max=burn?400:parking?205:200;
+    const place=sec=>{
+      const {earthAlt}=Timeline.observe(id,sec,true);
+      return [955+390*(sec-from)/(to-from),510-237*(earthAlt-min)/(max-min)];
+    };
+    const key='height'+id+from;
+    if(!cache.has(key)) cache.set(key,points(from,to,100,place));
+    print(l.earth+' · '+l.height,955,176,ice,'left',31);
+    print(max+' km',955,235,'#cbdef5','left',24);
+    for(const n of [0,.5,1])line([[955,510-n*237],[1345,510-n*237]],'#9ac5fa75',2,n===0?[]:[7,7]);
+    line(cache.get(key),green,5);
+    print(parking?'160 km':'0',955,554,ice,'left');
+    print(parking?'+'+Math.round((to-from)/60)+' min':'+'+Math.round(to-from)+' s',1345,554,ice,'right');
+    print(parking?l.events[1]:burn?l.events[2]+' → '+l.events[3]:l.events[0]+' → '+l.park,955,635,'#e1edff','left');
+    dotAt(place(Math.min(to,t)),11,gold,'#071323',4);
+  }
+  function draw(id,t,view,route,s,l) {
+    const correct=route!=='skip';
+    const {p,project,path,ox,oy,k,start,stop,sample}=track(id,view,correct);
+    const {end,target}=Sky06[id];
+    const on=t>=start && t<=stop;
+    const r=view===3?s.q:s.r,v=view===3?s.u:s.v;
+    const a=project(r);
+    c.drawImage(background,0,0);
+    if(view<=1){
+      Planets.earth(c,ox,oy,6378.137*k);
+      if(view===0){
+        profile(id,t,l,p);
+        const [px,py]=sample(p.ignite).xy;
+        line([[px,py],[px+56,py+57],[px+139,py+57]],gold,2);
+        print(l.ignition,px+60,py+108,gold);
+        dotAt([px,py],12,'#071124',gold,4);
+      } else {
+        dotAt([ox,oy],6378*k,'#03163366');
+        line([[113,oy],[1327,oy]],ice,3,[13,9]);
+        print(l.equator,1294,oy+48,ice,'right');
+        const inc=p.inc*Math.PI/180;
+        line([[ox+503*Math.cos(inc),oy-503*Math.sin(inc)],[ox-503*Math.cos(inc),oy+503*Math.sin(inc)]],green,3,[10,10]);
+        line(points(0,inc,40,x=>[ox+438*Math.cos(x),oy-438*Math.sin(x)]),gold,5);
+        print(p.inc.toFixed(2).replace('.',l===copy06.de?',':'.')+'°',ox+515,oy-130,gold);
+      }
+    } else if(view===2) {
+      const m=project(s.m), b=project(moon(id,end));
+      line(points(0,end,160,j=>project(moon(id,j))),ice,3,[12,9]);
+      Planets.earth(c,ox,oy,6378.137*k);
+      dotAt([ox,oy],6378.137*k+9,null,ice,2);
+      print(l.earth,ox,oy+68,ice);
+      dotAt(b,20,null,green,4);
+      print(l.later,b[0],b[1]-51,green);
+      dotAt(m,1737.4*k,'#fff');
+      dotAt(m,13,null,ice,3);
+      if(Math.hypot(m[0]-b[0],m[1]-b[1])>59) print(l.now,m[0],m[1]+50,ice);
+    } else {
+      Planets.moon(c,ox,oy,1737.4*k);
+      const q=project(target);
+      if(route!=='open') {
+        const alt=track(id,view,!correct).path;
+        line(alt.map(p=>p.xy),correct?coral:green,4,[6,9]);
+        dotAt(alt.at(-1).xy,10,correct?coral:green);
+      }
+      dotAt(q,20,null,green,3);
+      print(l.target,q[0],q[1]-55,green);
+      print(l.moon,ox,oy+17);
+    }
+    const color=view===3&&!correct?coral:green;
+    line(path.map(p=>p.xy),color,4,[11,9]);
+    if(view<=1) line(path.filter(e=>e.t>=p.ignite && e.t<=p.tli).map(e=>e.xy),gold,7);
+    if(t>=start){
+      const flown=path.filter(e=>e.t<=t).map(e=>e.xy);
+      if(on) flown.push(a);
+      line(flown,'#020c17bb',9);
+      line(flown,view===3?color:gold,5);
+    }
+    if(on) ship(a,project(add(r,v)),view===3&&!correct?coral:gold);
+    else print(t<start?l.events[5]:l.fixed,45,65,ice,'left',26);
+    scale(k,view===3?1000:view===2?50000:3000);
+  }
+  globalThis.Chart06={draw};
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const label=(id,s)=>{ if($(id).textContent!==s) $(id).textContent=s; };
+  const pressed=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
+  const two=x=>String(Math.floor(x)).padStart(2,'0');
+  const clock=t=>[t/3600,t%3600/60,t%60].map(two).join(':');
+  const frames=['Earth','Side','Transfer','Moon'];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let id=11, t=0, route='open', real=false, running=false, view=-1, last=0;
+  let lang=navigator.language.startsWith('de')?'de':'en', l=copy06[lang];
+  const num=(x,d=0)=>x.toFixed(d).replace('.',lang==='de'?',':'.');
+  const km=x=>num(x).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' km';
+  const range=p=>num(p.low,1)+'–'+num(p.high,1)+' km';
+  const bearing=p=>num(p.inc,3)+'°';
+  function translate() {
+    l=copy06[lang];
+    document.documentElement.lang=lang;
+    document.title=l.title+' · Moon Commons';
+    for (const el of document.querySelectorAll('[data-t]')) el.textContent=l[el.dataset.t];
+    label('language',lang==='en'?'DE':'EN');
+    $('close').setAttribute('aria-label',l.close);
+    const rows=[[l.refHeight,range],[l.deg,bearing],[l.period,p=>num(p.period/60,2)+' min'],
+      [l.burn,p=>num(p.cutoff-p.ignite,2)+' s'],[l.tli,(p,m)=>num(Coast.norm(Launch.state(m,p.tli).v),3)+' km/s']];
+    $('comparison').replaceChildren();
+    for(const [key,f] of rows) {
+      const row=$('comparison').insertRow();
+      row.insertCell().textContent=key;
+      for(const m of [11,17]) row.insertCell().textContent=f(Launch.profile(m),m);
+    }
+    events();
+  }
+  function events() {
+    Timeline.plan(id).forEach((time,i)=>{
+      const b=$('e'+i), span=document.createElement('span');
+      span.textContent=clock(time);
+      b.replaceChildren(l.events[i],span);
+    });
+  }
+  function draw() {
+    const p=Launch.profile(id), times=Timeline.plan(id), i=Timeline.phase(id,t);
+    const {mid,end,target}=Sky06[id];
+    const wait=t===mid && route==='open', done=t===end;
+    const lunar=i>=5, skipped=route==='skip', state=Timeline.observe(id,t,!skipped);
+    const choice=i===4 && !wait;
+    const leaving=i===3 && t<p.tli+650;
+    const tail=i===2 && t>=p.cutoff;
+    document.body.dataset.phase=i;
+    document.body.dataset.route=route;
+    label('clock',clock(t));
+    $('location').hidden=i>2 && !leaving;
+    if(!$('location').hidden) {
+      const {latitude:lat,longitude:lon}=state;
+      const latStr=num(Math.abs(lat),1)+'° '+(lat<0?'S':'N');
+      const lonStr=num(Math.abs(lon),1)+'° '+(lon<0?'W':lang==='de'?'O':'E');
+      label('subpoint',latStr+' · '+lonStr);
+    }
+    const ref=lunar?l.moon:l.earth;
+    label('origin',ref+' · '+l.height);
+    label('speedTitle',ref+' · '+l.speed);
+    label('height',km(lunar?state.moonAlt:state.earthAlt));
+    label('speed',num(lunar?state.moonSpeed:state.earthSpeed,3)+' km/s');
+    label('turn',done && skipped?l.off:choice?(skipped?l.skipped:l.applied):tail?l.cutoff:l.titles[i]);
+    label('status',done && skipped?(id===17?l.uncertain:l.miss):choice?l.afterChoice:tail?l.tail:leaving?l.out:l.guide[i]);
+    label('phase','0'+(i+1)+' / 07  ·  Apollo '+id);
+    const f=[
+      [l.band,range(p)+' · '+bearing(p)],
+      [l.turns,num((t-p.insert)/p.period,2)],
+      [l.burn,num(p.cutoff-p.ignite,2)+' s'],
+      [l.gap,km(Coast.norm(state.q))],
+      [l.delta,num(1000*Coast.norm(Coast.fits[id].correction),2)+' m/s'],
+      [l.error,km(Coast.norm(Coast.sub(state.q,target)))],
+    ];
+    const [key,value]=f[done?5:i===5||choice?3:i];
+    label('measure',key);label('read',value);
+    label('rate',done||wait?'':Timeline.rate(id,t,real)+'×');
+    label('play',running?l.pause:t===0?l.play:l.resume);
+    $('transport').hidden=done||wait;
+    $('routes').hidden=!wait;
+    $('retry').hidden=route==='open';
+    pressed('auto',!real);pressed('real',real);
+    pressed('m11',id===11);pressed('m17',id===17);
+    const camera=view>=0?view:lunar?3:t>=p.tli+650?2:0;
+    label('projection',l.projections[camera]);
+    pressed('follow',view<0);
+    frames.forEach((s,j)=>pressed('frame'+s,camera===j));
+    times.forEach((_,j)=>{
+      $('e'+j).setAttribute('aria-current',j===i?'step':'false');
+      $('e'+j).disabled=j>4 && route==='open';
+    });
+    const leg=Math.min(i,done?5:wait?3:6);
+    $('slider').value=Math.round(10000*(t-times[leg])/(times[leg+1]-times[leg]));
+    $('slider').setAttribute('aria-valuetext',clock(t));
+    Chart06.draw(id,t,camera,route,state,l);
+  }
+  function reveal() {
+    if(innerWidth>820) return;
+    const controls=document.querySelector('.controls'), screen=$('screen');
+    const top=screen.getBoundingClientRect().top, bottom=controls.getBoundingClientRect().bottom;
+    if(bottom-top<innerHeight && (top<0 || bottom>innerHeight)) {
+      screen.scrollIntoView({block:'start'});
+    } else if(controls.getBoundingClientRect().top<0 || bottom>innerHeight) {
+      controls.scrollIntoView({block:'center'});
+    }
+  }
+  function start() {
+    running=true; last=performance.now();
+    draw(); reveal();
+  }
+  function animate(now) {
+    requestAnimationFrame(animate);
+    if(running && now-last>=(reduced.matches?240:30)) {advance(now);draw();}
+  }
+  function advance(now=performance.now()) {
+    if(!running || now<=last) return;
+    t=Timeline.tick(id,t,(now-last)/1000,real,route);
+    last=now;
+    const stop=route==='open'?Sky06[id].mid:Sky06[id].end;
+    if(t===stop) {
+      running=false;
+      const focus=document.activeElement;
+      draw();
+      if($('transport').contains(focus)) $(route==='open'?'adjust':'retry').focus({preventScroll:true});
+      reveal();
+    }
+  }
+  function seek(time) {
+    running=false;
+    t=time;
+    if(t<Sky06[id].mid) route='open';
+    draw();
+  }
+  function select(m) {
+    view=m!==id && view===1 ? 1 : -1;id=m;events();seek(0);
+  }
+  $('m11').onclick=()=>select(11);
+  $('m17').onclick=()=>select(17);
+  $('reset').onclick=()=>select(id);
+  $('language').onclick=()=>{ lang=lang==='en'?'de':'en';translate();draw(); };
+  $('versions').onclick=()=>{ advance();running=false;draw();$('log').showModal(); };
+  $('close').onclick=()=>$('log').close();
+  $('play').onclick=()=>{ if(running) {advance();running=false;draw();} else start(); };
+  $('auto').onclick=()=>{advance();real=false;draw();};
+  $('real').onclick=()=>{advance();real=true;draw();};
+  $('jump').onclick=()=>{
+    seek(Timeline.plan(id)[Timeline.phase(id,t)+1]);reveal();
+    if($('transport').hidden) $(route==='open'?'adjust':'retry').focus({preventScroll:true});
+  };
+  for(let i=0;i<7;i++) $('e'+i).onclick=()=>{
+    if(i===4) route='open';
+    seek(Timeline.plan(id)[i]);reveal();
+  };
+  let legStart=null;
+  const sliderLeg=()=>Math.min(Timeline.phase(id,t),route==='open'?3:5);
+  $('slider').onpointerdown=()=>{running=false;legStart=sliderLeg();draw();};
+  $('slider').oninput=()=>{
+    const a=Timeline.plan(id), i=legStart??sliderLeg();
+    seek(a[i]+(a[i+1]-a[i])*(+$('slider').value/10000));
+  };
+  for(const name of ['pointerup','pointercancel','blur']) $('slider').addEventListener(name,()=>{legStart=null;});
+  for(const r of ['adjust','skip']) $(r).onclick=()=>{
+    route=r;view=-1;start();$('play').focus({preventScroll:true});
+  };
+  $('retry').onclick=()=>{route='open';view=-1;seek(Sky06[id].mid);$('adjust').focus({preventScroll:true});};
+  frames.forEach((s,j)=>$('frame'+s).onclick=()=>{view=j;draw();});
+  $('follow').onclick=()=>{view=-1;draw();};
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){advance();running=false;draw();} });
+  addEventListener('resize',draw);
+  translate();draw();requestAnimationFrame(animate);
+})();
+
+</script>
+<script>
+// Adapted from Trial 03. Each shift can replace the whole panel.
+// Treat the D-pad like forward/backward Tab. Only operate local controls.
+(() => {
+  'use strict';
+  const dialog = document.getElementById('log');
+  const hint = document.getElementById('padHint');
+  const forget = () => { armed = false; };
+  let armed = false, index, id, inDialog = false, last;
+  addEventListener('blur', forget);
+  addEventListener('gamepaddisconnected', forget);
+  document.addEventListener('visibilitychange', forget);
+
+  function move(direction) {
+    const controls = [...document.querySelectorAll('button, summary')]
+      .filter(el => !el.disabled && el.getClientRects().length && !dialog.contains(el));
+    const i = controls.indexOf(document.activeElement);
+    const target = i < 0 ? controls.find(el => el.closest('section'))
+      : controls[(i+direction+controls.length) % controls.length];
+    target?.focus();
+  }
+
+  function tick(time) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(100,time-(last ?? time))/1000;
+    last = time;
+    if (document.hidden || !document.hasFocus()) return;
+    let pad;
+    try { pad = Array.from(navigator.getGamepads?.() || []).find(p => p?.mapping==='standard'); }
+    catch { /* No gamepad access. Touch and keyboard remain available. */ }
+    if (!pad) {
+      if (!hint.hidden) hint.hidden = true;
+      armed = false;
+      return;
+    }
+    if (hint.hidden) hint.hidden = false;
+    if (index!==pad.index || id!==pad.id || inDialog!==dialog.open) {
+      index = pad.index;
+      id = pad.id;
+      inDialog = dialog.open;
+      armed = false;
+    }
+    const pressed = i => pad.buttons[i]?.pressed;
+    const button = [0,1,12,13,14,15].find(pressed);
+    const scroll = Math.abs(pad.axes[3]) > .35 ? pad.axes[3] : 0;
+    if (!armed) {
+      armed = !scroll && button===undefined;
+      return;
+    }
+    if (button!==undefined) {
+      armed = false;
+      if (dialog.open) {
+        if (button===0 || button===1) dialog.close();
+      } else if (button===0) {
+        const focus = document.activeElement;
+        if (focus.matches('button, summary')) focus.click();
+        else move(1);
+      } else if (button>=12) {
+        move(button===12 || button===14 ? -1 : 1);
+      }
+    } else if (scroll) {
+      (dialog.open ? dialog : window).scrollBy(0,scroll*420*dt);
+    }
+  }
+
+  if (navigator.getGamepads) requestAnimationFrame(tick);
+})();
+
+</script>
+</body>
+</html>
