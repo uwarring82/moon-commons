@@ -1,4 +1,4 @@
-"""Stage four independent trials. Preserve all three prior publications."""
+"""Stage five independent trials. Preserve all four prior publications."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -12,6 +12,7 @@ DIGESTS = {
     'second-signal': '66c0fe8a0b84e5176aeaa52f908b5304d8857a8855349235dc32ba39a302c677',
     'third-signal': '3048462c07b6fdbc5727aa0a97a1d9d3d402b62047da3b17a07873fe351eb911',
     'fourth-signal': '0cdbe62fb203e80f7305a6c828a2cea8f8223203fbcefe416873ca6db1c16399',
+    'fifth-signal': 'd86218e9bf94a4a1e4f3f7323875bdb51904934e85f5bfe36de94c75fb07cea8',
 }
 
 
@@ -25,21 +26,20 @@ def archive(source):
             ['git', 'show', f'{TRIAL_02_RELEASE}:second-signal/index.html'],
             cwd=ROOT, stderr=subprocess.PIPE)
     except subprocess.CalledProcessError:
-        raise SystemExit('Fetch the gh-pages history or pass --trial-02 FILE. See fourth-signal/README.md.') from None
+        raise SystemExit('Fetch the gh-pages history or pass --trial-02 FILE. See fifth-signal/README.md.') from None
 
 
 def build(output, trial_02=None):
     files = {name: subprocess.check_output([sys.executable, ROOT / name / 'pack.py'])
-             for name in ('first-signal', 'third-signal', 'fourth-signal')}
+             for name in DIGESTS if name != 'second-signal'}
     files['second-signal'] = archive(trial_02)
     for name, expected in DIGESTS.items():
         if sha256(files[name]).hexdigest() != expected:
             raise ValueError(f'{name} differs from its release digest')
-    for trial, earlier in (
-        ('third-signal', ('first-signal', 'second-signal')),
-        ('fourth-signal', ('first-signal', 'second-signal', 'third-signal')),
-    ):
-        for name in earlier:
+    # From Trial 03 onward the selector lists all earlier releases.
+    trials = list(DIGESTS)
+    for i, trial in enumerate(trials[2:], start=2):
+        for name in trials[:i]:
             link = f'href="https://uwarring82.github.io/moon-commons/{name}/"'.encode()
             if link not in files[trial]:
                 raise ValueError(f'{trial} is missing its link to {name}')
@@ -49,7 +49,7 @@ def build(output, trial_02=None):
         (output / name).mkdir()
         (output / name / 'index.html').write_bytes(files[name])
         print(name, digest)
-    (output / 'index.html').write_bytes(files['fourth-signal'])
+    (output / 'index.html').write_bytes(files[trials[-1]])
 
 
 if __name__ == '__main__':
