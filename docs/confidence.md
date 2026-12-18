@@ -29,6 +29,32 @@ Shift every code 3 native elevation coherently by −1 m, then separately by +1 
 
 Successful matches can still have correlated errors. The survey's [relative vertical precision](https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_NAC_DTMS) is 0.77 m at 90% confidence. The 1.81 m RMS difference against seven LOLA tracks includes error from both products. Neither statistic supplies a per-pixel Gaussian width or a probability of clearance. The [stereo methods paper](https://doi.org/10.1016/j.icarus.2016.05.012) discusses terrain quality. Resolving local errors would require further evidence, including checking shaded relief for seams or processing artifacts and independent elevations or justified spatial covariance. Geometric clearance alone cannot predict radio reception.
 
+## Can one pixel explain the shift at C?
+
+**Only part of it.** At C with the 1.5 m mast, the first hit lies 7.422 m east of the rover. The flagged pixel at row 8466, column 1414 has a combined bilinear weight of 0.3768 at that fixed point before rounding. The point of contact itself moves when we change the height. We therefore solved the full path again after changing only this pixel.
+
+| Native height change | First hit east of rover, one pixel (m) | Shift along path, one pixel (m) | Shift along path, all code 3 pixels (m) |
+| --- | ---: | ---: | ---: |
+| −1 m | 8.736 to 8.755 | +1.314 to +1.334 | +1.374 |
+| +1 m | 5.503 to 5.522 | −1.921 to −1.902 | −2.355 |
+
+Positive shifts point toward the relay along the horizontal projection, which runs 320 m east and 12 m north. The single-pixel limits round outwards. The last column comes from the [full PDS replay](checks/confidence.json). Both collective shifts lie outside the corresponding single-pixel limits. As the intersection moves, its supporting pixels can change. In the collective replay all four datum pixels shift by exactly 100 cm in magnitude. This common offset cancels even with nearest-centimetre rounding in exact arithmetic. Subtracting these results cannot isolate a second pixel's effect.
+
+The deepest obstruction stays at 184.00 m west, 121.95 m north with a minimum gap of −4.481 m throughout. These bounds describe only the rounding of one chosen perturbation. They give no estimate of true elevation error or of the likelihood of an artefact.
+
+### How the bounds work
+
+The [calculation](checks/pixel_sensitivity.py) projects every grid post back to native image coordinates. Exactly four posts draw on this pixel. The datum and both endpoints have zero weight. For a shift of ±1 m, the unrounded change at each affected post is its interpolation weight times ±100 cm. The original fractional centimetres are unavailable in the packed grid. For each nonintegral change, the difference between the two nearest-centimetre values must be either the floor or the ceiling of that change. The script rejects changes close to an integer at affected posts because ties to even could invalidate this step.
+
+Applying all ceilings gives the higher terrain and all floors the lower. The second bilinear interpolation has nonnegative weights. With fixed antenna tips, higher terrain can only advance first contact or leave it unchanged. It can only decrease the minimum gap or leave it unchanged. Solving both surfaces therefore bounds both results, even if the ray changes cells. The [numerical record](checks/pixel_sensitivity.json) retains extra digits for reproduction.
+
+To check the bounds with the pinned grid and the existing confidence record, run the following from the repository root. This step requires no native image download.
+
+```sh
+python3 -m unittest discover -s docs/checks
+python3 docs/checks/pixel_sensitivity.py ../moon-twin/data/terrain/apollo11-relief.i16 --check
+```
+
 ## Reconstructing the registration
 
 The [pinned grid](https://github.com/uwarring82/moon-twin/blob/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/data/terrain/grids.json) traces the close survey through an intermediate product. We tested the following reconstruction against the delivered bytes. Both PDS3 images have version v1.9, the same observation times and matching equirectangular projection fields. Both have 13,978 rows and 2,111 columns. The DTM is little-endian 32-bit floating point. The confidence map is unsigned 8-bit. Use the attached labels' image pointers to skip the different headers.

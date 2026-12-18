@@ -53,6 +53,7 @@ jobs:
           python first-signal/derive.py "$grid" --check
           python -m unittest discover -s docs/checks
           python docs/checks/ray-audit.py "$grid" --check
+          python docs/checks/pixel_sensitivity.py "$grid" --check
           python second-signal/fan.py "$grid" --check
 
   rover:
