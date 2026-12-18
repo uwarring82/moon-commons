@@ -1,22 +1,21 @@
 # Moon Commons
 
-## [Play Fold for flight · Trial 03](https://uwarring82.github.io/moon-commons/)
+## [Play The next shift · Trial 04](https://uwarring82.github.io/moon-commons/)
 
-**Will your mast fit on the rover and reach the relay?** Pick a mast, a hinge socket and a direction to fold it. Check the fit, raise the mast and send a pulse from B. Compare your builds in the test log.
+**Can the next crew finish your repair?** The rover’s mast rises, but the ridge blocks its signal. Change one thing per shift and try to reach the relay in three shifts. Play alone or give the next crew a printed or handwritten card. They can continue on another device.
 
-**Auf Deutsch spielen** · Wähle **DE**. Passt der Mast liegend auf den Rover? Kommt er am Dach vorbei? Sende einen Impuls von B und vergleiche deine Entwürfe im Protokoll.
+**Auf Deutsch spielen** · Wähle **DE**. Ihr habt drei Schichten, um das Relais zu erreichen. Ändert pro Schicht eine Sache. Spielt allein weiter oder gebt die Karte mit der Nummer und allen drei Einstellungen an die nächste Gruppe weiter.
 
 | Playable milestone · 18 December 2026 | What to try |
 | --- | --- |
+| [04 · The next shift](https://uwarring82.github.io/moon-commons/fourth-signal/) · EN / DE | Repair the rover in three shifts. Rebuild another crew’s design from a card. [Controls and offline play](fourth-signal/README.md) |
 | [03 · Fold for flight](https://uwarring82.github.io/moon-commons/third-signal/) · EN / DE | Try eight designs at the building table. Which one passes all three checks? [Controls and offline play](third-signal/README.md) |
 | [02 · Over the ridge](https://uwarring82.github.io/moon-commons/second-signal/) · EN / DE | Compare pulses at two heights, follow the line through the measured profile and try a hypothetical higher ridge. [Controls and offline play](second-signal/README.md) |
 | [01 · First Signal](https://uwarring82.github.io/moon-commons/first-signal/) · EN | Drive the original course and switch to its projected ridge view. [Original controls](first-signal/README.md) |
 
-Open any trial directly with touch, keyboard or a standard controller. No earlier trial, installation or account is required. Reloading starts over. The replies are simulated. Choose **Trial 03** in the top bar of the building table to open either earlier trial.
+Open any trial directly with touch, keyboard or a standard controller. No earlier trial, installation or account is required. Reloading starts over. The replies are simulated. Choose **Trial 04** in the top bar of the workshop to open any earlier trial in a separate tab.
 
-[Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Release record](docs/handoff-2026-12-18-pages-03.md)
-
-**Offline candidate** · [04 · The next shift](fourth-signal/README.md) lets a second crew take over a repair using a printed or handwritten card. Play in English or German from a checkout or a single HTML file.
+[Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Trial 04 handover](fourth-signal/README.md) · [Release record](docs/handoff-2026-12-18-pages-04.md)
 
 ## The shared Moon we are designing
 
@@ -84,6 +83,6 @@ Moon Twin already has [global lunar relief](https://github.com/uwarring82/moon-t
 3. [Join the discussion](https://github.com/uwarring82/moon-commons/issues). Try changing one rule in the story above. What happens to the second crew?
 4. [What is settled?](docs/decisions.md) See which rules are agreed, which choices are open and what has been tested on paper. The [glossary](docs/glossary.md) explains the terms.
 
-**Status** · Three playable trials and design discussion. The shared world and visitor services are still proposals. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
+**Status** · Four playable trials and design discussion. The shared world and visitor services are still proposals. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
 
 LEGO® is a trademark of the LEGO Group. Moon Commons is independent and has no sponsorship, authorisation or endorsement from the LEGO Group.

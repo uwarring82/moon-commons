@@ -14,7 +14,7 @@ Open [Trial 03 on GitHub Pages](https://uwarring82.github.io/moon-commons/third-
 python3 third-signal/pack.py > Fold-for-flight.html
 ```
 
-The file includes the rover artwork, terrain values, model and interface in both languages. Only the optional links to earlier trials and the terrain audit need a connection. The [project root](https://uwarring82.github.io/moon-commons/) opens Trial 03. Choose **Trial 03** in the top bar for [Trial 02](https://uwarring82.github.io/moon-commons/second-signal/) and [Trial 01](https://uwarring82.github.io/moon-commons/first-signal/). Each trial runs independently. See the [release record and staging commands](../docs/handoff-2026-12-18-pages-03.md).
+The file includes the rover artwork, terrain values, model and interface in both languages. Only the optional links to earlier trials and the terrain audit need a connection. The [project root](https://uwarring82.github.io/moon-commons/) opens Trial 04. From the Trial 03 building table, choose **Trial 03** in the top bar for [Trial 02](https://uwarring82.github.io/moon-commons/second-signal/) and [Trial 01](https://uwarring82.github.io/moon-commons/first-signal/). Each trial runs independently. See the [Trial 03 release record](../docs/handoff-2026-12-18-pages-03.md) and [current staging commands](../docs/handoff-2026-12-18-pages-04.md).
 
 | Input | Controls |
 | --- | --- |

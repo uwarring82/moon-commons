@@ -1,4 +1,4 @@
-"""Stage the three independent trials. Preserve both prior publications."""
+"""Stage four independent trials. Preserve all three prior publications."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -11,6 +11,7 @@ DIGESTS = {
     'first-signal': '4aeebd5ba2f713c92343306e25b4607e299bd9660add9a7448be3a2e911a649f',
     'second-signal': '66c0fe8a0b84e5176aeaa52f908b5304d8857a8855349235dc32ba39a302c677',
     'third-signal': '3048462c07b6fdbc5727aa0a97a1d9d3d402b62047da3b17a07873fe351eb911',
+    'fourth-signal': '0cdbe62fb203e80f7305a6c828a2cea8f8223203fbcefe416873ca6db1c16399',
 }
 
 
@@ -24,27 +25,31 @@ def archive(source):
             ['git', 'show', f'{TRIAL_02_RELEASE}:second-signal/index.html'],
             cwd=ROOT, stderr=subprocess.PIPE)
     except subprocess.CalledProcessError:
-        raise SystemExit('Fetch the gh-pages history or pass --trial-02 FILE. See third-signal/README.md.') from None
+        raise SystemExit('Fetch the gh-pages history or pass --trial-02 FILE. See fourth-signal/README.md.') from None
 
 
 def build(output, trial_02=None):
     files = {name: subprocess.check_output([sys.executable, ROOT / name / 'pack.py'])
-             for name in ('first-signal', 'third-signal')}
+             for name in ('first-signal', 'third-signal', 'fourth-signal')}
     files['second-signal'] = archive(trial_02)
     for name, expected in DIGESTS.items():
         if sha256(files[name]).hexdigest() != expected:
             raise ValueError(f'{name} differs from its release digest')
-    for name in ('first-signal', 'second-signal'):
-        link = f'href="https://uwarring82.github.io/moon-commons/{name}/"'.encode()
-        if link not in files['third-signal']:
-            raise ValueError(f'Trial 03 is missing its link to {name}')
+    for trial, earlier in (
+        ('third-signal', ('first-signal', 'second-signal')),
+        ('fourth-signal', ('first-signal', 'second-signal', 'third-signal')),
+    ):
+        for name in earlier:
+            link = f'href="https://uwarring82.github.io/moon-commons/{name}/"'.encode()
+            if link not in files[trial]:
+                raise ValueError(f'{trial} is missing its link to {name}')
     output.mkdir()
     (output / '.nojekyll').touch()
     for name, digest in DIGESTS.items():
         (output / name).mkdir()
         (output / name / 'index.html').write_bytes(files[name])
         print(name, digest)
-    (output / 'index.html').write_bytes(files['third-signal'])
+    (output / 'index.html').write_bytes(files['fourth-signal'])
 
 
 if __name__ == '__main__':
