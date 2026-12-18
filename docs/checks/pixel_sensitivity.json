@@ -1,0 +1,108 @@
+{
+  "grid_sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+  "pixel_rc0": [
+    8466,
+    1414
+  ],
+  "rover_en_m": [
+    -236,
+    120.0
+  ],
+  "relay_en_m": [
+    84.0,
+    132.0
+  ],
+  "rover_tip_m": 1.5,
+  "post_weights_rc0": [
+    [
+      67,
+      13,
+      0.057515019
+    ],
+    [
+      67,
+      14,
+      0.047532739
+    ],
+    [
+      68,
+      13,
+      0.490043531
+    ],
+    [
+      68,
+      14,
+      0.404991799
+    ]
+  ],
+  "weight_at_nominal_hit": 0.3767866,
+  "nominal": {
+    "hit_east_of_rover_m": 7.422475,
+    "hit_shift_along_path_m": 0.0,
+    "clearance_m": -4.480891,
+    "minimum_en_m": [
+      -184.0,
+      121.95
+    ]
+  },
+  "native_shift_m": {
+    "-1": {
+      "single_pixel_upper_terrain": {
+        "hit_east_of_rover_m": 8.736145,
+        "hit_shift_along_path_m": 1.314593,
+        "clearance_m": -4.480891,
+        "minimum_en_m": [
+          -184.0,
+          121.95
+        ]
+      },
+      "single_pixel_lower_terrain": {
+        "hit_east_of_rover_m": 8.754806,
+        "hit_shift_along_path_m": 1.333267,
+        "clearance_m": -4.480891,
+        "minimum_en_m": [
+          -184.0,
+          121.95
+        ]
+      },
+      "all_code3_from_confidence": {
+        "hit_east_of_rover_m": 8.795937,
+        "hit_shift_along_path_m": 1.374427,
+        "clearance_m": -4.480891,
+        "minimum_en_m": [
+          -184.0,
+          121.95
+        ]
+      }
+    },
+    "1": {
+      "single_pixel_upper_terrain": {
+        "hit_east_of_rover_m": 5.503249,
+        "hit_shift_along_path_m": -1.920575,
+        "clearance_m": -4.480891,
+        "minimum_en_m": [
+          -184.0,
+          121.95
+        ]
+      },
+      "single_pixel_lower_terrain": {
+        "hit_east_of_rover_m": 5.521312,
+        "hit_shift_along_path_m": -1.902499,
+        "clearance_m": -4.480891,
+        "minimum_en_m": [
+          -184.0,
+          121.95
+        ]
+      },
+      "all_code3_from_confidence": {
+        "hit_east_of_rover_m": 5.069393,
+        "hit_shift_along_path_m": -2.354736,
+        "clearance_m": -4.480891,
+        "minimum_en_m": [
+          -184.0,
+          121.95
+        ]
+      }
+    }
+  }
+}
