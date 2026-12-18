@@ -1,23 +1,24 @@
 # Moon Commons
 
-## [Play The next shift · Trial 04](https://uwarring82.github.io/moon-commons/)
+## [Play Far side delivery · Trial 05](https://uwarring82.github.io/moon-commons/)
 
-**Can the next crew finish your repair?** The rover’s mast rises, but the ridge blocks its signal. Change one thing per shift and try to reach the relay in three shifts. Play alone or give the next crew a printed or handwritten card. They can continue on another device.
+**Can you get a receipt back from the far side of the Moon?** Fly a spare hinge to a rover crew. Choose an approach and find a relay window before the battery runs low. Speed up the flight or jump to the next decision.
 
-**Auf Deutsch spielen** · Wähle **DE**. Ihr habt drei Schichten, um das Relais zu erreichen. Ändert pro Schicht eine Sache. Spielt allein weiter oder gebt die Karte mit der Nummer und allen drei Einstellungen an die nächste Gruppe weiter.
+**Auf Deutsch spielen** · Wähle **DE**. Fliege ein Ersatzgelenk zur Mondrückseite. Vergleiche beide Anflüge und finde den richtigen Moment, um die Lieferung über das Relais zu bestätigen.
 
 | Playable milestone · 18 December 2026 | What to try |
 | --- | --- |
+| [05 · Far side delivery](https://uwarring82.github.io/moon-commons/fifth-signal/) · EN / DE | Try both approaches and compare the flight logs. [Controls, checkpoints and offline play](fifth-signal/README.md) |
 | [04 · The next shift](https://uwarring82.github.io/moon-commons/fourth-signal/) · EN / DE | Repair the rover in three shifts. Rebuild another crew’s design from a card. [Controls and offline play](fourth-signal/README.md) |
 | [03 · Fold for flight](https://uwarring82.github.io/moon-commons/third-signal/) · EN / DE | Try eight designs at the building table. Which one passes all three checks? [Controls and offline play](third-signal/README.md) |
 | [02 · Over the ridge](https://uwarring82.github.io/moon-commons/second-signal/) · EN / DE | Compare pulses at two heights, follow the line through the measured profile and try a hypothetical higher ridge. [Controls and offline play](second-signal/README.md) |
 | [01 · First Signal](https://uwarring82.github.io/moon-commons/first-signal/) · EN | Drive the original course and switch to its projected ridge view. [Original controls](first-signal/README.md) |
 
-Open any trial directly with touch, keyboard or a standard controller. No earlier trial, installation or account is required. Reloading starts over. The replies are simulated. Choose **Trial 04** in the top bar of the workshop to open any earlier trial in a separate tab.
+Open any trial directly with touch, keyboard or a standard controller. No earlier trial, installation or account is required. The replies, flight paths and energy costs are simulated. Choose **Trial 05** in the top bar to open an earlier trial in a separate tab.
 
-[Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Trial 04 handover](fourth-signal/README.md) · [Release record](docs/handoff-2026-12-18-pages-04.md)
+For a **flight checkpoint**, start at the [permanent Trial 05 address](https://uwarring82.github.io/moon-commons/fifth-signal/). Open **Flight log and checkpoints** and choose **Make checkpoint link**. The homepage follows the newest release.
 
-**Offline candidate** · [05 · Far side delivery](fifth-signal/README.md) lets you fly a spare hinge to the Moon and find a relay window to confirm delivery. Try the same flight at three speeds in English or German.
+[Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Trial 04 handover](fourth-signal/README.md) · [Trial 05 model](fifth-signal/README.md#model-and-limits) · [Release record](docs/handoff-2026-12-18-pages-05.md)
 
 ## The shared Moon we are designing
 
@@ -85,6 +86,6 @@ Moon Twin already has [global lunar relief](https://github.com/uwarring82/moon-t
 3. [Join the discussion](https://github.com/uwarring82/moon-commons/issues). Try changing one rule in the story above. What happens to the second crew?
 4. [What is settled?](docs/decisions.md) See which rules are agreed, which choices are open and what has been tested on paper. The [glossary](docs/glossary.md) explains the terms.
 
-**Status** · Four playable trials and design discussion. The shared world and visitor services are still proposals. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
+**Status** · Five playable trials and design discussion. The shared world and visitor services are still proposals. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
 
 LEGO® is a trademark of the LEGO Group. Moon Commons is independent and has no sponsorship, authorisation or endorsement from the LEGO Group.

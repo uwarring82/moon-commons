@@ -76,19 +76,20 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Exercise browser controls and complete the challenge from source
         run: node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs fourth-signal/browser.test.cjs fifth-signal/browser.test.cjs
-      - name: Read the previous three-trial publication
+      - name: Read the previous four-trial publication
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: a384c90dd4daafb3cac38a32df4fbaa7b3186b5a
+          ref: 18d88d5a4b58ce97cde73947c8479ca12cde9c6d
           path: _previous
           persist-credentials: false
-      - name: Check release digests, selector links and all four offline builds
+      - name: Check release digests, selector links and all five offline builds
         run: |
           python3 docs/checks/build-pages.py _site --trial-02 _previous/second-signal/index.html
-          cmp _site/index.html _site/fourth-signal/index.html
+          cmp _site/index.html _site/fifth-signal/index.html
           cmp _previous/first-signal/index.html _site/first-signal/index.html
           cmp _previous/second-signal/index.html _site/second-signal/index.html
           cmp _previous/third-signal/index.html _site/third-signal/index.html
+          cmp _previous/fourth-signal/index.html _site/fourth-signal/index.html
           # The published Trial 02 predates the extra keyboard and controller options.
           TRIAL2_HTML=_site/second-signal/index.html \
             node --test --test-name-pattern='Keyboard experiment|Touch in German|Interrupts park' second-signal/browser.test.cjs
@@ -96,8 +97,4 @@ jobs:
           TRIAL_HTML=_site/first-signal/index.html TRIAL2_HTML=Over-the-ridge.html TRIAL3_HTML=_site/third-signal/index.html \
             node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs
           TRIAL4_HTML=_site/fourth-signal/index.html node --test fourth-signal/browser.test.cjs
-
-      - name: Pack and test the offline Trial 05 candidate outside the public site
-        run: |
-          python3 fifth-signal/pack.py > Far-side-delivery.html
-          TRIAL5_HTML=Far-side-delivery.html node --test fifth-signal/browser.test.cjs
+          TRIAL5_HTML=_site/fifth-signal/index.html node --test fifth-signal/browser.test.cjs
