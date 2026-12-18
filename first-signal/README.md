@@ -1,8 +1,10 @@
-# First Signal · Local trial 01
+# First Signal · Trial 01
+
+**[Play on GitHub Pages](https://uwarring82.github.io/moon-commons/first-signal/)**
 
 **Can you get a signal over the ridge?** Fit the mast, drive down the inner wall and send a pulse. Try to get a reply from midway down. Then try the lower wall. Can you explain which part of the landscape interrupts contact?
 
-Open [index.html](index.html) from a local checkout in a browser. No installation or server is needed. To prepare a single file that works offline, run this from the repository root.
+For offline play, open [index.html](index.html) from a local checkout in a browser. No installation or server is needed. To prepare a single file that works offline, run this from the repository root.
 
 ```sh
 python3 first-signal/pack.py > First-Signal.html
@@ -36,10 +38,14 @@ The [decisions](../docs/decisions.md) leave course adoption, accessibility, driv
 Run the [numerical checks](MODEL.md#reproduce-the-checks). With [Playwright](https://github.com/microsoft/playwright) (tested with 1.62.1, [Apache 2.0](https://github.com/microsoft/playwright/blob/main/LICENSE)) and Chromium available, run the browser test too. Set `CHROME_BIN` to select an installed Chromium executable. Playwright is a development dependency only.
 
 ```sh
+npm ci --prefix first-signal --ignore-scripts
+first-signal/node_modules/.bin/playwright install --only-shell chromium
 node --test first-signal/model.test.cjs first-signal/browser.test.cjs
 python3 first-signal/pack.py > First-Signal.html
 TRIAL_HTML=First-Signal.html node --test first-signal/browser.test.cjs
 ```
+
+[First Signal CI](../.github/workflows/ci.yml) runs on pull requests into `main` and pushes to `main`. It checks the README entry point, relative links and diagrams, reproduces the pinned Moon Twin results, and exercises both the source and packed page in Chromium. The public site is served separately from `gh-pages`. To verify a publication, compare the SHA-256 of `First-Signal.html` with the files served at both the project root and `/first-signal/`.
 
 The browser test advances the frame clock in 50 ms increments. It covers the guided exercise, keyboard, touch, focus, interruption with a simulated stick, movement limits, viewport widths and absence of external requests. A physical kiosk trial is still needed.
 

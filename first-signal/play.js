@@ -142,11 +142,14 @@
   }
   document.addEventListener('keydown', e => {
     if(manual.open || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
-      e.preventDefault();
+    const driving = e.key==='ArrowLeft' || e.key==='ArrowRight';
+    if (driving) e.preventDefault();
+    // Require a fresh press after parking or selecting a guided stop.
+    if (e.repeat) return;
+    if (driving) {
       target=null; keys=e.key==='ArrowLeft'?1:-1; pulse=-1;
+      return;
     }
-    if(e.repeat) return;
     if(e.key.toLowerCase()==='r') profileButton.click();
     if(e.key.toLowerCase()==='m') switchMast();
     if(e.key.toLowerCase()==='p') transmit();

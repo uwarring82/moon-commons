@@ -79,8 +79,25 @@ test('offline First Signal exercise, controls, pause and restart', async t => {
   await tick(4000);
   assert.equal(await read('speed'),'0.0 m/s');
   assert.ok(parseFloat(await read('position'))>183);
+  // A held arrow can repeat after parking or selecting a guided stop.
+  await key('m');
+  for (const command of ['p', 'Escape']) {
+    await page.keyboard.down('ArrowLeft');
+    await tick(900);
+    await key(command);
+    const atRest = await read('position');
+    await page.keyboard.down('ArrowLeft');
+    await tick(850);
+    assert.equal(await read('speed'),'0.0 m/s',command+' must keep the rover parked');
+    assert.equal(await read('position'),atRest);
+    await page.keyboard.up('ArrowLeft');
+  }
+  await page.keyboard.down('ArrowRight');
   await key('3');
+  await page.keyboard.down('ArrowRight');
   await tick(1800);
+  await page.keyboard.up('ArrowRight');
+  assert.equal(await page.locator('[data-west="236"]').evaluate(el=>el.classList.contains('target')),true);
   await button('#notes');
   const parked=await read('position');
   await tick(3000);

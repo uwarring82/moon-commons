@@ -1,0 +1,10 @@
+{
+  "name": "moon-commons-first-signal",
+  "private": true,
+  "scripts": {
+    "test": "node --test model.test.cjs browser.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
