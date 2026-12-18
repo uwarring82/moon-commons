@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f15">
+  <title>The next shift · Moon Commons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="ready" data-shift="1">
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><svg viewBox="0 0 46 38" aria-hidden="true"><circle cx="23" cy="19" r="15" fill="#eef2f5"/><path d="M12 9a15 15 0 0 0 22 20A30 30 0 0 1 12 9" fill="#8f9da9"/><ellipse cx="23" cy="19" rx="23" ry="6" fill="none" stroke="#ffc263" stroke-width="2.2" transform="rotate(-27 23 19)"/></svg>Moon Commons</strong>
+    <button id="versions" aria-haspopup="dialog"><span data-t="trial"></span> 04 <span aria-hidden="true">⌄</span></button>
+    <button id="language">DE</button>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg><span data-t="restart"></span></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><small data-t="kicker"></small><h1 data-t="title"></h1></div>
+    <p data-t="mission"></p>
+    <button id="incoming"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h12M6 14h6"/></svg><span data-t="incoming"></span></button>
+  </div>
+  <p id="padHint" data-t="pad" hidden></p>
+  <section id="game" aria-labelledby="turn">
+    <div class="view">
+      <div class="stage">
+        <canvas id="sky" width="1500" height="825" aria-hidden="true"></canvas>
+        <svg id="scene" viewBox="0 0 1000 550" aria-hidden="true">
+          <defs>
+            <radialGradient id="shadow"><stop stop-color="#010308"/><stop offset="1" stop-opacity="0"/></radialGradient>
+            <linearGradient id="sign"><stop stop-color="#ffdd91"/><stop offset="1" stop-color="#ed9929"/></linearGradient>
+          </defs>
+          <g transform="translate(908 407)">
+            <path d="M0 0l-95 7-5-2 100-10" fill="#07090d" opacity=".8"/>
+            <rect x="-4" y="-127" width="8" height="127" fill="#98a4a8"/>
+            <path d="M-21-85H21L28-92V-136H-28V-92Z" fill="url(#sign)" stroke="#252934" stroke-width="3"/>
+            <text x="0" y="-97" font-size="38" font-weight="800" text-anchor="middle" fill="#181818">B</text>
+            <path d="M-3-54h6M-3-40h6M-3-26h6" stroke="#182431" stroke-width="7"/>
+          </g>
+          <g id="rig">
+            <ellipse cx="275" cy="339" rx="410" ry="42" fill="url(#shadow)"/>
+            <path d="M64 332l-172 25 521-4 170-22Z" fill="#040508" opacity=".8"/>
+            <image id="vehicle" href="../third-signal/rover.svg" width="660" height="336"/>
+            <path d="M309 155h42m158 0h42" stroke="#8ba3b5" stroke-width="6"/>
+            <path d="M660 136V52" stroke="#ffdfaa" stroke-width="2" stroke-dasharray="6 6" id="limit"/>
+            <path id="arc" fill="none" stroke="#ffce78" stroke-width="2" stroke-dasharray="6 6"/>
+            <g id="rod">
+              <path id="shaft" stroke="#2c1f11" stroke-width="19" stroke-linecap="round"/>
+              <path id="gold" stroke="#ffb332" stroke-width="16" stroke-linecap="round"/>
+              <path id="core" stroke="#fff3c8" stroke-width="4"/>
+              <path id="bands" stroke="#874720" stroke-width="13" stroke-dasharray="5 28"/>
+              <circle id="tip" r="7" stroke="#fff4dd" stroke-width="2" fill="#ffe1a3"/>
+            </g>
+            <g id="hinge"><path d="M-26 16L-12-9h24l14 25Z" fill="#354153" stroke="#ffda91" stroke-width="3"/><circle r="16" fill="#101b25" stroke="#ffbf52" stroke-width="4"/><circle r="6" fill="#ffc263"/></g>
+            <g id="hit" stroke="#ff9268" stroke-width="4" visibility="hidden">
+              <circle r="22" fill="#291a19"/><path d="M-9-9L9 9M9-9L-9 9"/>
+            </g>
+            <g id="pulse" stroke="#79f8cf" fill="none" stroke-width="5" visibility="hidden">
+              <path d="M-32-30a44 44 0 0 0 0 60m64 0a44 44 0 0 0 0-60M-56-50a75 75 0 0 0 0 100m112 0a75 75 0 0 0 0-100"/>
+            </g>
+          </g>
+        </svg>
+        <div class="sceneTitle"><small id="sceneLabel"></small><strong id="link"></strong></div>
+        <small class="site" data-t="site"></small>
+      </div>
+      <dl class="spec"><div><dt data-t="mast"></dt><dd id="aMast"></dd></div><div><dt data-t="mount"></dt><dd id="aMount"></dd></div><div><dt data-t="foldDir"></dt><dd id="aFold"></dd></div></dl>
+    </div>
+    <div class="actions">
+      <div class="meter"><small id="progress"></small><span aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <h2 tabindex="-1" id="turn"></h2>
+      <div id="options">
+        <button id="short" aria-describedby="progress aMast aMount aFold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h14M9 21V10h6v11M12 10V5"/><circle cx="12" cy="3" r="2"/></svg><span data-t="swap"></span><b id="nextMast"></b></button>
+        <button id="socket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M2 21h20"/><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/></svg><span data-t="slide"></span><b id="nextMount"></b></button>
+        <button id="fold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a9 9 0 1 1 18 0M3 11v6h6M12 20l5-9"/><circle cx="12" cy="20" r="2"/></svg><span data-t="reverse"></span><b id="nextFold"></b></button>
+      </div>
+      <p role="status" id="status" aria-atomic="true"></p>
+      <button class="primary" id="run" data-t="test"></button>
+    </div>
+  </section>
+  <section id="card" hidden aria-labelledby="cardTitle">
+    <div class="paper">
+      <div class="stub"><small data-t="blueprint"></small><strong id="ticket"></strong></div>
+      <h2 id="cardTitle" tabindex="-1" aria-describedby="ticket manifest receipt"></h2>
+      <dl id="manifest"><div><dt data-t="mast"></dt><dd id="cMast"></dd></div><div><dt data-t="mount"></dt><dd id="cMount"></dd></div><div><dt data-t="foldDir"></dt><dd id="cFold"></dd></div></dl>
+      <p id="receipt"></p>
+    </div>
+    <div class="actions">
+      <small data-t="accepted"></small>
+      <h2 data-t="pass"></h2>
+      <p data-t="passHelp"></p>
+      <button id="handover" aria-describedby="ticket cardTitle manifest receipt" class="primary" data-t="cover"></button>
+      <button id="solo" class="secondary" data-t="solo"></button>
+      <button id="print" data-t="print"></button>
+    </div>
+  </section>
+  <section id="receive" hidden aria-labelledby="rebuild">
+    <div>
+      <small data-t="receiving"></small><h2 id="rebuild" tabindex="-1" data-t="rebuild"></h2>
+      <p data-t="rebuildHelp"></p>
+      <fieldset id="ids"><legend data-t="ticket"></legend>
+        <button id="pick21">B-21</button><button id="pick31">B-31</button><button id="pick32">B-32</button>
+      </fieldset>
+      <strong id="locked"></strong>
+    </div>
+    <div class="actions">
+      <fieldset><legend data-t="mast"></legend>
+        <button id="fixed" aria-describedby="locked" data-t="fixed"></button><button id="telescopic" data-t="telescopic"></button></fieldset>
+      <fieldset><legend data-t="mount"></legend>
+        <button id="middle" data-t="middle"></button><button id="rear" data-t="rear"></button></fieldset>
+      <fieldset><legend data-t="foldDir"></legend>
+        <button id="cab" data-t="cab"></button><button id="tail" data-t="tail"></button></fieldset>
+      <p id="match" role="status" aria-atomic="true"></p>
+      <button id="check" class="primary" data-t="check"></button>
+      <button id="back" data-t="back"></button>
+    </div>
+  </section>
+  <details id="notes"><summary data-t="about"></summary>
+    <div><h3 data-t="rules"></h3><p data-t="steps"></p><h3 data-t="source"></h3>
+      <p data-t="physics"></p><p data-t="privacy"></p>
+      <a href="https://github.com/uwarring82/moon-commons/blob/main/docs/course-validation.md" target="_blank" rel="noopener" data-t="audit"></a>
+    </div>
+  </details>
+  <footer><span data-t="credit"></span><span data-t="limits"></span></footer>
+  <noscript>Enable JavaScript to play. Zum Spielen JavaScript aktivieren.</noscript>
+</main>
+<dialog id="log" aria-labelledby="versionsTitle">
+  <div class="bar"><h2 data-t="versions" id="versionsTitle"></h2><button id="close">×</button></div>
+  <a href="https://uwarring82.github.io/moon-commons/third-signal/" target="_blank" rel="noopener">03 · Fold for flight ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/second-signal/" target="_blank" rel="noopener">02 · Over the ridge ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/first-signal/" target="_blank" rel="noopener">01 · First Signal ↗</a>
+</dialog>
+<script src="../second-signal/fan.js"></script>
+<script src="../second-signal/section.js"></script>
+<script src="../third-signal/kit.js"></script>
+<script src="shift.js"></script>
+<script src="strings.js"></script>
+<script src="scene.js"></script>
+<script src="play.js"></script>
+<script src="gamepad.js"></script>
+</body>
+</html>
