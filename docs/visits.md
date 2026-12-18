@@ -25,6 +25,7 @@ An account makes recovery easier but can turn a five-minute museum visit into a 
 - Hand the visitor a one-time claim code on paper or let them transfer it privately to a phone. Explain why it matters before their first deployment. Let them play without a phone.
 - Keep the public exhibit link separate from the private claim. A photograph of the exhibit label should let someone inspect the rover and never grant control.
 - Clear the kiosk's access on exit or inactivity. A new visitor gets a new visit. The previous visitor's creations remain visible.
+- Clear unsent [Command Center](first-signal.md) drafts and stop recording on exit. Only a returning visitor with private access can reopen their side of a confirmed conversation. Keep audio and written reports out of the exhibit, public log and permanent world history.
 - Decide how to recover a lost pass before opening. If nobody can prove ownership, keep the build parked. An optional account could help repeat visitors recover access.
 
 ## What belongs to whom?

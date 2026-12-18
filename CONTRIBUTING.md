@@ -4,6 +4,8 @@
 
 Moon Commons is in design. You can contribute now by describing something you would like to do, trying a paper exercise, checking evidence or improving a page. No programming experience is needed. There is no game to install yet.
 
+For the [first playable release](docs/first-signal.md), try acting out a report with two people. One describes a stuck antenna and the other plays Command Center. Can the second person reproduce the issue, reply and show how to try a fix? Use a fictional example if you share the result on GitHub. Keep recordings private.
+
 ## Pick a starting point
 
 | I would like to… | Try this | Share it |

@@ -42,7 +42,7 @@ Keep the placed object, a shared blueprint and an exhibition entry separate. Col
 
 ## Help improve the game from inside it
 
-Suppose the hinge works with a mouse but a visitor using a gamepad cannot reach **Fold**. Offer **Suggest an improvement** next to the control. Let the visitor explain what they tried, preview a short report and submit it privately. Use a simple example assembly to reproduce the problem.
+Suppose the hinge works with a mouse but a visitor using a gamepad cannot reach **Fold**. Open [Command Center](first-signal.md) from the control or the pause menu. Choose **Report a problem** or **Suggest an improvement**. A written note, a short voice message or both can start the same private conversation. Use a simple example assembly to reproduce the problem.
 
 The visitor can keep the report inside the game or opt in to sharing a cleaned-up example with developers. Show the exact proposed text before public sharing. A steward can then raise the example through the [contribution guide](../CONTRIBUTING.md). Keep return passes, precise visit history, private messages, personal details and other players' work out of the report. Never post automatically from a kiosk.
 

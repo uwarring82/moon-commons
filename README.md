@@ -14,6 +14,12 @@ The next morning, someone at home finds your rover at the foot of the ridge. You
 
 That sequence is the first design test for Moon Commons. **Every visit leaves a record.** Anyone can inspect a parked rover and build nearby. Only its owner can move it unless they explicitly lend it to another crew.
 
+## What should visitors try first?
+
+The proposed first playable release is [First Signal](docs/first-signal.md). Fit a folding antenna, drive behind a ridge and find a way to reach the crew on the other side. The aim is to let people feel how the rover responds and see the effect of their build within the first minute.
+
+Open **Command Center** at any point to send a private voice message, a written report or both. Even with the simulated radio out of range, visitors should be able to report a problem, get a receipt and return to the same spot. When a fix arrives, the log should take them straight back to try it.
+
 ## A place on Earth, too
 
 You can spend a whole visit on Earth. Build a replacement hinge, pack it into a shipment and follow its journey from mission control. Come back to hear the lunar crew's first signal after the repair. Your character can grow older, change roles and remember who helped along the way.
