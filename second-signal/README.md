@@ -8,6 +8,8 @@ A rover and a relay sit on opposite sides of a lunar ridge. Can you tell when ch
 
 ## Play independently
 
+These controls describe the checkout. The [published Trial 02](../docs/handoff-2026-12-18.md) predates the [shortcut switch](../docs/handoff-2026-12-18-keyboard.md) and [controller comparison](../docs/handoff-2026-12-18-gamepad.md).
+
 Open [index.html](index.html) from a checkout or pack the trial into a single file with `python3 second-signal/pack.py > Over-the-ridge.html` from the repository root. No installation, network access, account or previous run is required. The source page reuses the archived rover, scenery and track files. The packed build contains them all. Following a public link in the packed file opens a separate online page.
 
 Choose **Trial 02** in the top bar to open the unchanged original in a new tab. Both builds run separately. No saves, telemetry submissions, personal data entry, feedback service or multiplayer. Restart clears the run, grip and sound. Reload also restores the browser language default.
@@ -18,9 +20,15 @@ Choose **Trial 02** in the top bar to open the unchanged original in a new tab. 
 | Drive and brake | Hold West or East, release to brake | Left or right arrow | Left stick |
 | Drive to A, B, C | Select the letter | 1, 2, 3 | D-pad right, down, left |
 | Park and send | Test pulse | P | Right face button |
-| Compare results | Compare pulses & terrain | R | Use keyboard or touch |
+| Compare results | Compare pulses & terrain | R | Left face button |
+| Scroll the page or comparison | Swipe or scroll | Page Up or Page Down | Right stick vertically, also D-pad up or down in comparison |
+| Change the ridge in comparison | Raise ridge by up to 1 m | Tab and Enter | Bottom face button |
 | Change grip | Command Center → Reduced grip | Tab and Enter | Use keyboard or touch |
-| Park or close a panel | Open the panel or choose × | Escape | Use keyboard or touch |
+| Park or close a panel | Open the panel or choose × | Escape | Open comparison to park, right or left face button to return |
+
+Use a controller the browser recognises as standard. Press and release a button to wake it. Release the controls and centre both sticks after opening or closing the comparison and when switching controllers. The pulse table labels each result **Clear**, **Blocked** or **Untested**. The hypothetical ridge changes only the illustration. Reopen the panel to start with the survey model again. Command Center, language, sound, restart and trial selection still need keyboard or touch.
+
+**Mit dem Gamepad** · Drücke zum Vergleichen die linke Aktionstaste. Scrolle mit dem rechten Stick oder im Vergleich mit dem Steuerkreuz nach oben und unten. Mit der unteren Aktionstaste änderst du den Kamm. Mit der rechten oder linken kehrst du zurück. Lass dazwischen die Tasten los und die Sticks in die Mitte zurückkehren.
 
 A short tap or an assisted click gives a small drive input. A marker selection parks first and drives to the exact stop. Speed and position are horizontal, positive west for the calculation. The rover travels 180–236 m west of Eagle along a line 120 m north. The time label uses the [practice daylight preset](../docs/checks/practice-sky.mjs). No historical rover or radio operation is depicted.
 

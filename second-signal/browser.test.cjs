@@ -220,7 +220,7 @@ test('Interrupts park the rover, restore focus and require fresh controls', asyn
 
   await page.evaluate(() => {
     window.stick = 0;
-    Object.defineProperty(navigator, 'getGamepads', {value: () => [{axes: [window.stick], buttons: []}]});
+    Object.defineProperty(navigator, 'getGamepads', {value: () => [{mapping:'standard', axes: [window.stick], buttons: []}]});
   });
   await tick(100);
   await page.evaluate(() => { window.stick = -1; });
@@ -254,20 +254,31 @@ test('Interrupts park the rover, restore focus and require fresh controls', asyn
   }
 });
 
-test('Standard gamepad can park at each exact stop and complete the experiment', async t => {
-  const {page, step, tick, text} = await trial(t, {noCanvas: true});
+async function controller(page, tick) {
   await page.evaluate(() => {
-    window.pad = {mapping: 'standard', axes: [0, 0],
+    window.pad = {mapping: 'standard', index: 0, id: 'pad', axes: [0, 0, 0, 0],
       buttons: Array.from({length: 17}, () => ({pressed: false}))};
-    Object.defineProperty(navigator, 'getGamepads', {value: () => [window.pad]});
+    window.devices = [window.pad];
+    Object.defineProperty(navigator, 'getGamepads', {value: () => window.devices});
   });
   await tick(100);
-  const press = async index => {
-    await page.evaluate(i => { window.pad.buttons[i].pressed = true; }, index);
-    await tick(200); // A held button triggers just once.
-    await page.evaluate(i => { window.pad.buttons[i].pressed = false; }, index);
-    await tick(100);
+  const hold = async (buttons, ms = 200, axis = 0) => {
+    await page.evaluate(([buttons, axis]) => {
+      window.pad.buttons.forEach((b, i) => { b.pressed = buttons.includes(i); });
+      window.pad.axes[0] = axis;
+    }, [buttons, axis]);
+    await tick(ms);
   };
+  const press = async index => {
+    await hold([index]);
+    await hold([], 100);
+  };
+  return {hold, press};
+}
+
+test('Standard gamepad can park at each exact stop and complete the experiment', async t => {
+  const {page, step, tick, text, focused} = await trial(t, {noCanvas: true});
+  const {press} = await controller(page, tick);
   await press(0);
   await press(13); // Down to B
   await tick(27000);
@@ -286,6 +297,118 @@ test('Standard gamepad can park at each exact stop and complete the experiment',
   assert.equal(await text('position'), '180.0 m W');
   await press(1);
   await step('done');
+  await press(2);
+  assert.ok(await page.isVisible('#evidence'));
+  const table = () => page.getByRole('table').ariaSnapshot();
+  const recorded = await table();
+  assert.match(recorded, /Blocked.*0\.92 m.*Clear.*0\.88 m/);
+  assert.match(recorded, /Untested.*Blocked.*2\.82 m/);
+  await press(0);
+  assert.match(await text('counter'), /Hypothetical ridge.*−0\.12 m.*Blocked/);
+  assert.equal(await table(), recorded);
+  await press(0);
+  assert.match(await text('counter'), /Survey model.*\+0\.88 m.*Clear/);
+  await press(1);
+  await focused('inspect');
+  await step('done');
+});
+
+test('Gamepad comparison scrolls in German and held inputs cannot leak into driving', async t => {
+  const {page, tick, text, step, focused, fitWidth, key} = await trial(t, {width:844, height:390});
+  await page.click('#language');
+  const {press, hold} = await controller(page, tick);
+  await press(0);
+  await press(13);
+  await tick(27000);
+  await press(1); // Record only the short mast at B.
+  await press(0);
+  await hold([2], 500);
+  assert.ok(await page.isVisible('#evidence'));
+  await focused('close');
+  await fitWidth();
+  assert.match(await page.getByRole('table').ariaSnapshot(), /Blockiert.*0,92 m.*Kein Test/);
+  const scroll = () => page.locator('#manual').evaluate(d => d.scrollTop);
+  await hold([13, 0]); // No neutral frame since entering the comparison.
+  assert.equal(await scroll(), 0);
+  assert.match(await text('counter'), /Geländemodell/);
+  await hold([]);
+  await hold([13], 3000);
+  const lower = await scroll();
+  assert.ok(lower > 0);
+  await hold([12], 500);
+  assert.ok(await scroll() < lower);
+  await press(0);
+  assert.match(await text('counter'), /Hypothetischer Kamm.*−0,12 m.*Blockiert/);
+  assert.ok(await page.evaluate(() => {
+    const box = document.querySelector('#counter').getBoundingClientRect();
+    return box.top >= document.querySelector('dialog .row').getBoundingClientRect().bottom &&
+      box.bottom <= document.querySelector('dialog').getBoundingClientRect().bottom;
+  }), 'The changed result must be visible below the sticky header');
+  await hold([1, 13], 600, -1); // Close should neither send a pulse nor drive.
+  await focused('inspect');
+  await hold([1], 500, -1);
+  await hold([], 500, -1);
+  await step('1');
+  assert.equal(await text('position'), '210,0 m W');
+  assert.equal(await text('margin'), '+0,88 m');
+  await hold([]);
+  await press(2);
+  assert.match(await text('counter'), /Geländemodell/);
+  await hold([0]);
+  await key('Escape');
+  await focused('inspect');
+  await hold([1], 500);
+  await step('1');
+  await hold([]);
+  await press(1);
+  await step('2');
+  await page.click('#notes');
+  await press(2);
+  assert.ok(await page.isVisible('#instructions'));
+  await key('Escape');
+  await focused('notes');
+});
+
+test('Small screens and switching controllers require no unintentional input', async t => {
+  const {page, tick, text, fitWidth, focused} = await trial(t, {width:320, height:568});
+  const {press, hold} = await controller(page, tick);
+  const hint = page.locator('.pilot .padHint');
+  assert.ok(await hint.isVisible());
+  await press(0);
+  await press(2);
+  await fitWidth();
+  await press(2);
+  await focused('inspect');
+  const scroll = async value => {
+    await page.evaluate(v => { window.pad.axes[3] = v; }, value);
+    await tick(3000);
+    return page.evaluate(() => scrollY);
+  };
+  assert.equal(await scroll(-1), 0);
+  assert.ok(await scroll(1) > 0);
+  await scroll(0);
+  assert.equal(await text('position'), '180.0 m W');
+  await page.evaluate(() => {
+    window.pad.index = 1;
+    window.devices = [{...window.pad, mapping:'', index:0}, window.pad];
+  });
+  await hold([0]); // A newly selected slot with an already-held mast button.
+  assert.equal(await text('height'), '1.5 m');
+  await hold([]);
+  await press(0);
+  assert.equal(await text('height'), '3.5 m');
+  await page.evaluate(() => {
+    window.devices = [];
+    window.dispatchEvent(new Event('gamepaddisconnected'));
+  });
+  await tick(100);
+  assert.ok(await hint.isHidden());
+  await page.evaluate(() => { window.devices = [null, window.pad]; });
+  await hold([2]);
+  assert.ok(!(await page.isVisible('#manual')));
+  await hold([]);
+  await press(2);
+  assert.ok(await page.isVisible('#evidence'));
 });
 
 test('B and C remain playable by Tab and Enter with letter and digit shortcuts off', async t => {

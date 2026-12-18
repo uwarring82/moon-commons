@@ -30,6 +30,7 @@
   </nav>
 </header>
 <main>
+  <p class="padHint padScroll" data-t="padScroll" hidden></p>
   <section class="view">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="intro">
@@ -62,6 +63,7 @@
         <button id="send"><svg aria-hidden="true"><use href="#wave"/></svg><span data-t="test"></span></button>
       </div>
       <p id="notice"></p>
+      <p class="padHint" data-t="padDrive" hidden></p>
     </section>
     <section class="science" aria-labelledby="chartTitle">
       <div class="row"><small id="chartTitle" data-t="profile"></small><strong id="margin"></strong></div>
@@ -79,6 +81,7 @@
   <div class="row"><h2 id="manualTitle"></h2><button id="close" data-label="close">×</button></div>
   <div id="instructions">
     <h3 data-t="how"></h3><p data-t="controls"></p><p data-t="pad"></p>
+    <p data-t="padDrive"></p><p data-t="padCompare"></p>
     <button id="shortcuts" aria-pressed="true" aria-describedby="shortcutHelp" data-t="shortcuts"></button>
     <p id="shortcutHelp" data-t="shortcutHelp"></p>
     <h3 data-t="surface"></h3><p data-t="gripInfo"></p>
@@ -87,6 +90,7 @@
     <h3 data-t="limits"></h3><p data-t="local"></p><p data-t="model"></p>
   </div>
   <div id="evidence">
+    <p class="padHint" data-t="padCompare" hidden></p>
     <h3 data-t="record"></h3>
     <table><thead><tr><th data-t="stop"></th><th id="low"></th><th id="high"></th></tr></thead><tbody id="results"></tbody></table>
     <p data-t="recordHelp"></p>

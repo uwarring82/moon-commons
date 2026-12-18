@@ -49,7 +49,7 @@ These assumptions describe a test scenario. The 13,500 cumulative deployments he
 | D-06 | Does rover charge run down while its owner is away? | [Clock table](earth.md#what-keeps-running-while-you-are-away) | Open |
 | D-07 | Does surface driving, including a long trip on the route map, consume shared time, personal time or none? | [Clock table](earth.md#what-keeps-running-while-you-are-away), [layers](layers.md) | Open |
 | D-08 | State that one world service is the single authority for changes, with duplicate-safe actions. The pages imply it. | [Layers](layers.md), [visits](visits.md) | Proposed |
-| D-09 | Proposed target for non-3D interfaces is [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). Let visitors select a part and socket by name, hear the fit result and operate the mast by keyboard or touch without seeing the scene. | [First Signal](first-signal.md), [layers](layers.md) | Proposed |
+| D-09 | Proposed target for non-3D interfaces is [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). Let visitors select a part and socket by name, hear the fit result and operate the mast by keyboard or touch without seeing the scene. | [First Signal](first-signal.md), [layers](layers.md), [Trial 02 controller and pulse table checks](handoff-2026-12-18-gamepad.md) | Proposed |
 | D-10 | Use the measured crater rim west-north-west of Eagle as the First Signal course. | [Candidate course](first-signal.md#a-candidate-course-on-measured-ground) · [Terrain audit](course-validation.md) | Proposed |
 | D-11 | Try metres and seconds under lunar gravity. Label traction, braking and speed limits as game assumptions. | [First Signal](first-signal.md) | Proposed |
 
