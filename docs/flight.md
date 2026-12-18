@@ -11,7 +11,7 @@ Keep a status beside each capability wherever a visitor makes a choice. Open the
 | Label | What it covers in this proposal |
 | --- | --- |
 | **Flown** | SLS launched astronauts aboard Orion on [Artemis II](https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/). The crew [flew past the Moon](https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-wraps-historic-lunar-flyby/). This establishes a crewed flyby. |
-| **In development** | Orion meeting a crewed lunar lander in lunar orbit, crew transfer, landing and ascent in this architecture. The proposed sequence follows [NASA's Artemis architecture, section 3.1](https://www.nasa.gov/wp-content/uploads/2026/10/hsmd-400-12172026-volume-01-artemis.pdf#page=7), in the edition dated 17 December 2026. The file sits under an October path, so it has evidently been replaced in place. Record the edition date with the link. |
+| **In development** | Orion meeting a crewed lunar lander in lunar orbit, crew transfer, landing and ascent in this architecture. The proposed sequence follows [NASA's Artemis architecture, section 3.1](https://www.nasa.gov/wp-content/uploads/2026/10/hsmd-400-12172026-volume-01-artemis.pdf#page=7), in the edition dated 17 December 2026. |
 | **In development** | The lunar surface suit for [Artemis IV](https://www.nasa.gov/mission/artemis-iv/). The [Orion crew survival suit](https://www.nasa.gov/reference/crew-systems/) serves a different purpose aboard the spacecraft. |
 | **In development** | New crew rovers and their separate cargo delivery. [NASA describes the planned vehicles and deliveries](https://www.nasa.gov/moonbase-phases/). |
 | **Game assumption** | A visitor-designed rover fits a particular cargo flight. Crew and cargo can reach a chosen Moon Twin region. The available relay network, serviceable outposts and arrival schedules belong to the scenario. |
@@ -40,9 +40,11 @@ NASA's [crewed landing plan](https://www.nasa.gov/mission/artemis-iv/) targets t
 
 ## A choice of pace, one shared Moon
 
+[Decision D-04](decisions.md) fixes the flight for each scenario and set of choices. Prepare a versioned trajectory in advance. Store the initial state, time scale, reference frame, units, ordered events and consumables at mission times with it. Interpolate within each continuous leg, stopping at every required choice. If a choice changes the route, select the corresponding prepared leg. Save the version, mission time, choices and last processed event so a resume cannot repeat a burn or skip a decision.
+
 - **Real time, 1×.** One hour aboard takes one hour at home. Save the flight when the browser closes. On return, show elapsed time, events passed and the next decision. Pause at a decision requiring the visitor.
 - **Accelerated flight.** Let visitors speed through coasting, then return to 1× for an approach. At 3,600×, a 24-hour coast takes 24 seconds. Use identical mission events, trajectory, energy consumption and elapsed mission time at either rate. Stop at decisions even at high speed.
-- **Arrival.** Treat the flight as a personal simulation with its own dated sky. Show the transition to the shared world's current time and lighting before joining. Recheck landing-zone occupancy, power and contact under those conditions. If conditions differ, offer a new window or keep the flight in rehearsal. Never advance another visitor's clock or place a rover twice.
+- **Arrival.** Treat the flight as a personal simulation with its own dated sky. Show the transition to the shared world's current time and lighting before joining. Recheck landing-zone occupancy, power and contact under those conditions. Allow a night arrival if the checks pass. If a route or landing is unavailable, offer a new window or keep the flight in rehearsal. Never advance another visitor's clock or place a rover twice.
 
 The transition at arrival is a game convention for personal starter expeditions. [Supply flights arranged by visitors on Earth](earth.md) follow the shared calendar. Watching a faster preview never changes a delivery date or ages a character. A future group mission could also use one absolute departure window and arrival time.
 
@@ -50,7 +52,7 @@ The transition at arrival is a game convention for personal starter expeditions.
 
 Start with paper flight cards and a map. Give two visitors the same kit and ask one to land near Apollo 11 and the other near Chang’e 4. Which equipment do they take, and how does each crew get a message home?
 
-For a future simulation, give two visitors identical manifests and the same scenario. Run one flight at 1× and accelerate the other. At the same mission event, compare spacecraft state, consumables, cargo identity and suit readiness. Then have a third visitor occupy the planned parking spot. Can both crews explain why the flight results match but their arrival options differ?
+For a future simulation, give two visitors identical manifests and the same scenario. Run one flight at 1× and accelerate the other. At the same mission event, compare spacecraft state, consumables, cargo identity and suit readiness. At 3,600× cross a decision time in one display frame. The flight must stop there. Close and reopen it, choose once and retry arrival twice. Check for one event and one rover. Then have a third visitor occupy the planned parking spot. Can both crews explain why the flight results match but their arrival options differ?
 
 Use [public flight tools and mission records](world-updates.md) to compare a simulated arrival with a documented flight. Check the same event times, reference frames and units before interpreting any difference. Keep the simulation inputs fixed during a flight so a newly published real trajectory cannot change the outcome halfway through.
 

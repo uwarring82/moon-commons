@@ -26,10 +26,11 @@ This page records how the pages use each term today. Where usage is loose, the n
 | **Expedition** | One mission across several visits: suit, rover, landing zone, flights and arrival. | |
 | **Object** | Anything with its own identity and position in the world: an astronaut, a rover, a mast, a shelter, a parcel. | Identity never depends on the files used to draw it. |
 | **Build** | An assembly a visitor made from the kit. | A **blueprint** is a shared design. A placed build is one object made from it. |
+| **Software build** | A particular playable version, identified by its release label. | **What's new** groups changes and feedback by this identifier. |
 | **Loan** | An owner's offer to let one named crew drive a rover, with a stated end. | A loan gives no right to dismantle, lend again or collect. |
 | **Pickup** | The owner collecting an object into a private inventory. Also **collect**. | It ends the object's public presence. |
 | **Return pass** | The private means by which a visitor resumes an expedition on another device. | Called a "one-time claim code" in one place, yet used repeatedly. [D-15](decisions.md) |
-| **Receipt** | The number shown after a report is saved. | A receipt alone never grants access to a conversation. |
+| **Receipt** | The number shown after a report is saved. | A receipt confirms delivery. Release 1 publishes answers by software build and has no private threads. |
 | **Edition** | A dated, reviewed set of sources and versions that the game uses together. | |
 | **Lunar address** | Latitude, east longitude, frame, surface offset, orientation and terrain revision. | Never a screen pixel or a mesh. |
 
@@ -51,6 +52,7 @@ This page records how the pages use each term today. Where usage is loose, the n
 | --- | --- |
 | **Shared world time** | The one timeline for inventories, deliveries, contact and lighting. |
 | **Personal flight time** | A visitor's own outbound journey, which they may accelerate. |
+| **Practice epoch** | The fixed instant used to light First Signal. Driving does not advance the shared world. |
 | **Observation time** | The moment an image was captured or a comparison was calculated. |
 
 [What keeps running while you are away?](earth.md#what-keeps-running-while-you-are-away)
@@ -61,4 +63,4 @@ This page records how the pages use each term today. Where usage is loose, the n
 | --- | --- | --- |
 | Evidence | **Observed**, **Reported**, **Calculated**, **Simulated**, **Visitor-built** | Any claim on the map or timeline. One card may carry several. |
 | Capability | **Flown**, **In development**, **Game assumption**, **Unknown** | Any equipment or step in a [flight plan](flight.md). |
-| Decision | **Proposed**, **Tested on paper**, **Agreed** | Any rule in these pages. [What is settled?](decisions.md) |
+| Decision | **Open**, **Proposed**, **Agreed** | Record **Tested on paper** independently of the decision. [What is settled?](decisions.md) |

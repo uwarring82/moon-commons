@@ -42,11 +42,11 @@ Keep the placed object, a shared blueprint and an exhibition entry separate. Col
 
 ## Help improve the game from inside it
 
-Suppose the hinge works with a mouse but a visitor using a gamepad cannot reach **Fold**. Open [Command Center](first-signal.md) from the control or the pause menu. Choose **Report a problem** or **Suggest an improvement**. A written note, a short voice message or both can start the same private conversation. Use a simple example assembly to reproduce the problem.
+Suppose the hinge works with a mouse but a visitor using a gamepad cannot reach **Fold**. Open [Command Center](first-signal.md) from the control or the pause menu. Choose **Report a problem**, select **I am stuck** and optionally add “I can't reach Fold with the map open.” The visitor gets a receipt once the report is saved.
 
-The visitor can keep the report inside the game or opt in to sharing a cleaned-up example with developers. Show the exact proposed text before public sharing. A steward can then raise the example through the [contribution guide](../CONTRIBUTING.md). Keep return passes, precise visit history, private messages, personal details and other players' work out of the report. Never post automatically from a kiosk.
+Keep the report private. A steward can reproduce the problem on a simple example assembly and use invented data to raise an issue through the [contribution guide](../CONTRIBUTING.md). Never post automatically from a kiosk or publish a visitor's words, return pass, visit history or personal details.
 
-Give the visitor a private way to follow the result. A useful answer might be **We changed the prompt**, **We need another test** or **We kept the current rule**, with a reason. When a change ships, invite them back to try the same action.
+Answer in **What's new** for the relevant software build. A useful entry might read “You can now reach Fold with the map open. Try the gamepad again on the ridge.” Link to the changed practice task so anyone can test it.
 
 ## A first test with paper
 

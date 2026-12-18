@@ -53,7 +53,8 @@ The table collects what the pages already say about each kind of state. Two rows
 | Sunlight, earthlight and radio paths | Shared | Move on. Recheck them on return. | [Visits](visits.md), [flight](flight.md) |
 | Stock, shipments and deliveries | Shared | Continue on the shared schedule. | This page |
 | Character age | Shared calendar | Advances. | This page |
-| Outbound flight | Personal | In real time it continues and waits at the next decision. The visitor sees the elapsed time on return. | [Flight](flight.md) |
+| First Signal lighting | Fixed practice epoch | Always 21 July 1969, 18:00 UTC. Shared lighting continues independently. | [D-03](decisions.md) |
+| Outbound flight | Personal, versioned playback | In real time it continues and waits at the next decision. The visitor sees the elapsed time on return. | [Flight](flight.md) |
 | Rover charge | Open, D-06 | Open | [Flight](flight.md) asks the visitor to check it and says no more. |
 | Surface driving, including long trips on the route map | Open, D-07 | Open | [Layers](layers.md) |
 

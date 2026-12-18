@@ -18,7 +18,7 @@ That sequence is the first design test for Moon Commons. **Every visit leaves a 
 
 The proposed first playable release is [First Signal](docs/first-signal.md). Fit a folding antenna, drive behind a ridge and find a way to reach the crew on the other side. The aim is to let people feel how the rover responds and see the effect of their build within the first minute.
 
-Open **Command Center** at any point to send a private voice message, a written report or both. Even with the simulated radio out of range, visitors should be able to report a problem, get a receipt and return to the same spot. When a fix arrives, the log should take them straight back to try it.
+Even when the simulated radio is out of range, you can open **Command Center** to report a problem. Choose a prompt, add an optional note and send the report privately. Once the service saves it, you get a receipt and can return to the same spot. Check **What's new** for each release to see what changed and try the fix.
 
 ## A place on Earth, too
 
@@ -64,7 +64,7 @@ Moon Twin already has [global lunar relief](https://github.com/uwarring82/moon-t
 1. [What survives a visit?](docs/visits.md) Follow two crews through closing time, a return from home and a pickup. Test ownership and the return pass.
 2. [Which project owns what?](docs/layers.md) Trace a rover from a phone, keyboard or gamepad to a saved place and a museum label. Explore shared controls with [Game Labs](https://github.com/uwarring82/game-labs).
 3. [Join the discussion](https://github.com/uwarring82/moon-commons/issues). Try changing one rule in the story above. What happens to the second crew?
-4. [What is settled?](docs/decisions.md) See which rules are proposed, tested on paper or agreed, and which choices are still open. The [glossary](docs/glossary.md) explains the terms.
+4. [What is settled?](docs/decisions.md) See which rules are agreed, which choices are open and what has been tested on paper. The [glossary](docs/glossary.md) explains the terms.
 
 **Status** · Public design discussion. There is no playable client, live world or visitor database here. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
 

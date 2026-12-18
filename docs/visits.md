@@ -16,7 +16,9 @@ The rules below are proposals. Try the story with two people, a paper map and a 
 | Saturday, at home | Crew B follows the signal, inspects the rover and builds a shelter beside the mast. | A second visit adds a shelter owned by B and a **Shelter ready** reply. A's three objects stay put. |
 | The following Friday, on a phone | A uses the pass to resume, looks at the shelter and packs up the rover and astronaut separately. | A third visit records two pickups. The mast and shelter remain, and the gallery can explain what changed. |
 
-Two weeks later, someone should be able to follow the same route even if neither builder is online. A mast can run out of power and remain in place. A saved avatar marks a paused excursion. It makes no claim that a person could live outside in a suit for weeks. On return, recheck daylight, radio coverage and the walk back before resuming. A week moves the Sun about 85° across the lunar sky, so a Friday in daylight can be followed by a Friday at night. [How the game handles night is still open](decisions.md).
+Two weeks later, someone should be able to follow the same route even if neither builder is online. A mast can run out of power and remain in place. A saved avatar marks a paused excursion. It makes no claim that a person could live outside in a suit for weeks. On return, recheck daylight, radio coverage and the walk back before resuming. A week moves the Sun about 85° across the lunar sky, so a Friday in daylight can be followed by a Friday at night. In the [shared world](decisions.md), let crews play at night. Keep the dated daylight exercise separate.
+
+**A repeatable Friday test.** At 12:00 UTC on 22, 23 and 29 January 2027, [Moon Twin's Eagle sky model](https://github.com/uwarring82/moon-twin/blob/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/explorer/ephemeris.mjs) puts the Sun at +68.05°, +55.94° and −16.89° above the geometric horizon. At pickup Earth is 72.34° high and its disc is 50.4% illuminated. Can the crew find the same parked rover after dark, check the route and collect it exactly once? These are calculated conditions, with no local terrain mask. [Reproduce the sky checks](checks/practice-sky.mjs) against the pinned checkout.
 
 ## A return ticket for the Moon
 
@@ -25,7 +27,7 @@ An account makes recovery easier but can turn a five-minute museum visit into a 
 - Hand the visitor a one-time claim code on paper or let them transfer it privately to a phone. Explain why it matters before their first deployment. Let them play without a phone.
 - Keep the public exhibit link separate from the private claim. A photograph of the exhibit label should let someone inspect the rover and never grant control.
 - Clear the kiosk's access on exit or inactivity. A new visitor gets a new visit. The previous visitor's creations remain visible.
-- Clear unsent [Command Center](first-signal.md) drafts and stop recording on exit. Only a returning visitor with private access can reopen their side of a confirmed conversation. Keep audio and written reports out of the exhibit, public log and permanent world history.
+- Clear unsent [Command Center](first-signal.md) drafts and receipts on exit or timeout. Keep reports out of the exhibit, public log and permanent world history. Returning visitors can read **What's new** for their software build. Voice and private conversations are deferred.
 - Decide how to recover a lost pass before opening. If nobody can prove ownership, keep the build parked. An optional account could help repeat visitors recover access.
 
 ## What belongs to whom?
@@ -43,7 +45,7 @@ An account makes recovery easier but can turn a five-minute museum visit into a 
 | Visit | A new visit ID, entry place, start and end, and links to confirmed actions. Include visits with no builds. | Restricted world service. The visitor can review their own trips. |
 | Character | A figure's fictional age, appearance, roles, skills and links to its possessions. Keep the same character across birthdays and changes of suit. | The visitor controls their figure. The gallery can show an approved history without collecting the visitor's real age. |
 | Supply history | A request, parcel, quantity, reservations, route, delivery and acknowledgement. Retain the story of each handover across [Earth and Moon shifts](earth.md). | The crews see the next job and the result of earlier work. |
-| Expedition | One mission across visits. Record the suit and rover, chosen landing zone, flight profiles, capability labels, elapsed mission time, pace changes and arrival status. | A returning crew can resume a real-time coast at home after the museum closes. |
+| Expedition | One mission across visits. Record the suit and rover, chosen landing zone, trajectory version, initial state, last processed event, capability labels, elapsed mission time, pace changes and arrival status. | A returning crew can resume a real-time coast at home after the museum closes. |
 | Object and changes | Current assembly, position, orientation, occupants, owner, loan and revision, with dated moves, edits and pickups. | The game publishes the visible state. It keeps control credentials and private history separate. |
 | Contribution | A [shared challenge or design](contributions.md), its parent version, permitted uses, test results and chosen credit. | Participants can follow the outcome. The creator decides whether to share a copy or allow edits. |
 | Exhibition entry | A selected build, caption, place, date, permission and link to its current status. | A curator and the public, with the builder's opt-in. |

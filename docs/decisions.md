@@ -6,28 +6,30 @@ The design pages speak in the imperative. **Show**, **keep** and **never** descr
 
 | Status | Meaning |
 | --- | --- |
-| **Proposed** | Written down, with a recommendation where one exists. Nobody has tested or accepted it. |
-| **Tested on paper** | Someone tried it with people, paper or bricks and recorded what happened. |
+| **Open** | A question still needs a proposal or a choice. |
+| **Proposed** | A candidate answer awaits the maintainer's decision. |
 | **Agreed** | The maintainer accepted it. The row carries a date and a link to the discussion. |
+
+Record **Tested on paper** separately with a link to what happened when someone tried the idea with people, paper or bricks. An agreed design may still need testing. A calculation alone cannot establish that visitors can use it.
 
 Each row moves by pull request. Link the issue, test report or review that justifies the change. A row that is set aside stays in the table with the reason.
 
-The rows below come from the [design review of 18 December 2026](https://github.com/uwarring82/moon-commons/issues/1) and its consolidated view.
+The rows below come from the [design review of 18 December 2026](https://github.com/uwarring82/moon-commons/issues/1) and its [consolidated view](https://github.com/uwarring82/moon-commons/issues/1#issuecomment-7838698448).
 
 ## Four choices that shape the first prototype
 
-These need the maintainer's answer. Each recommendation is a proposal.
+The maintainer accepted these four design choices on 18 December 2026. Visitor testing is still ahead.
 
-| ID | Choice | Recommendation | Status |
+| ID | Choice | Decision | Status |
 | --- | --- | --- | --- |
-| D-01 | **Exhibition assumptions.** Wait for a real venue or work with placeholders? | Use the placeholders below now. Replace them when a venue is known. Every proposal can then be tested against numbers. | Proposed |
-| D-02 | **Feedback in the first release.** Voice, private threads and a staffed inbox from day one, as [First Signal](first-signal.md) describes, or less? | Start with the selectable prompts and a text field. Give a receipt. Answer per build under **What's new**. Add voice and private threads once an inbox owner, a legal basis, a retention period and a safeguarding rule are written down and the venue accepts them. | Proposed |
-| D-03 | **Night at the Apollo 11 entrance.** The Sun is down there for half of every month, and arrival joins the shared world's real lighting. | Run First Signal at a fixed, dated practice epoch and label it. In the shared world, keep real lighting and make night a condition to play in. Earth stands about 66° above the horizon at Tranquility Base and is close to full during local night. | Proposed |
-| D-04 | **How the flight stays identical at every pace.** Integrate in the browser or play back a prepared trajectory? | Play back a precomputed, versioned trajectory at any rate. The 1× and accelerated flights then match by construction. Test consumables and decision points instead. | Proposed |
+| D-01 | **Exhibition assumptions** | Use the placeholders below for planning and load tests. Replace them when a venue is known. | **Agreed** · [18 December 2026](https://github.com/uwarring82/moon-commons/pull/2#issuecomment-7839229761) |
+| D-02 | **First release feedback** | [First Signal](first-signal.md) takes selectable prompts and optional private text. Confirm storage with a receipt. Answer common questions by software build in **What's new** without publishing visitor details. Voice and private threads are deferred. | **Agreed** · [18 December 2026](https://github.com/uwarring82/moon-commons/pull/2#issuecomment-7839229761) |
+| D-03 | **Night at Apollo 11** | Label practice with a fixed daylight epoch, 21 July 1969 at 18:00 UTC. In the shared world use current modelled lighting and allow night operations. Earth stays high over Tranquility Base, but its phase and earthlight vary through the [night](visits.md#the-closing-time-test). | **Agreed** · [18 December 2026](https://github.com/uwarring82/moon-commons/pull/2#issuecomment-7839229761) |
+| D-04 | **Flight at different speeds** | Play a [precomputed, versioned trajectory](flight.md#a-choice-of-pace-one-shared-moon) at any rate. Pin the initial state, events, resource history and decision points. Test pause, resume and arrival across speeds. | **Agreed** · [18 December 2026](https://github.com/uwarring82/moon-commons/pull/2#issuecomment-7839229761) |
 
 ### Placeholder assumptions for D-01
 
-None of these values describes a real venue. They exist so that a rule can be checked against a number.
+These assumptions describe a test scenario. The 13,500 cumulative deployments help size a load test. Concurrent users, the number of objects still active at closing and actual staffing remain unknown.
 
 | Assumption | Placeholder |
 | --- | --- |
@@ -47,15 +49,17 @@ None of these values describes a real venue. They exist so that a rule can be ch
 | D-06 | Does rover charge run down while its owner is away? | [Clock table](earth.md#what-keeps-running-while-you-are-away) | Open |
 | D-07 | Does surface driving, including a long trip on the route map, consume shared time, personal time or none? | [Clock table](earth.md#what-keeps-running-while-you-are-away), [layers](layers.md) | Open |
 | D-08 | State that one world service is the single authority for changes, with duplicate-safe actions. The pages imply it. | [Layers](layers.md), [visits](visits.md) | Proposed |
-| D-09 | Name an accessibility target for every surface outside the 3D view, and describe a route through building that does not depend on sight. | [First Signal](first-signal.md), [layers](layers.md) | Open |
+| D-09 | Proposed target for non-3D interfaces is [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). Let visitors select a part and socket by name, hear the fit result and operate the mast by keyboard or touch without seeing the scene. | [First Signal](first-signal.md), [layers](layers.md) | Proposed |
 | D-10 | Use the measured crater rim west-north-west of Eagle as the First Signal course. | [Candidate course](first-signal.md#a-candidate-course-on-measured-ground) | Proposed |
-| D-11 | Drive at real scale and speed under lunar gravity, or at a game scale that is labelled as such? | [First Signal](first-signal.md) | Open |
+| D-11 | Try metres and seconds under lunar gravity. Label traction, braking and speed limits as game assumptions. | [First Signal](first-signal.md) | Proposed |
+
+The [three diagrams requested in review](https://github.com/uwarring82/moon-commons/issues/1#issuecomment-7838698448) should show the closing-time sequence, the project boundaries and a Command Center wireframe.
 
 ## Before the first public test
 
 | ID | Question | Where it arises | Status |
 | --- | --- | --- | --- |
-| D-12 | Under-age visitors, the legal basis for any recording, and a safeguarding rule for private replies. | [First Signal](first-signal.md) | Open |
+| D-12 | Before collecting even text, name the reviewer and define the purpose, legal basis, retention and deletion rules and safeguards for children. Agree separate recording and private reply safeguards with the venue before adding those features. | [First Signal](first-signal.md) | Open |
 | D-13 | When does an uncollected object leave the live map, and how close may another crew build to a parked vehicle? | [Visits](visits.md) | Open |
 | D-14 | Content rules for builds and call signs, a report control on every object and a steward who can hide an object pending review. | [Contributions](contributions.md) | Open |
 | D-15 | The return pass: reusable or single use, one per person or per crew, and how a lost pass is recovered. | [Visits](visits.md) | Open |
