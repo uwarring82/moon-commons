@@ -1,0 +1,1966 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <title>Over the ridge · Moon Commons</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0c1015;
+  --fg: #f3f5f7;
+  --faint: #b7c1cc;
+  --amber: #ffc265;
+  --line: #333e48;
+  --pad: max(5vw, (100vw - 1420px)/2);
+  --data: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.38 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+h1,h2,h3,p { margin: 0 }
+header,nav,button,.brand,.row,footer,.telemetry,.stages { display: flex; align-items: center }
+header,footer,.deck { padding-inline: var(--pad) }
+header { gap: 22px; background:#080b0f; border-bottom:1px solid #252b32; min-height:64px }
+.brand { font-size:19px; font-weight:650; letter-spacing:-.6px; gap:9px; white-space:nowrap }
+.brand svg { width:38px }
+nav { margin-left:auto; gap:4px }
+button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  min-width: 44px;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+button svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+header button { font-size:14px; color:#d5dde5 }
+#versions { color:var(--amber); text-transform:uppercase; font: bold 13px var(--data); gap:6px; letter-spacing:.04em }
+#versions span+span { font:18px/1 Arial; margin-top:-7px }
+#audio { position:relative }
+#audio[aria-pressed=false]::after { content:''; position:absolute; width:25px; height:2px; border-top:2px solid #090d13; background:currentColor; transform:rotate(45deg) }
+button:focus-visible,a:focus-visible { outline:3px solid #91d6ff; outline-offset:3px }
+button:disabled { opacity:.51; cursor:default }
+button:not(:disabled):active,.controls button.held { filter:brightness(1.35) }
+@media (hover:hover) { button:enabled:hover { border-color:#8296ab; filter:brightness(1.15) } }
+.view { position:relative; isolation:isolate; height:clamp(355px,calc(100svh - 408px),760px); background:#06090e }
+#scene { position:absolute; inset:0; width:100%; height:100%; z-index:-2 }
+.view::before {
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(0deg,#070b10fb,transparent 25%),radial-gradient(ellipse at 15% 16%,#03060a91,transparent 39%);
+}
+.intro { padding:clamp(22px,4.2vh,58px) var(--pad) 0 }
+small,.intro p,footer,.axis { font:12px/1.45 var(--data); color:var(--faint); letter-spacing:.075em }
+small { display:block; text-transform:uppercase }
+.intro b,.pilot small { color:var(--amber) }
+h1 { font-size:clamp(39px,4.7vw,74px); line-height:1.04; letter-spacing:-.055em; font-weight:600; margin:9px 0 11px }
+.telemetry { position:absolute; inset-inline:var(--pad); bottom:14px; gap:clamp(30px,5vw,85px); text-shadow:0 2px 6px #000 }
+.telemetry div:nth-child(3) { margin-left:auto }
+.telemetry small { color:#e0e5eb }
+strong { font:600 clamp(17px,1.52vw,23px)/1.35 var(--data); letter-spacing:-.04em }
+.deck { display:grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap:4vw; padding-block:22px 12px; border-top:1px solid var(--line) }
+.science { border-left:1px solid var(--line); padding-left:3.3vw; min-width:0 }
+.row,footer { justify-content:space-between; gap:12px }
+.row { min-height:28px }
+.stages { gap:5px }
+.stages i { width:27px; height:4px; background:var(--line) }
+.stages i.lit { background:var(--amber) }
+h2 { font-size:clamp(20px,1.65vw,27px); line-height:1.2; letter-spacing:-.025em; font-weight:550 }
+#goal { min-height:2.4em; margin-top:3px; text-wrap:pretty }
+.track { position:relative; margin:0 50px 12px; height:74px }
+.ticks { position:absolute; top:23px; left:0; right:0; height:10px; background:linear-gradient(#586574,#586574) center/100% 1px no-repeat,repeating-linear-gradient(to right,#526171 0 1px, transparent 1px calc(100%/56)) }
+#cursor { position:absolute; top:-22px; transform:translateX(-50%); border:6px solid transparent; border-top:8px solid var(--amber) }
+.track button { position:absolute; width:max-content; top:7px; height:66px; transform:translateX(-50%); flex-direction:column; gap:5px; font-size:14px; color:#c8d1dc; padding:0 3px }
+.track b { display:block; border:1px solid #718398; border-radius:50%; background:#1b242e; width:32px; font: bold 16px/30px var(--data) }
+.track button[aria-current=true],.track button.target { color:var(--amber) }
+.track button[aria-current=true] b { background:var(--amber); color:var(--bg); border-color:var(--amber) }
+.track button.target b { border:2px solid var(--amber) }
+[data-west="236"] { left:0 }
+[data-west="210"] { left:46.42857% }
+[data-west="180"] { left:100% }
+.controls { display:grid; grid-template-columns:1fr 1fr 1.65fr 1.55fr; gap:9px }
+.controls button,dialog button:not(#close) { border-color:#465361; background:#1b232d; min-height:52px; padding:6px; font-size:clamp(14px,1.2vw,17px) }
+#west,#east { touch-action:none }
+#east svg { transform:scaleX(-1) }
+#mast,dialog button[aria-pressed=true]:not(#close) { background:var(--amber); color:#1e180e; border-color:var(--amber) }
+#send { color:#a0f4dc; background:#122e2b; border-color:#396f66 }
+#notice,#explanation { font-size:15px; color:#d1d9e3; margin-top:12px; line-height:1.4 }
+#notice { min-height:2.8em }
+#margin { white-space:nowrap }
+#section,#comparison { width:100%; height:103px; display:block; margin-top:5px }
+.axis { font-size:11px; letter-spacing:.01em }
+#inspect { margin-top:2px; padding-left:0; color:var(--amber); font-size:15px; text-align:left }
+footer { letter-spacing:0; font-size:11px; border-top:1px solid #252d35; padding-block:11px max(11px,env(safe-area-inset-bottom)) }
+footer span:last-child { text-align:right }
+dialog { width:min(94vw,590px); color:var(--fg); padding:0 24px 24px; max-height:87svh; border:1px solid #43505c; border-radius:15px; background:#121820 }
+dialog::backdrop { background:#020509cc }
+dialog .row { position:sticky; top:0; background:#121820; border-bottom:1px solid var(--line); padding:10px 0; z-index:1 }
+dialog p { color:#d2dae4; margin:9px 0 13px }
+dialog h3 { margin-top:24px; color:var(--amber); font-size:18px }
+dialog button:not(#close) { min-height:44px; padding-inline:14px }
+#close { font-size:26px }
+#comparison { height:145px }
+table { width:100%; border-collapse:collapse; text-align:center; font:15px/2 var(--data) }
+td,th { border-bottom:1px solid #38424f }
+a { color:#91d6ff }
+@media(max-width:1100px) {
+  :root { --pad: 3.6vw }
+  .deck { gap:3vw }
+  .science { padding-left:2.5vw }
+  .controls button { gap:4px }
+  .controls button svg { width:18px }
+}
+@media(min-width:781px) and (max-width:945px) {
+  .controls button svg { display:none }
+  .deck { grid-template-columns:1.3fr 1fr }
+  .axis { font-size:10px }
+}
+@media(max-width:780px) {
+  :root { --pad: 5vw }
+  header { gap:6px; min-height:54px }
+  .brand { font-size:16px; gap:6px }
+  .brand svg { width:31px }
+  nav { gap:0 }
+  header button { padding:3px }
+  #notes span { display:none }
+  .view { height:clamp(275px,41svh,440px) }
+  .intro { padding-top:21px }
+  h1 { font-size:clamp(28px,6.8vw,42px); margin:4px 0 }
+  small,.intro p { font-size:11px; letter-spacing:.04em }
+  .deck { display:block; padding-block:14px 0 }
+  .science { border:0; border-top:1px solid var(--line); padding:14px 0 9px }
+  #section { height:122px }
+  .telemetry { gap:0; bottom:10px; justify-content:space-between }
+  .telemetry div:nth-child(3) { margin-left:0 }
+  .controls button { min-height:50px }
+  .track { margin-bottom:5px }
+  #notice { margin-block:10px 13px }
+  footer { display:block; font-size:11px }
+  footer span { display:block; text-align:left!important }
+}
+@media(max-width:540px) {
+  header { flex-wrap:wrap; gap:0; padding-inline:3vw }
+  .brand { font-size:14px; letter-spacing:-.3px; gap:4px }
+  .brand svg { width:25px }
+  #versions { font-size:12px; margin-left:5px }
+  #versions span:first-child { display:none }
+  .intro { padding-top:16px }
+  h1 { font-size:clamp(24px,6.8vw,35px) }
+  .telemetry strong { font-size:clamp(13px,3.8vw,17px) }
+  .telemetry small { font-size:10px }
+  .controls { grid-template-columns:1fr 1fr; gap:8px }
+  .controls button { gap:7px; min-height:44px }
+  .track button { font-size:13px }
+  .track { margin-inline:40px }
+  #goal { font-size:18px }
+  .deck { padding-top:8px }
+  .axis { font-size:10px }
+  .row { gap:5px }
+}
+@media(max-width:370px) {
+  .brand svg { display:none }
+  .brand { font-size:13px }
+  #versions { margin:0 }
+  :root { --pad: 4vw }
+}
+@media(max-height:500px) and (min-width:650px) {
+  .view { height:240px }
+  .intro { padding-top:15px }
+  h1 { font-size:29px; margin:5px 0 }
+  .deck { padding-top:10px }
+}
+@media(forced-colors:active) {
+  button { border:1px solid ButtonText }
+  .track button[aria-current=true],button[aria-pressed=true] { outline:2px solid Highlight }
+}
+@media(min-width:781px) {
+  :lang(de) h1 { font-size:clamp(32px,4.1vw,64px) }
+}
+@media(max-width:350px) {
+  header { padding-inline:4px }
+  header button { min-width:41px }
+}
+@media(max-height:650px) and (max-width:540px) {
+  .view { height:226px }
+  .intro { padding-top:6px }
+  .intro p { font-size:10px }
+  h1 { margin:2px 0 }
+  .track { height:69px; margin-bottom:2px }
+  .controls { gap:5px }
+}
+
+.textOnly canvas { display:none }
+.textOnly .view { height:auto; padding-bottom:18px }
+.textOnly .telemetry { position:static; margin-inline:var(--pad) }
+.textOnly #groundInfo { margin:16px var(--pad) }
+.textOnly .axis { margin-top:12px }
+
+</style>
+</head>
+<body>
+<svg class="sr" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M1 12h5l3-9 5 18 3-9h6"/></symbol>
+  <symbol id="mastIcon" viewBox="0 0 24 24"><path d="M12 9v12m-5 0h10M8 5a5 5 0 0 0 0 7m8-7a5 5 0 0 1 0 7M5 2a9 9 0 0 0 0 13M19 2a9 9 0 0 1 0 13"/><circle cx="12" cy="8" r="1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+</svg>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 36" aria-hidden="true"><circle cx="22" cy="18" r="14" fill="#ecf1f3"/><path d="M9 24Q22 27 35 12A14 14 0 0 1 9 24" fill="#80888c"/><ellipse cx="22" cy="18" rx="22" ry="5" transform="rotate(-27 22 18)" fill="none" stroke="#fcba50" stroke-width="2"/></svg>
+    Moon Commons
+  </div>
+  <button id="versions" aria-haspopup="dialog"><span data-t="trial"></span> 02 <span aria-hidden="true">⌄</span></button>
+  <nav>
+    <button id="language"></button>
+    <button id="audio" aria-pressed="false" data-label="sound"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+    <button id="reset" data-label="restart"><svg aria-hidden="true"><use href="#retry"/></svg></button>
+    <button id="notes" data-label="help" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#help"/></svg><span data-t="help"></span></button>
+  </nav>
+</header>
+<main>
+  <section class="view">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="intro">
+      <small><b data-t="practice"></b> &nbsp; / &nbsp; APOLLO 11</small>
+      <h1 data-t="title"></h1>
+      <p data-t="time"></p>
+    </div>
+    <p id="groundInfo" class="sr"></p>
+    <div class="telemetry">
+      <div><small data-t="position"></small><strong id="position"></strong></div>
+      <div><small data-t="speed"></small><strong id="speed"></strong></div>
+      <div><small data-t="mast"></small><strong id="height"></strong></div>
+      <div><small data-t="path"></small><strong id="link"></strong></div>
+    </div>
+  </section>
+  <div class="deck">
+    <section class="pilot" aria-labelledby="phase">
+      <div class="row"><small id="phase"></small><div class="stages" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <h2 id="goal"></h2>
+      <div class="track" role="group" data-label="stops">
+        <div class="ticks"><i id="cursor"></i></div>
+        <button data-west="236"><b>C</b><span data-t="wall"></span></button>
+        <button data-west="210"><b>B</b><span data-t="middle"></span></button>
+        <button data-west="180"><b>A</b><span data-t="crest"></span></button>
+      </div>
+      <div class="controls">
+        <button id="west" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-t="west"></span></button>
+        <button id="east" aria-keyshortcuts="ArrowRight"><span data-t="east"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="mast" aria-keyshortcuts="m"><svg aria-hidden="true"><use href="#mastIcon"/></svg><span></span></button>
+        <button id="send" aria-keyshortcuts="p"><svg aria-hidden="true"><use href="#wave"/></svg><span data-t="test"></span></button>
+      </div>
+      <p id="notice"></p>
+    </section>
+    <section class="science" aria-labelledby="chartTitle">
+      <div class="row"><small id="chartTitle" data-t="profile"></small><strong id="margin"></strong></div>
+      <canvas id="section" aria-hidden="true"></canvas>
+      <div class="row axis"><span data-t="rover"></span><span id="scale"></span><span data-t="relay"></span></div>
+      <p id="explanation"></p>
+      <button id="inspect" aria-haspopup="dialog" data-t="inspect"></button>
+    </section>
+  </div>
+  <div class="sr" role="status" aria-atomic="true" id="live"></div>
+  <noscript>Enable JavaScript to drive. Zum Fahren JavaScript aktivieren.</noscript>
+</main>
+<footer><span data-t="credit"></span> <span data-t="mode"></span></footer>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <div class="row"><h2 id="manualTitle"></h2><button id="close" data-label="close">×</button></div>
+  <div id="instructions">
+    <h3 data-t="how"></h3><p data-t="controls"></p><p data-t="pad"></p>
+    <h3 data-t="surface"></h3><p data-t="gripInfo"></p>
+    <button id="grip" aria-pressed="false" data-t="grip"></button>
+    <h3 data-t="new"></h3><p data-t="changes"></p>
+    <h3 data-t="limits"></h3><p data-t="local"></p><p data-t="model"></p>
+  </div>
+  <div id="evidence">
+    <h3 data-t="record"></h3>
+    <table><thead><tr><th data-t="stop"></th><th id="low"></th><th id="high"></th></tr></thead><tbody id="results"></tbody></table>
+    <p data-t="recordHelp"></p>
+    <h3 data-t="thought"></h3><p data-t="ridge"></p>
+    <button id="bump" aria-pressed="false" data-t="bump"></button>
+    <canvas id="comparison" aria-hidden="true"></canvas>
+    <p id="counter" role="status"></p>
+    <h3 data-t="survey"></h3><p data-t="quality"></p><p data-t="model"></p>
+    <a href="https://github.com/uwarring82/moon-commons/blob/main/docs/course-validation.md" target="_blank" rel="noopener" data-t="source"></a>
+  </div>
+  <div id="archive">
+    <h3>02 &nbsp;·&nbsp; <span data-t="title"></span></h3><p data-t="changes"></p>
+    <button id="resume" data-t="resume"></button>
+    <h3>01 &nbsp;·&nbsp; First Signal</h3><p data-t="first"></p>
+    <a id="original" target="_blank" rel="noopener" href="https://uwarring82.github.io/moon-commons/first-signal/" data-t="openFirst"></a>
+    <p data-t="local"></p>
+  </div>
+</dialog>
+<script>
+// Generated by derive.py from Moon Twin fe359da. See MODEL.md for sources and limits.
+globalThis.SignalRoute = {
+  relayTip: 0.78,
+  tips: [1.5, 3.5],
+  // Heights from 174 to 242 m west, every 2 m, relative to Eagle.
+  profile: [2.58, 2.63, 2.68, 2.71, 2.71, 2.68, 2.62, 2.52, 2.38, 2.22, 2.05, 1.86, 1.67, 1.48, 1.27, 1.05, 0.81, 0.58, 0.35, 0.12, -0.12, -0.37, -0.64, -0.93, -1.23, -1.54, -1.87, -2.21, -2.57, -2.99, -3.45, -3.89, -4.32, -4.72, -5.12],
+  // West coordinate, margins low/high, first hits low/high (m).
+  rays: [
+    [180.0, 1.50375, 2.392142, null, null],
+    [180.25, 1.500071, 2.391426, null, null],
+    [180.5, 1.496391, 2.390709, null, null],
+    [180.75, 1.492698, 2.389186, null, null],
+    [181.0, 1.489018, 2.388032, null, null],
+    [181.25, 1.488975, 2.387319, null, null],
+    [181.5, 1.485365, 2.386605, null, null],
+    [181.75, 1.481729, 2.385104, null, null],
+    [182.0, 1.478118, 2.383953, null, null],
+    [182.25, 1.474253, 2.382538, null, null],
+    [182.5, 1.467005, 2.381122, null, null],
+    [182.75, 1.459718, 2.378946, null, null],
+    [183.0, 1.452468, 2.377096, null, null],
+    [183.25, 1.44856, 2.375686, null, null],
+    [183.5, 1.441393, 2.374275, null, null],
+    [183.75, 1.434177, 2.372133, null, null],
+    [184.0, 1.427009, 2.37029, null, null],
+    [184.25, 1.419377, 2.368185, null, null],
+    [184.5, 1.408611, 2.36608, null, null],
+    [184.75, 1.397785, 2.363281, null, null],
+    [185.0, 1.387017, 2.360746, null, null],
+    [185.25, 1.379411, 2.358649, null, null],
+    [185.5, 1.368738, 2.356552, null, null],
+    [185.75, 1.357996, 2.353799, null, null],
+    [186.0, 1.347321, 2.351273, null, null],
+    [186.25, 1.33487, 2.348257, null, null],
+    [186.5, 1.319419, 2.345242, null, null],
+    [186.75, 1.303888, 2.34162, null, null],
+    [187.0, 1.288434, 2.338179, null, null],
+    [187.25, 1.2761, 2.335175, null, null],
+    [187.5, 1.260758, 2.332171, null, null],
+    [187.75, 1.245324, 2.328611, null, null],
+    [188.0, 1.229979, 2.325182, null, null],
+    [188.25, 1.212926, 2.32127, null, null],
+    [188.5, 1.192857, 2.317357, null, null],
+    [188.75, 1.172684, 2.31295, null, null],
+    [189.0, 1.152612, 2.308616, null, null],
+    [189.25, 1.135687, 2.304719, null, null],
+    [189.5, 1.11582, 2.300821, null, null],
+    [189.75, 1.095757, 2.29649, null, null],
+    [190.0, 1.075808, 2.292172, null, null],
+    [190.25, 1.056537, 2.287832, null, null],
+    [190.5, 1.034543, 2.283492, null, null],
+    [190.75, 1.012188, 2.278787, null, null],
+    [191.0, 0.989963, 2.274029, null, null],
+    [191.25, 0.970761, 2.269705, null, null],
+    [191.5, 0.949075, 2.265381, null, null],
+    [191.75, 0.926834, 2.260759, null, null],
+    [192.0, 0.904739, 2.256017, null, null],
+    [192.25, 0.884411, 2.251482, null, null],
+    [192.5, 0.861843, 2.246947, null, null],
+    [192.75, 0.838522, 2.242184, null, null],
+    [193.0, 0.815364, 2.237233, null, null],
+    [193.25, 0.79511, 2.232714, null, null],
+    [193.5, 0.772865, 2.228196, null, null],
+    [193.75, 0.749658, 2.223518, null, null],
+    [194.0, 0.726632, 2.218584, null, null],
+    [194.25, 0.704076, 2.213632, null, null],
+    [194.5, 0.679796, 2.20868, null, null],
+    [194.75, 0.654334, 2.203641, null, null],
+    [195.0, 0.629073, 2.198276, null, null],
+    [195.25, 0.606598, 2.193342, null, null],
+    [195.5, 0.58268, 2.188407, null, null],
+    [195.75, 0.557333, 2.18346, null, null],
+    [196.0, 0.532211, 2.178113, null, null],
+    [196.25, 0.509816, 2.173196, null, null],
+    [196.5, 0.486256, 2.16828, null, null],
+    [196.75, 0.461023, 2.163422, null, null],
+    [197.0, 0.436037, 2.158093, null, null],
+    [197.25, 0.413722, 2.153194, null, null],
+    [197.5, 0.390518, 2.148295, null, null],
+    [197.75, 0.365396, 2.143527, null, null],
+    [198.0, 0.340545, 2.138216, null, null],
+    [198.25, 0.318308, 2.133334, null, null],
+    [198.5, 0.295457, 2.128452, null, null],
+    [198.75, 0.270444, 2.123772, null, null],
+    [199.0, 0.245727, 2.10587, null, null],
+    [199.25, 0.223569, 2.081438, null, null],
+    [199.5, 0.201067, 2.057006, null, null],
+    [199.75, 0.17616, 2.032128, null, null],
+    [200.0, 0.151576, 2.005521, null, null],
+    [200.25, 0.127172, 1.978914, null, null],
+    [200.5, 0.10271, 1.952307, null, null],
+    [200.75, 0.075591, 1.925451, null, null],
+    [201.0, 0.048823, 1.896684, null, null],
+    [201.25, 0.024504, 1.870215, null, null],
+    [201.26, 0.023531, 1.869156, null, null],
+    [201.27, 0.022559, 1.868097, null, null],
+    [201.28, 0.021586, 1.867038, null, null],
+    [201.29, 0.020613, 1.86598, null, null],
+    [201.3, 0.01964, 1.864921, null, null],
+    [201.31, 0.018668, 1.863862, null, null],
+    [201.32, 0.017695, 1.862803, null, null],
+    [201.33, 0.016722, 1.861744, null, null],
+    [201.34, 0.015749, 1.860686, null, null],
+    [201.35, 0.014777, 1.859627, null, null],
+    [201.36, 0.013804, 1.858568, null, null],
+    [201.37, 0.012831, 1.857509, null, null],
+    [201.38, 0.011858, 1.856451, null, null],
+    [201.39, 0.010886, 1.855392, null, null],
+    [201.4, 0.009913, 1.854333, null, null],
+    [201.41, 0.00894, 1.853274, null, null],
+    [201.42, 0.007968, 1.852216, null, null],
+    [201.43, 0.006995, 1.851157, null, null],
+    [201.44, 0.006022, 1.850098, null, null],
+    [201.45, 0.005049, 1.849039, null, null],
+    [201.46, 0.004077, 1.847981, null, null],
+    [201.47, 0.003104, 1.846922, null, null],
+    [201.48, 0.002131, 1.845863, null, null],
+    [201.49, 0.001158, 1.844804, null, null],
+    [201.5, 0.000186, 1.843745, null, null],
+    [201.51, -0.000787, 1.842687, 180.62, null],
+    [201.52, -0.00176, 1.841628, 180.812, null],
+    [201.53, -0.002766, 1.840569, 181.004, null],
+    [201.54, -0.003831, 1.83951, 181.197, null],
+    [201.55, -0.004896, 1.838452, 181.39, null],
+    [201.56, -0.00596, 1.837393, 181.548, null],
+    [201.57, -0.007025, 1.836334, 181.637, null],
+    [201.58, -0.00809, 1.835275, 181.725, null],
+    [201.59, -0.009155, 1.834217, 181.811, null],
+    [201.6, -0.010219, 1.833158, 181.895, null],
+    [201.61, -0.011284, 1.832099, 181.978, null],
+    [201.62, -0.012349, 1.83104, 182.06, null],
+    [201.63, -0.013414, 1.829981, 182.141, null],
+    [201.64, -0.014478, 1.828923, 182.22, null],
+    [201.65, -0.015543, 1.827864, 182.298, null],
+    [201.66, -0.016608, 1.826805, 182.375, null],
+    [201.67, -0.017673, 1.825746, 182.451, null],
+    [201.68, -0.018737, 1.824688, 182.525, null],
+    [201.69, -0.019802, 1.823629, 182.598, null],
+    [201.7, -0.020867, 1.82257, 182.666, null],
+    [201.71, -0.021932, 1.821511, 182.722, null],
+    [201.72, -0.022996, 1.820453, 182.778, null],
+    [201.73, -0.024061, 1.819394, 182.834, null],
+    [201.74, -0.025126, 1.818335, 182.89, null],
+    [201.75, -0.026583, 1.81723, 182.946, null],
+    [201.76, -0.027648, 1.816085, 183.002, null],
+    [201.77, -0.028713, 1.81494, 183.058, null],
+    [201.78, -0.029778, 1.813795, 183.114, null],
+    [201.79, -0.030844, 1.81265, 183.17, null],
+    [201.8, -0.031909, 1.811505, 183.226, null],
+    [201.81, -0.032974, 1.81036, 183.282, null],
+    [201.82, -0.034039, 1.809215, 183.338, null],
+    [201.83, -0.035104, 1.80807, 183.394, null],
+    [201.84, -0.03617, 1.806925, 183.451, null],
+    [201.85, -0.037235, 1.80578, 183.507, null],
+    [201.86, -0.0383, 1.804636, 183.563, null],
+    [201.87, -0.039365, 1.803491, 183.619, null],
+    [201.88, -0.04043, 1.802346, 183.675, null],
+    [202.0, -0.053213, 1.788607, 184.182, null],
+    [202.25, -0.0786, 1.761129, 184.948, null],
+    [202.5, -0.103988, 1.733651, 185.669, null],
+    [202.75, -0.131494, 1.706339, 186.283, null],
+    [203.0, -0.159137, 1.676718, 186.831, null],
+    [203.25, -0.184436, 1.64938, 187.331, null],
+    [203.5, -0.209736, 1.622041, 187.792, null],
+    [203.75, -0.236823, 1.594866, 188.226, null],
+    [204.0, -0.264327, 1.565606, 188.632, null],
+    [204.25, -0.29183, 1.536131, 189.036, null],
+    [204.5, -0.319333, 1.506656, 189.44, null],
+    [204.75, -0.347778, 1.477182, 189.83, null],
+    [205.0, -0.377923, 1.446196, 190.215, null],
+    [205.25, -0.405332, 1.416866, 190.564, null],
+    [205.5, -0.43274, 1.387536, 190.914, null],
+    [205.75, -0.460698, 1.358206, 191.264, null],
+    [206.0, -0.490737, 1.327609, 191.615, null],
+    [206.25, -0.516913, 1.299552, 191.936, null],
+    [206.5, -0.543089, 1.271495, 192.253, null],
+    [206.75, -0.569439, 1.243438, 192.568, null],
+    [207.0, -0.59824, 1.214339, 192.88, null],
+    [207.25, -0.624326, 1.18642, 193.188, null],
+    [207.5, -0.650412, 1.158501, 193.496, null],
+    [207.75, -0.676498, 1.130582, 193.801, null],
+    [208.0, -0.705008, 1.101844, 194.107, null],
+    [208.25, -0.731004, 1.074062, 194.393, null],
+    [208.5, -0.757001, 1.04628, 194.68, null],
+    [208.75, -0.782998, 1.018498, 194.967, null],
+    [209.0, -0.811047, 0.990116, 195.255, null],
+    [209.25, -0.836955, 0.96247, 195.541, null],
+    [209.5, -0.862863, 0.934823, 195.827, null],
+    [209.75, -0.888771, 0.907177, 196.113, null],
+    [210.0, -0.916365, 0.879148, 196.399, null],
+    [210.25, -0.942185, 0.851636, 196.682, null],
+    [210.5, -0.968005, 0.824124, 196.966, null],
+    [210.75, -0.993825, 0.796568, 197.25, null],
+    [211.0, -1.020969, 0.768861, 197.534, null],
+    [211.25, -1.046702, 0.741553, 197.816, null],
+    [211.5, -1.072435, 0.714043, 198.098, null],
+    [211.75, -1.098168, 0.686515, 198.38, null],
+    [212.0, -1.124868, 0.658916, 198.662, null],
+    [212.25, -1.151629, 0.630884, 198.954, null],
+    [212.5, -1.178389, 0.602379, 199.247, null],
+    [212.75, -1.20515, 0.573873, 199.54, null],
+    [213.0, -1.232511, 0.545266, 199.834, null],
+    [213.25, -1.259182, 0.517621, 200.109, null],
+    [213.5, -1.285853, 0.489251, 200.382, null],
+    [213.75, -1.312524, 0.460881, 200.655, null],
+    [214.0, -1.339433, 0.432379, 200.926, null],
+    [214.25, -1.367122, 0.404014, 201.207, null],
+    [214.5, -1.394811, 0.374676, 201.488, null],
+    [214.75, -1.422546, 0.345337, 201.768, null],
+    [215.0, -1.450356, 0.315832, 202.049, null],
+    [215.25, -1.477907, 0.287868, 202.314, null],
+    [215.5, -1.505607, 0.258666, 202.58, null],
+    [215.75, -1.533308, 0.229464, 202.846, null],
+    [216.0, -1.561074, 0.200061, 203.112, null],
+    [216.25, -1.590324, 0.170304, 203.397, null],
+    [216.5, -1.620141, 0.139046, 203.681, null],
+    [216.75, -1.649958, 0.107788, 203.963, null],
+    [217.0, -1.679893, 0.076287, 204.246, null],
+    [217.25, -1.708597, 0.046681, 204.516, null],
+    [217.5, -1.738315, 0.015851, 204.786, null],
+    [217.51, -1.739504, 0.014606, 204.797, null],
+    [217.52, -1.740693, 0.013362, 204.808, null],
+    [217.53, -1.741882, 0.012117, 204.819, null],
+    [217.54, -1.74307, 0.010872, 204.83, null],
+    [217.55, -1.744259, 0.009628, 204.84, null],
+    [217.56, -1.745448, 0.008383, 204.851, null],
+    [217.57, -1.746636, 0.007138, 204.862, null],
+    [217.58, -1.747825, 0.005894, 204.873, null],
+    [217.59, -1.749014, 0.004649, 204.883, null],
+    [217.6, -1.750203, 0.003404, 204.894, null],
+    [217.61, -1.751391, 0.00216, 204.905, null],
+    [217.62, -1.75258, 0.000915, 204.916, null],
+    [217.63, -1.753769, -0.000329, 204.927, 179.715],
+    [217.64, -1.754958, -0.001574, 204.937, 180.321],
+    [217.65, -1.756146, -0.002819, 204.948, 180.699],
+    [217.66, -1.757335, -0.004063, 204.959, 180.931],
+    [217.67, -1.758524, -0.005308, 204.97, 181.162],
+    [217.68, -1.759712, -0.006553, 204.981, 181.395],
+    [217.69, -1.760901, -0.007797, 204.991, 181.616],
+    [217.7, -1.76209, -0.009042, 205.002, 181.72],
+    [217.71, -1.763279, -0.010287, 205.013, 181.823],
+    [217.72, -1.764467, -0.011531, 205.024, 181.925],
+    [217.73, -1.765656, -0.012776, 205.035, 182.025],
+    [217.74, -1.766845, -0.01402, 205.046, 182.124],
+    [217.75, -1.768033, -0.015265, 205.056, 182.222],
+    [217.76, -1.769222, -0.01651, 205.067, 182.318],
+    [217.77, -1.770573, -0.018021, 205.078, 182.419],
+    [217.78, -1.771762, -0.019267, 205.089, 182.505],
+    [217.79, -1.772951, -0.020512, 205.1, 182.59],
+    [217.8, -1.774141, -0.021757, 205.11, 182.675],
+    [217.81, -1.77533, -0.023003, 205.121, 182.758],
+    [217.82, -1.776519, -0.024248, 205.132, 182.84],
+    [217.83, -1.777708, -0.025494, 205.143, 182.914],
+    [217.84, -1.778898, -0.026739, 205.154, 182.987],
+    [217.85, -1.780087, -0.027985, 205.164, 183.06],
+    [217.86, -1.781276, -0.02923, 205.175, 183.134],
+    [217.87, -1.782465, -0.030476, 205.186, 183.207],
+    [217.88, -1.783655, -0.031721, 205.197, 183.28],
+    [217.89, -1.784844, -0.032966, 205.208, 183.354],
+    [217.9, -1.786033, -0.034212, 205.218, 183.427],
+    [217.91, -1.787222, -0.035457, 205.229, 183.501],
+    [217.92, -1.788412, -0.036703, 205.24, 183.574],
+    [217.93, -1.789601, -0.037948, 205.251, 183.648],
+    [217.94, -1.79079, -0.039194, 205.262, 183.721],
+    [217.95, -1.791979, -0.040439, 205.272, 183.795],
+    [218.0, -1.797926, -0.046666, 205.326, 184.078],
+    [218.25, -1.828282, -0.07836, 205.62, 185.024],
+    [218.5, -1.860095, -0.110884, 205.914, 185.882],
+    [218.75, -1.891909, -0.144036, 206.21, 186.624],
+    [219.0, -1.923959, -0.177522, 206.505, 187.276],
+    [219.25, -1.953737, -0.209111, 206.806, 187.868],
+    [219.5, -1.985445, -0.241123, 207.107, 188.407],
+    [219.75, -2.017154, -0.274129, 207.408, 188.882],
+    [220.0, -2.049163, -0.307517, 207.709, 189.351],
+    [220.25, -2.07952, -0.340088, 208.023, 189.813],
+    [220.5, -2.11215, -0.372669, 208.337, 190.257],
+    [220.75, -2.144844, -0.40661, 208.652, 190.686],
+    [221.0, -2.177908, -0.440989, 208.968, 191.098],
+    [221.25, -2.208184, -0.473453, 209.284, 191.503],
+    [221.5, -2.240196, -0.505917, 209.6, 191.899],
+    [221.75, -2.272783, -0.539303, 209.916, 192.287],
+    [222.0, -2.305812, -0.573588, 210.233, 192.669],
+    [222.25, -2.337094, -0.607025, 210.56, 193.049],
+    [222.5, -2.369572, -0.640461, 210.888, 193.43],
+    [222.75, -2.403135, -0.674352, 211.216, 193.807],
+    [223.0, -2.437215, -0.709624, 211.544, 194.185],
+    [223.25, -2.468414, -0.742952, 211.869, 194.551],
+    [223.5, -2.500262, -0.776279, 212.192, 194.917],
+    [223.75, -2.533716, -0.809607, 212.515, 195.283],
+    [224.0, -2.567765, -0.844777, 212.837, 195.65],
+    [224.25, -2.60104, -0.880139, 213.179, 196.035],
+    [224.5, -2.634407, -0.915502, 213.52, 196.419],
+    [224.75, -2.669903, -0.950864, 213.86, 196.8],
+    [225.0, -2.70608, -0.987599, 214.198, 197.182],
+    [225.25, -2.739265, -1.022847, 214.529, 197.561],
+    [225.5, -2.772451, -1.058095, 214.86, 197.94],
+    [225.75, -2.807353, -1.093344, 215.191, 198.317],
+    [226.0, -2.843502, -1.1295, 215.522, 198.694],
+    [226.25, -2.877671, -1.165699, 215.848, 199.079],
+    [226.5, -2.91184, -1.201898, 216.171, 199.464],
+    [226.75, -2.947123, -1.238098, 216.489, 199.844],
+    [227.0, -2.984318, -1.274734, 216.805, 200.222],
+    [227.25, -3.018395, -1.310817, 217.115, 200.584],
+    [227.5, -3.052472, -1.3469, 217.425, 200.945],
+    [227.75, -3.087059, -1.382982, 217.735, 201.307],
+    [228.0, -3.124232, -1.419103, 218.042, 201.67],
+    [228.25, -3.160348, -1.457297, 218.35, 202.041],
+    [228.5, -3.196465, -1.495524, 218.657, 202.408],
+    [228.75, -3.232582, -1.533751, 218.965, 202.77],
+    [229.0, -3.27175, -1.57207, 219.272, 203.13],
+    [229.25, -3.307769, -1.609566, 219.577, 203.489],
+    [229.5, -3.343788, -1.647671, 219.88, 203.845],
+    [229.75, -3.379806, -1.685776, 220.182, 204.199],
+    [230.0, -3.41833, -1.724062, 220.483, 204.552],
+    [230.25, -3.460604, -1.767196, 220.83, 204.957],
+    [230.5, -3.502879, -1.811509, 221.176, 205.363],
+    [230.75, -3.545154, -1.855822, 221.523, 205.771],
+    [231.0, -3.589312, -1.900423, 221.87, 206.18],
+    [231.25, -3.63147, -1.942753, 222.208, 206.597],
+    [231.5, -3.673628, -1.986926, 222.543, 207.015],
+    [231.75, -3.715785, -2.031099, 222.876, 207.433],
+    [232.0, -3.759213, -2.075669, 223.21, 207.852],
+    [232.25, -3.805463, -2.121919, 223.574, 208.319],
+    [232.5, -3.851713, -2.169619, 223.934, 208.789],
+    [232.75, -3.897964, -2.217845, 224.292, 209.26],
+    [233.0, -3.944825, -2.266591, 224.648, 209.732],
+    [233.25, -3.990946, -2.312712, 224.998, 210.205],
+    [233.5, -4.037067, -2.35952, 225.348, 210.679],
+    [233.75, -4.083188, -2.407594, 225.698, 211.153],
+    [234.0, -4.129302, -2.456313, 226.047, 211.628],
+    [234.25, -4.173348, -2.500215, 226.368, 212.081],
+    [234.5, -4.217395, -2.544117, 226.689, 212.534],
+    [234.75, -4.261442, -2.5899, 227.01, 212.986],
+    [235.0, -4.305569, -2.636508, 227.332, 213.438],
+    [235.25, -4.348914, -2.680289, 227.646, 213.887],
+    [235.5, -4.392839, -2.724069, 227.959, 214.333],
+    [235.75, -4.436765, -2.769173, 228.269, 214.777],
+    [236.0, -4.480891, -2.815702, 228.578, 215.218],
+  ]
+};
+
+</script>
+<script>
+// The local controls drive west (+) and east (−) along the 120 m north track.
+// Load route.js first. No grid, network dependency or persistence at runtime.
+(function (data) {
+  'use strict';
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  function ground(west) {
+    if (!(west >= 174 && west <= 242)) throw new RangeError('Outside the display profile');
+    const index = (west - 174) / 2;
+    const i = Math.min(Math.floor(index), data.profile.length - 2);
+    return mix(data.profile[i], data.profile[i + 1], index - i);
+  }
+
+  function path(west, raised) {
+    if (!(west >= 180 && west <= 236)) throw new RangeError('Outside the driving track');
+    // The lookup is denser near the two positions of grazing contact.
+    let lo = 0, hi = data.rays.length - 1;
+    while (hi - lo > 1) {
+      const mid = Math.floor((lo + hi) / 2);
+      if (data.rays[mid][0] <= west) lo = mid;
+      else hi = mid;
+    }
+    const a = data.rays[lo], b = data.rays[hi], mast = raised ? 1 : 0;
+    const t = (west - a[0]) / (b[0] - a[0]);
+    const margin = mix(a[1 + mast], b[1 + mast], t);
+    let hitWest = null;
+    if (margin <= 0) {
+      // The first blocked sample can border a clear one. Never blend null
+      // into a position at Eagle. Use the nearest available contact instead.
+      const x = a[3 + mast], y = b[3 + mast];
+      hitWest = x === null ? y : y === null ? x : mix(x, y, t);
+    }
+    return {margin, hitWest, tip: ground(west) + data.tips[mast], relayTip: data.relayTip};
+  }
+
+  function step({west, speed}, input, dt) {
+    if (!(dt >= 0 && dt <= 1 / 30)) throw new RangeError('Advance at most 1/30 s per step');
+    const grade = ground(west + 0.5) - ground(west - 0.5);
+    // Resolve traction and gravity along the slope and project horizontally.
+    // The automatic brake holds the parked rover even on the inner wall.
+    const traction = input === 0 ? -Math.sign(speed) * 0.85 : Math.sign(input) * 0.65;
+    const acceleration = 1.62 * (traction - grade) / (1 + grade * grade);
+    let next = clamp(speed + acceleration * dt, -4, 4);
+    if (input === 0 && speed * next <= 0) next = 0;
+    const position = west + (speed + next) * dt / 2;
+    if (position <= 180 && next <= 0) return {west: 180, speed: 0};
+    if (position >= 236 && next >= 0) return {west: 236, speed: 0};
+    return {west: clamp(position, 180, 236), speed: next};
+  }
+
+  globalThis.Course = Object.freeze({ground, path, step});
+  if (typeof module !== 'undefined') module.exports = globalThis.Course;
+})(globalThis.SignalRoute);
+
+</script>
+<script>
+// Generated by fan.py from Moon Twin fe359da. See SECTION.md.
+// First row, base height, successive northward differences (cm).
+globalThis.SignalFan = [
+  [0, -389, -7],
+  [0, -345, -5],
+  [0, -299, -4],
+  [0, -257, -3],
+  [0, -221, -2],
+  [0, -187, -3],
+  [0, -154, -6],
+  [0, -123, -6],
+  [0, -93, -7],
+  [0, -64, -9],
+  [0, -37, -10],
+  [0, -12, -13],
+  [0, 12, -15],
+  [0, 35, -15],
+  [0, 58, -15],
+  [0, 81, -14],
+  [0, 105, -14],
+  [0, 127, -12],
+  [0, 148, -11],
+  [0, 167, -9],
+  [0, 186, -8],
+  [0, 205, -8],
+  [0, 222, -6],
+  [0, 238, -6],
+  [0, 252, -7],
+  [0, 262, -8],
+  [0, 268, -8, -8],
+  [0, 271, -9, -8],
+  [0, 271, -9, -7],
+  [0, 268, -7, -7],
+  [0, 263, -5, -5],
+  [0, 258, -4, -4],
+  [0, 253, -3, -4],
+  [0, 248, -3, -6],
+  [0, 242, -4, -8],
+  [0, 235, -7, -10],
+  [0, 224, -9, -10],
+  [0, 213, -12, -10],
+  [0, 201, -13, -10],
+  [0, 189, -13, -10],
+  [0, 177, -12, -11],
+  [0, 167, -13, -10],
+  [0, 156, -11, -10],
+  [0, 145, -10, -8],
+  [0, 134, -9, -7],
+  [0, 123, -9, -7],
+  [0, 111, -8, -8],
+  [0, 100, -9, -8],
+  [0, 91, -10, -9],
+  [0, 83, -11, -9],
+  [0, 74, -11, -10],
+  [1, 54, -10],
+  [1, 44, -8],
+  [1, 36, -8, -6],
+  [1, 29, -7, -5],
+  [1, 24, -4, -4],
+  [1, 22, -2, -1],
+  [1, 23, 0, 1],
+  [1, 24, 2, 2],
+  [1, 24, 4, 2],
+  [1, 22, 4, 3],
+  [1, 18, 4, 2],
+  [1, 12, 4, 2],
+  [1, 7, 3, 1],
+  [1, 2, 2, 1],
+  [1, -2, 3, 0],
+  [1, -4, 2, 1],
+  [1, -6, 3, 2],
+  [1, -8, 4, 4],
+  [1, -9, 4, 4],
+  [1, -10, 4, 5],
+  [1, -11, 6, 6],
+  [1, -10, 8, 8],
+  [2, 1, 8],
+  [2, 1, 8],
+  [2, -2, 7],
+  [2, -9, 2],
+  [2, -19, -3],
+  [2, -29, -5],
+  [2, -35, -5],
+  [2, -39, -4, -5],
+  [2, -39, -4, -7],
+  [2, -37, -5, -9],
+  [2, -34, -7, -12],
+  [2, -33, -10, -13],
+  [2, -36, -11, -12],
+  [2, -39, -11, -11],
+  [2, -42, -10, -10],
+  [2, -42, -11, -10],
+  [2, -43, -11, -10],
+  [2, -43, -11, -10],
+  [2, -41, -12, -11],
+  [2, -39, -12, -12],
+  [2, -36, -13, -13],
+  [2, -33, -13, -14],
+  [3, -44, -15],
+  [3, -43, -16],
+  [3, -43, -16],
+  [3, -44, -16],
+  [3, -46, -15],
+  [3, -48, -14],
+  [3, -48, -14],
+  [3, -48, -13],
+  [3, -46, -12],
+  [3, -43, -12],
+  [3, -39, -11],
+  [3, -34, -12, -12],
+  [3, -29, -12, -11],
+  [3, -25, -10, -10],
+  [3, -20, -10, -8],
+  [3, -15, -9, -7],
+  [3, -10, -7, -7],
+  [3, -7, -5, -5],
+  [3, -6, -2, -5],
+  [3, -7, 0, -3],
+  [3, -11, 3, -2],
+  [3, -15, 4, 1],
+  [4, -14, 3],
+  [4, -17, 6],
+  [4, -19, 6],
+  [4, -22, 7],
+  [4, -25, 6],
+  [4, -29, 6],
+  [4, -34, 6],
+  [4, -38, 6],
+  [4, -42, 8],
+  [4, -45, 9],
+  [4, -48, 8],
+  [4, -50, 7],
+  [4, -54, 7],
+  [4, -57, 7],
+  [4, -58, 6],
+  [4, -58, 6],
+  [4, -59, 6, 6],
+  [4, -60, 5, 6],
+  [4, -63, 5, 5],
+  [4, -67, 4, 5],
+  [4, -71, 3, 4],
+  [4, -76, 3, 3],
+  [5, -78, 2],
+  [5, -84, 2],
+  [5, -90, 2],
+  [5, -96, 2],
+  [5, -103, 3],
+  [5, -110, 4],
+  [5, -117, 5],
+  [5, -124, 5],
+  [5, -132, 5],
+  [5, -139, 5],
+  [5, -145, 3],
+  [5, -151, 2],
+  [5, -157, 1],
+  [5, -164, 0],
+  [5, -170, -1],
+  [5, -177, 0],
+  [5, -184, 0],
+  [5, -190, 0],
+  [5, -196, 0],
+  [5, -203, -1],
+  [5, -211, -1],
+  [5, -220, -2],
+];
+
+</script>
+<script>
+// Continuous section along the oblique path to the relay, using only the
+// columns crossed by the fan of possible rays. See SECTION.md.
+(function (fan) {
+  'use strict';
+  const columns = fan.map(([row, cm, ...differences], i) => {
+    const z = [cm / 100];
+    for (const d of differences) z.push(z.at(-1) + d / 100);
+    const bump = Math.exp(-0.5 * ((2*i - 56)/8)**2);
+    return {row, z, bump};
+  });
+
+  function path(west, raised, bump = false) {
+    if (!Number.isFinite(west) || west < 180 || west > 236) throw new RangeError('Outside track');
+    // x and y in grid intervals east and north from (-236,120).
+    const x0 = (236 - west)/2, dx = 160 - x0;
+    const bulge = ((2*dx)**2 + 12**2) / (2 * 1737400);
+    const westAt = t => west - 2*dx*t;
+    function column(i, y) {
+      const c = columns[i], v = y - c.row;
+      const j = Math.min(Math.floor(v), c.z.length - 2);
+      return c.z[j] + (v - j)*(c.z[j+1] - c.z[j]) + (bump ? c.bump : 0);
+    }
+    function ground(t) {
+      const x = x0 + t*dx, i = Math.min(Math.floor(x), 159);
+      const left = column(i, 6*t), right = column(i+1, 6*t);
+      return left + (x-i)*(right-left) + bulge*t*(1-t);
+    }
+    const tip = ground(0) + (raised ? 3.5 : 1.5), relayTip = ground(1) + 3;
+    const gap = t => tip*(1-t) + relayTip*t - ground(t);
+
+    const cuts = [0, 1];
+    for (let i = Math.floor(x0) + 1; i < 160; i++) cuts.push((i-x0)/dx);
+    for (let j = 1; j < 6; j++) cuts.push(j/6);
+    cuts.sort((a,b) => a-b);
+
+    const points = [{t:0, z:ground(0)}];
+    let margin = gap(0), minimumWest = west, hitWest = null;
+    function visit(t, clearance) {
+      if (clearance < margin) { margin = clearance; minimumWest = westAt(t); }
+      if (clearance <= 0 && hitWest === null) {
+        let lo = points.at(-1).t, hi = t;
+        for (let i = 0; i < 42; i++) {
+          const mid = (lo+hi)/2;
+          if (gap(mid) > 0) lo = mid;
+          else hi = mid;
+        }
+        hitWest = westAt(hi);
+        if (hi < t) points.push({t:hi, z:ground(hi)});
+      }
+      points.push({t, z:ground(t)});
+    }
+
+    let a = 0, ga = margin;
+    for (const b of cuts) {
+      if (a === b) continue;
+      const gb = gap(b);
+      // Inside one cell, gap(s) = ga + linear*s + quadratic*s² for
+      // s=(t-a)/(b-a). Only the xy term and curvature contribute to s².
+      const mid = (a+b)/2, i = Math.floor(x0 + dx*mid), j = Math.floor(6*mid);
+      const slope = k => fan[k][2 + j - fan[k][0]] / 100;
+      const quadratic = (bulge - 6*dx*(slope(i+1) - slope(i))) * (b-a)**2;
+      const linear = gb - ga - quadratic;
+      const s = -linear / (2*quadratic);
+      if (s > 0 && s < 1) {
+        const t = a + s*(b-a);
+        if (t > a && t < b) visit(t, gap(t));
+      }
+      visit(b, gb);
+      a = b;
+      ga = gb;
+    }
+    return {margin, hitWest, tip, relayTip, minimumWest, points};
+  }
+
+  globalThis.Course = Object.freeze({...globalThis.Course, path});
+  if (typeof module !== 'undefined') module.exports = {path};
+})(globalThis.SignalFan);
+
+</script>
+<script>
+// Trial 02. Load the archived route.js and model.js before this script.
+// Position (m) and speed (m/s) are horizontal, positive west.
+(function (course) {
+  'use strict';
+  const gravity = 1.62, speedLimit = 4;
+  const settings = {
+    standard: {drive: 0.65, brake: 0.85},
+    reduced: {drive: 0.46, brake: 0.60},
+  };
+
+  function grade(west) {
+    // Match the chassis pitch probe in the side view.
+    return (course.ground(west + 1.25) - course.ground(west - 1.25)) / 2.5;
+  }
+
+  function check({west, speed}, dt, grip) {
+    if (!Number.isFinite(west) || west < 180 || west > 236 ||
+        !Number.isFinite(speed) || Math.abs(speed) > speedLimit ||
+        !Number.isFinite(dt) || dt < 0 || dt > 1 / 60 ||
+        (grip !== 'standard' && grip !== 'reduced')) {
+      throw new RangeError('Check track, speed, time step and grip');
+    }
+    return settings[grip];
+  }
+
+  function acceleration(west, effort) {
+    const s = grade(west);
+    return gravity * (effort - s) / (1 + s * s);
+  }
+
+  function step({west, speed}, input, dt, grip = 'standard') {
+    const {drive, brake} = check({west, speed}, dt, grip);
+    if (![0, 1, -1].includes(input)) throw new RangeError('Use −1, 0 or 1');
+    if (!dt || (!input && !speed)) return {west, speed};
+    const effort = input ? input * drive : -Math.sign(speed) * brake;
+    const a = acceleration(west, effort);
+    // Accelerate up to the speed limit, or brake to rest, then hold
+    // that velocity for the remaining fraction of this time step.
+    const limit = input * speedLimit;
+    const toLimit = (limit - speed) / a;
+    const duration = Math.min(dt, toLimit);
+    const next = toLimit <= dt ? limit : speed + a * dt;
+    const position = west + (speed + next) * duration / 2 + next * (dt - duration);
+    if (position <= 180) return {west: 180, speed: 0};
+    if (position >= 236) return {west: 236, speed: 0};
+    return {west: position, speed: next};
+  }
+
+  function guide({west, speed}, target, dt, grip = 'standard') {
+    const {drive, brake} = check({west, speed}, dt, grip);
+    if (!Number.isFinite(target) || target < 180 || target > 236) {
+      throw new RangeError('Target outside the practice track');
+    }
+    if (!dt) return {west, speed};
+    const direction = Math.sign(target - west), d = Math.abs(target - west);
+    const v = direction * speed;
+    // The pinned course has −0.25 ≤ grade ≤ 0.025. Reserve enough
+    // braking for the least favourable remaining slope, in either grip.
+    const opposing = direction > 0 ? 0.25 : 0.025;
+    const b = gravity * (brake - opposing) / (1 + 0.25 ** 2);
+    if ((!direction && speed) || v < 0 || v * v > 2 * b * d + 1e-9) {
+      return step({west, speed}, 0, dt, grip);
+    }
+    // A final constant deceleration can now stop within this step.
+    if (d <= v * dt / 2 || d < 1e-10) return {west: target, speed: 0};
+    // Largest end speed u satisfying (v+u)dt/2 + u²/(2b) ≤ d.
+    const h = b * dt / 2;
+    const safe = Math.sqrt(h * h + 2 * b * (d - v * dt / 2)) - h;
+    const powered = v + direction * acceleration(west, direction * drive) * dt;
+    const u = Math.min(speedLimit, powered, safe);
+    return {west: west + direction * (v + u) * dt / 2, speed: direction * u};
+  }
+
+  globalThis.Drive = Object.freeze({grade, step, guide});
+  if (typeof module !== 'undefined') module.exports = globalThis.Drive;
+})(globalThis.Course);
+
+</script>
+<script>
+// Side elevation of the practice rover. The game places the origin on the
+// ground below the centre wheel. All dimensions below are in centimetres.
+globalThis.drawRover = function drawRover(ctx, {
+  angle = 0, wheel = 0, mast = 0, fitted = false, color = '#91f5ca'
+} = {}) {
+  ctx.save();
+  ctx.scale(0.01, 0.01);
+  ctx.lineJoin = 'round';
+  const ink = '#11161d', steel = '#69717b', white = '#fffae7', orange = '#ff641c';
+  const box = (x, y, w, h, fill) => {
+    ctx.fillStyle = fill;
+    ctx.fillRect(x, y, w, h);
+  };
+  function path(points, fill, stroke, width) {
+    ctx.beginPath();
+    ctx.moveTo(points[0], points[1]);
+    for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i+1]);
+    if (fill) {
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke) {
+      ctx.lineWidth = width;
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    }
+  }
+  const link = (points, width, stroke) => path(points, null, stroke, width);
+  const disc = (x, y, r, fill) => {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.fill();
+  };
+
+  function tyre(x) {
+    ctx.save();
+    ctx.translate(x, -37);
+    ctx.rotate(wheel);
+    disc(0, 0, 35, '#080c14');
+    disc(0, 0, 29, '#343943');
+    disc(0, 0, 24, ink);
+    // Offset chevrons, radial spokes and a recessed six-bolt hub.
+    for (let i = 0; i < 24; i++) {
+      ctx.rotate(Math.PI / 12);
+      path([-4,-37,3,-37,5,-32,-3,-31], '#242933');
+      link([-4,-36,3,-36], 1.8, '#787c82');
+      if (i % 2 === 0) path([-3,-23,3,-23,2,-10,-1,-10], steel);
+    }
+    disc(0, 0, 14, '#878782');
+    disc(0, 0, 11, '#393e42');
+    for (let i = 0; i < 6; i++) {
+      ctx.rotate(Math.PI / 3);
+      disc(0, -9, 1.6, white);
+    }
+    disc(0, 0, 5, '#d4c499');
+    ctx.restore();
+    // Fixed rim illumination from the east.
+    ctx.beginPath();
+    ctx.arc(x, -37, 34, -1.32, 0.75);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#aaa699';
+    ctx.stroke();
+  }
+
+  ctx.save();
+  ctx.rotate(angle);
+  // One hard cast shadow, with contact patches directly below each tyre.
+  path([-431,-3,-340,-6,-137,-8,129,-6,154,2,112,5,-259,4,-426,1],
+       'rgba(5,8,15,.72)');
+  for (const x of [-140, 0, 140]) {
+    path([x-104,0,x-45,-4,x+8,-2,x+17,1,x-16,4,x-92,3], '#080c13');
+  }
+
+  // Undercarriage, cable loops and paired rocker arms.
+  path([-146,-91,145,-91,117,-64,61,-55,-64,-55,-121,-67], ink);
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.scale(side, 1);
+    link([8,-65,30,-35,63,-29,113,-65], 4, '#322c2c');
+    link([10,-65,31,-36,63,-30,113,-66], 1.7, '#c48544');
+    link([0,-37,72,-70,140,-37], 13, ink);
+    link([0,-39,72,-72,140,-39], 8, steel);
+    link([0,-42,72,-75,140,-42], 2.5, white);
+    link([53,-83,85,-50,121,-37], 6, '#373f4a');
+    link([53,-84,85,-51,121,-38], 2, '#c6c1b2');
+    disc(72,-68,12,ink);
+    disc(72,-68,8,'#b3aea2');
+    disc(72,-68,4,ink);
+    ctx.restore();
+  }
+
+  // Thermal enclosure, stepped sill and the two end fenders.
+  path([-154,-79,-154,-96,-125,-111,85,-111,122,-102,148,-83,
+        123,-78,91,-78,80,-68,-85,-68,-101,-79], '#56565c', ink, 3);
+  path([-154,-96,-125,-111,85,-111,122,-102,92,-97,-129,-93], white);
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.scale(side, 1);
+    path([100,-75,118,-85,158,-85,181,-63,176,-59,154,-77,118,-77], orange, ink, 2);
+    link([101,-76,118,-85,158,-85,180,-64], 2.5, '#ffd178');
+    ctx.restore();
+  }
+
+  // Facets of a foil-wrapped battery and its two retaining straps.
+  box(-130,-123,72,41,ink);
+  box(-128,-121,68,36,'#bd7624');
+  const foil = ['#71431e','#e8a52a','#ffda66','#965118','#fff09e','#ce8323'];
+  for (let i = 0; i < 6; i++) {
+    const x = -127 + i*11;
+    const j = -102 + (i*7 % 13) - 6;
+    path([x,-120,x+11,-120,x+7,j,x,-88], foil[i]);
+    path([x+11,-120,x+11,-86,x,-86,x+7,j], foil[(i+2)%6]);
+    link([x,-119,x+7,j,x,-87], 1.4, '#ffe988');
+  }
+  for (const x of [-116, -81]) {
+    box(x,-122,5,39,ink);
+    box(x+3,-122,2,39,steel);
+  }
+  link([-130,-123,-60,-123], 3, white);
+  // Insulated avionics case and instrument bays.
+  path([-55,-111,64,-111,73,-103,73,-81,66,-74,-56,-74], '#d2cfc0', ink, 2);
+  path([-55,-111,64,-111,73,-103,-55,-103], white);
+  box(-47,-100,9,23,orange);
+  box(-33,-100,3,23,orange);
+  box(34,-101,31,20,ink);
+  for (let i=0; i<4; i++) box(36,-99+i*5,26,1.7,steel);
+  ctx.fillStyle = ink;
+  ctx.font = 'bold 15px monospace';
+  ctx.fillText('MC 01', -23, -84);
+  path([80,-108,113,-108,135,-91,126,-82,80,-82], '#888c90', ink, 2);
+  path([113,-108,135,-91,126,-82,113,-91], white);
+  box(87,-102,18,14,ink);
+  box(90,-99,11,8,'#a8c9d0');
+  // Navigation head and recessed optical elements.
+  box(95,-135,11,28,ink);
+  box(102,-135,4,26,white);
+  link([94,-112,82,-118,82,-130], 3, '#4b5057');
+  path([79,-148,122,-148,132,-139,130,-124,79,-124], '#d2cec0', ink, 2);
+  path([76,-149,123,-149,137,-141,133,-138,79,-141], white);
+  box(119,-139,13,14,ink);
+  box(127,-137,5,8,'#76c5de');
+  disc(95,-135,8,ink);
+  disc(95,-135,5,'#476277');
+  disc(97,-137,2,white);
+  for (const x of [-140, 0, 140]) tyre(x);
+  ctx.restore();
+
+  // A sliding mount keeps the antenna vertical even when the chassis tilts.
+  // Match the projected roof height at x = 0. The light marks the exact tip.
+  const roof = -111 / Math.cos(angle);
+  box(-13,roof-7,26,8,ink);
+  box(-10,roof-9,20,3,'#c1c3bd');
+  box(-6,roof-10,12,5,ink);
+  if (fitted) {
+    const tip = -150 - 200 * mast;
+    const length = roof - tip - 10;
+    for (let i=0; i<5; i++) {
+      const y = tip + i*length/5;
+      const r = 1.45 + i*0.52;
+      box(-r,y,2*r,length/5+1,steel);
+      box(0,y,r,length/5+1,white);
+      box(-r-1,y,2*r+2,2.4,i%2 ? orange : ink);
+    }
+    box(-6,roof-16,12,6,orange);
+    box(-7,tip,14,6,ink);
+    disc(0,tip,6,color);
+    disc(0,tip,2.8,white);
+  }
+  ctx.restore();
+};
+
+</script>
+<script>
+// Orthographic side view. The driving line uses the transect heights.
+// The backdrop, granular texture, rocks, stars and Earth are illustrations.
+globalThis.practiceScene = function practiceScene(canvas) {
+  'use strict';
+  const ctx = canvas.getContext('2d');
+  const tau = 2 * Math.PI;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const mix = (a,b,t) => a+(b-a)*t;
+  function seed(n) {
+    return () => (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296;
+  }
+  const rng = seed(1969);
+  const values = Float32Array.from({length: 65536}, rng);
+  function noise(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const u = x-ix, v = y-iy, p = ix+256*iy;
+    return mix(mix(values[p&65535],values[(p+1)&65535],u*u*(3-2*u)),
+      mix(values[(p+256)&65535],values[(p+257)&65535],u*u*(3-2*u)),v*v*(3-2*v));
+  }
+  function layer(width, height) {
+    const surface = document.createElement('canvas');
+    surface.width = Math.ceil(width);
+    surface.height = Math.ceil(height);
+    return surface.getContext('2d');
+  }
+
+  // Phase fraction from Moon Twin's practice preset. The disc is enlarged.
+  function earth(c, x, y, radius) {
+    const r = Math.round(radius*2);
+    const disk = layer(2*r,2*r);
+    const image = disk.createImageData(2*r,2*r);
+    for (let j=-r; j<r; j++) for (let i=-r; i<r; i++) {
+      const u=i/r, v=j/r, z=Math.sqrt(1-u*u-v*v);
+      if (!(z>=0)) continue;
+      const a = 3*Math.atan2(u,z), b = 4*Math.asin(v);
+      const land = noise(a+4,b+35)+.25*noise(4*a,4*b) > .71;
+      const cloudy = noise(a*2+Math.sin(2*b),b*4)+.48*noise(9*a,14*b)+.2*noise(30*a,32*b);
+      const cloud = clamp((cloudy-.74)*2.5, 0, 1);
+      const light = Math.sqrt(Math.max(0,.987*u+.163*z));
+      const rim = (1-z)**2;
+      const base = land ? [112,127,99] : [21,87,151];
+      const index = ((j+r)*2*r+i+r)*4;
+      for (let k=0;k<3;k++) {
+        image.data[index+k] = 4+mix(base[k],252,cloud)*light + rim*[90,170,215][k]*(light+.14);
+      }
+      image.data[index+3]=255;
+    }
+    disk.putImageData(image,0,0);
+    c.save();
+    c.translate(x,y);
+    c.rotate(-.25);
+    c.shadowColor='#428bbf66';
+    c.shadowBlur=radius*.33;
+    c.drawImage(disk.canvas,-radius,-radius,2*radius,2*radius);
+    c.restore();
+  }
+
+  function backdrop(w,h) {
+    const c=layer(w,h), random=seed(777);
+    const sky=c.createLinearGradient(0,0,0,h*.72);
+    sky.addColorStop(0,'#030507');
+    sky.addColorStop(.7,'#090d13');
+    sky.addColorStop(1,'#141a21');
+    c.fillStyle=sky;
+    c.fillRect(0,0,w,h);
+    for (let i=0;i<w*h/1350;i++) {
+      c.fillStyle='rgba(215,232,255,'+(.15+random()*.65)+')';
+      c.beginPath(); c.arc(random()*w,random()*h*.62,random()*.8+.2,0,tau); c.fill();
+    }
+    earth(c, w*.823, h*.194, Math.min(w*.055,h*.081));
+    // Build two broken skylines and illuminate their faces from the east.
+    for (let k=0;k<2;k++) {
+      const start=Math.floor(h*.38);
+      const img=c.getImageData(0,start,w,h-start);
+      for (let x=0;x<w;x++) {
+        const f=x/h;
+        const ridge = h*(.48 + k*.102 + .14*noise(f*2,36+k*9)
+          - .06*noise(f*6,5+k) - .027*noise(f*17,22+k)-.014*noise(f*43,54+k)-.006*random());
+        for (let y=Math.max(start,Math.floor(ridge));y<h;y++) {
+          const depth=(y-ridge)/h;
+          const t = f+depth*.7;
+          const warp = noise(t*20,y/h*13)*.045;
+          const exposed = noise(9*t+warp*5, k*12+depth*4) +
+            .45*noise(t*38+warp*12,depth*20) + .21*noise(t*139,depth*38);
+          const shade = clamp((exposed-.68)*5,0,1);
+          const distance=clamp(depth*5,0,1);
+          const grain=(random()-.5)*25;
+          const a = mix(17+shade*117,74+27*noise(x/80,y/6),distance)+grain;
+          const index = ((y-start)*w+x)*4;
+          img.data[index]=a*.96;
+          img.data[index+1]=a;
+          img.data[index+2]=a*1.04+4;
+        }
+      }
+      c.putImageData(img,0,start);
+    }
+    return c.canvas;
+  }
+  function regolith() {
+    const size = 768, c=layer(size,size), random=seed(11);
+    const img=c.createImageData(size,size);
+    for (let y=0;y<size;y++) for (let x=0;x<size;x++) {
+      const p=4*(x+y*size);
+      const n = 66 + 40*noise(x/105,y/35)+30*noise(x/28,y/10)+
+        36*noise(x/8,y/4)+(random()-.5)*88;
+      img.data[p]=n; img.data[p+1]=n; img.data[p+2]=n*1.02; img.data[p+3]=255;
+    }
+    c.putImageData(img,0,0);
+    for(let i=0;i<3500;i++) {
+      const x=random()*size, y=random()*size, r=.35+random()**6*4.3;
+      c.fillStyle='#101318aa';
+      c.beginPath();c.ellipse(x-1.6*r,y,2.4*r,r*.59,0,0,tau);c.fill();
+      c.fillStyle=random()>.4?'#b4b1ac':'#67696c';
+      c.beginPath();c.moveTo(x-r,y);c.lineTo(x-r*.5,y-r);c.lineTo(x+.4*r,y-r*1.2);
+      c.lineTo(x+r,y);c.closePath();c.fill();
+    }
+    return c.canvas;
+  }
+  const dust=ctx.createPattern(regolith(),'repeat');
+  let background, w, h, dpr;
+  function resize() {
+    w=canvas.clientWidth; h=canvas.clientHeight;
+    dpr=Math.min(2,window.devicePixelRatio || 1);
+    canvas.width=w*dpr; canvas.height=h*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(w && h) background=backdrop(w,h);
+  }
+  // Show the full approach to the ridge when the blocker is off screen.
+  // The terrain is the 120 m north track. The marker uses the oblique ray.
+  function showProfile({west, fitted, raised, extension, color}) {
+    ctx.fillStyle = '#090d12'; ctx.fillRect(0,0,w,h);
+    const top = Math.max(h<260 && w>650 ? 78 : 130, .37*h), floor=h-(h<330?56:78);
+    const zScale = (floor-top)/12, xScale = .9*w/68;
+    const X = m => w*.05+(242-m)*xScale;
+    const Y = z => floor-(z+5.25)*zScale;
+    ctx.save();
+    ctx.strokeStyle='#293038'; ctx.lineWidth=1;
+    ctx.fillStyle='#a5b2bb'; ctx.font='12px monospace';
+    for (let z=-4; z<=6; z+=2) {
+      ctx.beginPath();ctx.moveTo(X(242),Y(z));ctx.lineTo(X(174),Y(z));ctx.stroke();
+    }
+    ctx.fillStyle='#343d47';ctx.beginPath();ctx.moveTo(X(242),floor);
+    for(let m=242;m>=174;m-=2) ctx.lineTo(X(m),Y(Course.ground(m)));
+    ctx.lineTo(X(174),floor);ctx.fill();
+    ctx.strokeStyle='#cbd3df';ctx.lineWidth=2;ctx.stroke();
+    for (const [m,label] of [[236,'C'],[210,'B'],[180,'A']]) {
+      ctx.fillStyle='#ccd3da';ctx.textAlign='center';
+      ctx.fillText(label,X(m),floor-6);
+    }
+    const base=Y(Course.ground(west));
+    const tip=fitted?base-zScale*(1.5+2*extension):base;
+    ctx.strokeStyle='#ffc461';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(X(west),base);ctx.lineTo(X(west),tip);ctx.stroke();
+    ctx.fillStyle='#ffc461';ctx.fillRect(X(west)-7,base-5,14,6);
+    const ray=Course.path(west,raised);
+    let caption='Fit mast to view path';
+    if (fitted && extension===Number(raised)) {
+      const z=m => mix(ray.tip,ray.relayTip,(west-m)/(west+84));
+      const end=ray.hitWest??174;
+      ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.moveTo(X(west),tip);ctx.lineTo(X(end),Y(z(end)));ctx.stroke();
+      ctx.beginPath();ctx.arc(X(west),tip,4,0,tau);ctx.fill();
+      if(ray.hitWest!==null) {
+        const x=X(end),y=Y(z(end));
+        ctx.beginPath();ctx.moveTo(x-6,y-6);ctx.lineTo(x+6,y+6);
+        ctx.moveTo(x-6,y+6);ctx.lineTo(x+6,y-6);ctx.stroke();
+        caption='Blocked '+(west-end).toFixed(1)+' m east of rover';
+      } else caption='Clear to relay →';
+    } else if (fitted) caption='Mast moving';
+    ctx.fillStyle=color;
+    ctx.textAlign='right';ctx.fillText(caption,X(174),top-6);
+    ctx.textAlign='left';ctx.fillStyle='#cbd3df';
+    if(w>650) ctx.fillText('TRACK PROFILE   /   2 m HEIGHT INTERVALS',X(242),top-6);
+    ctx.restore();
+  }
+  function draw(state) {
+    const {west, fitted, raised, extension, pulse, color, wheel, profile} = state;
+    if (!background) return;
+    if(profile) return showProfile(state);
+    const s=Math.min(w*.097,h*.12,96), rx=.452*w, ry=h*.733;
+    const g=Course.ground(west);
+    const xAt = m => rx+(west-m)*s;
+    const yAt = x => ry+(g-Course.ground(clamp(west-(x-rx)/s,174,242)))*s;
+    ctx.drawImage(background,0,0);
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(-2,h);
+    for(let x=-2;x<=w+3;x+=3) ctx.lineTo(x,yAt(x));
+    ctx.lineTo(w+3,h); ctx.closePath();
+    ctx.lineWidth=2; ctx.strokeStyle='#e7e4dc'; ctx.stroke();
+    ctx.clip();
+    ctx.save();
+    ctx.translate((west*s)%768,ry+g*s);
+    ctx.fillStyle=dust;
+    ctx.fillRect(-768,-h*2,w+768,h*4);
+    ctx.restore();
+    // Craters and boulders pass beneath the wheel line at different depths.
+    const random=seed(355);
+    for (let i=0;i<225;i++) {
+      const m=155+random()*108;
+      const depth=random()**1.3;
+      const x=rx+(west-m)*s*(1+depth*.2), y=yAt(x)+h*(.04+depth*.33);
+      const r = s*(.055+random()**4*.37);
+      if (x < -r*4 || x>w+r*4) continue;
+      ctx.fillStyle='#090c14aa';
+      ctx.beginPath();ctx.ellipse(x-r*.86,y,r*1.81,r*.21,0,0,tau);ctx.fill();
+      ctx.fillStyle='#4b4d51';ctx.beginPath();
+      const crown = r*(.55+.3*Math.cos(m));
+      ctx.moveTo(x-r,y);ctx.lineTo(x-r*.78,y-r*.24);ctx.lineTo(x-r*.60,y-crown*.8);
+      ctx.lineTo(x+r*.35,y-crown);ctx.lineTo(x+r*.67,y-r*.31);
+      ctx.lineTo(x+r,y); ctx.closePath();ctx.fill();
+      ctx.fillStyle='#b9b7b0';ctx.beginPath();
+      ctx.moveTo(x+r*.35,y-crown);ctx.lineTo(x+r*.67,y-r*.31);
+      ctx.lineTo(x+r,y);ctx.lineTo(x-r*.08,y);ctx.lineTo(x+r*.13,y-crown*.6);ctx.fill();
+    }
+    ctx.restore();
+
+    const ray=Course.path(west,raised), top=ry-(1.5+2*extension)*s;
+    if (fitted && extension===Number(raised)) {
+      // The relay is off the right edge. Use the actual 3D test for blockage.
+      const end=ray.hitWest==null ? w+4 : Math.min(w+4,xAt(ray.hitWest));
+      const yEnd=top+(ray.tip-ray.relayTip)*(end-rx)/(west+84);
+      ctx.save();
+      ctx.strokeStyle=color; ctx.lineWidth=1.6;
+      ctx.shadowColor='#06090c'; ctx.shadowBlur=4;
+      ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(rx,top);ctx.lineTo(end,yEnd);ctx.stroke();
+      ctx.setLineDash([]);
+      if (end < w) {
+        ctx.lineWidth=3;
+        ctx.beginPath();ctx.moveTo(end-6,yEnd-6);ctx.lineTo(end+6,yEnd+6);
+        ctx.moveTo(end-6,yEnd+6);ctx.lineTo(end+6,yEnd-6);ctx.stroke();
+      }
+      if(pulse>=0 && pulse<1) {
+        const f=pulse<.5 ? pulse*2 : ray.margin>0 ? (1-pulse)*2 : 1;
+        ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=16;
+        ctx.beginPath();ctx.arc(mix(rx,end,f),mix(top,yEnd,f),6,0,tau);ctx.fill();
+      }
+      ctx.restore();
+    }
+    const angle=Math.atan((Course.ground(west+1.25)-Course.ground(west-1.25))/2.5);
+    ctx.save();ctx.translate(rx,ry);ctx.scale(s,s);
+    drawRover(ctx,{angle,wheel,mast:extension,fitted,color});
+    ctx.restore();
+  }
+  return {resize,draw};
+};
+
+</script>
+<script>
+// Each pair carries the same instruction or observation in English and German.
+globalThis.Phrases = {
+  title:['Over the ridge','Über den Kraterrand'],
+  trial:['Trial','Versuch'], practice:['Practice','Übung'],
+  time:['21 July 1969  ·  18:00 UTC','21. Juli 1969  ·  18:00 UTC'],
+  sound:['Sound','Ton'],restart:['Restart practice','Neu starten'],
+  help:['Command Center','Leitstelle'],close:['Close','Schließen'],
+  versions:['Choose a trial','Versuch wählen'],
+  position:['Position','Position'],speed:['Speed','Tempo'],mast:['Mast','Mast'],
+  path:['Relay path','Signalweg'], none:['No mast','Kein Mast'],clear:['Clear','Frei'],blocked:['Blocked','Blockiert'],
+  stops:['Drive to a stop, 120 m north of Eagle','Haltepunkt anfahren, 120 m nördlich von Eagle'],
+  wall:['Lower wall','Unterer Hang'],middle:['Midway','Mitte'],crest:['Crest','Kamm'],
+  west:['West','West'], east:['East','Ost'], fit:['Fit mast','Mast montieren'],
+  raise:['Raise mast','Ausfahren'], lower:['Lower mast','Einfahren'],test:['Test pulse','Testimpuls'],
+  profile:['Line of sight','Sichtlinie'], rover:['Rover','Rover'],relay:['Relay','Relais'],
+  scale:['height enlarged','Höhe überhöht'],inspect:['Compare pulses & terrain →','Impulse und Gelände vergleichen →'],
+  credit:['Terrain from LROC stereo · NASA/GSFC/Arizona State University','Gelände aus LROC-Stereobildern · NASA/GSFC/Arizona State University'],
+  mode:['Simulated rover & radio · No saves','Rover und Funk simuliert · Kein Spielstand'],
+  one:['01 / 03   ·   Mast height','01 / 03   ·   Masthöhe'],
+  two:['02 / 03   ·   Lower wall','02 / 03   ·   Unterer Hang'],
+  three:['03 / 03   ·   Recovery','03 / 03   ·   Wieder Kontakt'],
+  done:['03 / 03   ·   Complete','03 / 03   ·   Geschafft'],
+  start:['Can you reach the relay? Fit the mast.','Erreichst du das Relais? Montiere den Mast.'],
+  toB:['Select B. Test both mast heights there.','Wähle B. Teste dort beide Masthöhen.'],
+  atB:['Send a test pulse at B at each mast height.','Sende bei B mit jeder Masthöhe einen Impuls.'],
+  change:['Stay at B. Try the other mast height.','Bleib bei B. Probiere die andere Masthöhe.'],
+  again:['Test the new height at B.','Teste die neue Höhe bei B.'],
+  toC:['Can the tall mast still reach the relay at C?','Erreicht der hohe Mast auch bei C das Relais?'],
+  atC:['Test the raised mast here at C.','Teste hier bei C den ausgefahrenen Mast.'],
+  retryTall:['Raise the mast again. Can you get a reply uphill?', 'Fahre den Mast wieder aus. Bekommst du bergauf Antwort?'],
+  exact:['Choose B to park exactly at the marker.', 'Wähle B, um genau an der Marke zu parken.'],
+  recover:['Keep the tall mast. Where can you get a reply?','Lass den Mast oben. Wo bekommst du Antwort?'],
+  finish:['At B, height helped. At C, you had to move uphill.','Bei B half die Höhe. Bei C musstest du bergauf fahren.'],
+  hint:['Choose a stop to drive there, or hold West or East.','Wähle einen Halt oder halte West oder Ost gedrückt.'],
+  driving:['Driving to','Fahrt zu'],parked:['Parked','Geparkt'],sim:['Simulated','Simuliert'],
+  reply:['Reply received.','Antwort erhalten.'],fail:['No reply.','Keine Antwort.'],
+  tryAgain:['Change height and send again.','Ändere die Höhe und sende erneut.'],
+  terrain:['Height relative to Eagle','Höhe relativ zu Eagle'],
+  firstHit:['First obstruction about','Erstes Hindernis etwa'],eastOf:['east of the rover.','östlich des Rovers.'],
+  offset:['m east','m östlich'], atRover:['at the rover','am Rover'],
+  deepest:['Deepest obstruction','Größte Überdeckung'],above:['Minimum clearance','Kleinster Abstand'],
+  uncertain:['Sensitive to terrain error.','Empfindlich gegenüber Höhenfehlern.'],
+  suspect:['An uncertain stereo match can shift first contact.','Ein unsicherer Stereopunkt kann den ersten Bodenkontakt verschieben.'],
+  before:['This profile follows the ground to the relay, 12 m north of the track. Fit a mast to see the line.','Das Profil folgt dem Weg zum Relais 12 m nördlich der Fahrspur. Montiere den Mast für die Sichtlinie.'],
+  noAudio:['Audio unavailable.','Ton nicht verfügbar.'],on:['on','an'],off:['off','aus'],
+  how:['Drive and test','Fahren und testen'],
+  controls:['Choose a stop to park exactly there. Hold West or East to drive, release to brake. A pulse parks the rover immediately. The lower plot follows the actual line to the relay. The side view projects it onto your track. A cross marks first contact. The vertical bar marks the smallest gap.',
+    'Wähle einen Halt zum genauen Einparken. Halte West oder Ost zum Fahren und lass zum Bremsen los. Ein Impuls stoppt sofort. Das untere Profil folgt der Sichtlinie zum Relais. Die Seitenansicht projiziert sie auf die Fahrspur. Das Kreuz zeigt den ersten Bodenkontakt, der senkrechte Strich den kleinsten Abstand.'],
+  pad:['Keyboard · Arrows drive, 1–3 select A–C, M operates the mast, P sends a pulse, R compares results and Esc parks or closes. Tab and Enter work too. Gamepad · Left stick drives. D-pad left, down and right select C, B and A. Bottom button operates the mast, right button sends a pulse.',
+    'Tastatur · Pfeile fahren, 1–3 wählen A–C, M bedient den Mast, P sendet, R vergleicht und Esc parkt oder schließt. Tab und Eingabe funktionieren ebenfalls. Gamepad · Linker Stick fährt. Steuerkreuz links, unten und rechts wählt C, B und A. Unterer Knopf bedient den Mast, rechter Knopf sendet.'],
+  surface:['What if the wheels had less grip?','Was bewirkt weniger Bodenhaftung?'],
+  gripInfo:['Try braking downhill. Lunar gravity is 1.62 m/s² here. At 220 m west and 3 m/s downhill, the model stops in 4.08 m or 6.43 m with reduced grip. Grip and the 4 m/s speed limit are assumptions. Only the terrain heights come from stereo images.',
+    'Bremse bergab. Hier gilt eine Mondschwere von 1,62 m/s². Bei 220 m West und 3 m/s bergab beträgt der Bremsweg im Modell 4,08 m, bei geringerer Haftung 6,43 m. Haftung und Tempolimit von 4 m/s sind Annahmen. Nur die Geländehöhen stammen aus Stereobildern.'],
+  grip:['Reduced grip','Weniger Haftung'], standard:['Standard grip','Normale Haftung'],
+  new:['What’s new','Neu in diesem Versuch'],
+  changes:['18 Dec 2026 · Compare two heights at one stop and two stops with one height. Follow the continuous line of sight, compare your pulses and try a hypothetical higher ridge. English and German.',
+    '18. Dez. 2026 · Vergleiche zwei Höhen an einem Ort und zwei Orte mit gleicher Höhe. Verfolge die durchgehende Sichtlinie, vergleiche deine Impulse und teste einen hypothetisch höheren Kamm. Deutsch und Englisch.'],
+  limits:['Known limits','Grenzen des Modells'],
+  local:['One player, no accounts, saves or reports. Restart or reload to clear the experiment. No visitor responses are collected.',
+    'Einzelspiel ohne Konto, Spielstand oder Meldedienst. Neustart oder Neuladen löscht den Versuch. Wir erfassen keine Besucherantworten.'],
+  model:['The relay stands 84 m east and 132 m north of Eagle, 3 m above ground. A clear path triggers a simulated reply. Real radio reception also depends on the equipment and wave propagation. The vehicle, distant landscape, Earth and pulse timing are illustrations.',
+    'Das Relais steht 84 m östlich und 132 m nördlich von Eagle, 3 m über dem Boden. Eine freie Sichtlinie löst eine simulierte Antwort aus. Echter Empfang hängt auch von Geräten und Wellenausbreitung ab. Fahrzeug, Fernlandschaft, Erde und Impulsdauer dienen der Anschauung.'],
+  log:['Pulse comparison','Impulsvergleich'],record:['Your minimum gaps','Deine kleinsten Abstände'],stop:['Stop','Halt'],
+  recordHelp:['Only pulses at the three marked stops appear here. A minus sign means the ground cuts the line. A dash means no test yet.',
+    'Hier stehen nur Impulse an den drei Haltepunkten. Ein Minuszeichen bedeutet, dass der Boden die Linie schneidet. Ein Strich steht für einen fehlenden Test.'],
+  thought:['Would a slightly higher ridge matter?','Was wäre, wenn der Kamm höher läge?'],
+  ridge:['At B with the tall mast, add a smooth rise peaking 1 m above the surveyed ridge. Both antennas follow the changed terrain. This hypothetical test leaves your drive and results untouched.',
+    'Teste bei B mit hohem Mast einen sanften Hügel, der am Kamm 1 m über das vermessene Gelände ragt. Beide Antennen folgen dem veränderten Boden. Dieser Modellversuch lässt Fahrt und Ergebnisse unverändert.'],
+  bump:['Raise ridge by up to 1 m','Kamm um bis zu 1 m anheben'],
+  base:['Survey model','Geländemodell'], altered:['Hypothetical ridge','Hypothetischer Kamm'],
+  survey:['How well do we know the terrain?','Wie gut kennen wir das Gelände?'],
+  quality:['Moon Twin uses a 2 m grid from 2011 LROC stereo imagery. Some image matches along each path are uncertain. A small calculated gap can change sign if the terrain is wrong. The digits show the calculation. The survey cannot resolve centimetres.',
+    'Moon Twin nutzt ein 2-m-Raster aus LROC-Stereobildern von 2011. Entlang jedes Weges sind einige Bildzuordnungen unsicher. Bei kleinen Abständen kann ein Geländefehler das Vorzeichen ändern. Die Ziffern zeigen das Rechenergebnis. Die Vermessung löst keine Zentimeter auf.'],
+  source:['Read the terrain audit on GitHub (English) ↗','Geländeprüfung auf GitHub lesen (Englisch) ↗'],
+  resume:['Resume Trial 02','Versuch 02 fortsetzen'],
+  first:['18 Dec 2026 · Drive the original 56 m course and try its projected ridge profile. English only.',
+    '18. Dez. 2026 · Fahre den ursprünglichen 56-m-Kurs und probiere das projizierte Profil aus. Nur auf Englisch.'],
+  openFirst:['Open Trial 01 in a new tab ↗','Versuch 01 in neuem Tab öffnen ↗']
+};
+
+</script>
+<script>
+// Display the elevation section along the slant in plan, independent of the side view.
+globalThis.drawSection = function drawSection(canvas, west, ray, fitted, pulse = -1) {
+  const c = canvas.getContext('2d');
+  if (!c || !canvas.clientWidth) return;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const ratio = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(w * ratio);
+  canvas.height = Math.round(h * ratio);
+  c.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const x = t => 9 + (w - 18) * t;
+  const y = z => 5 + (h - 10) * (7.5 - z) / 13;
+  const fraction = m => (west - m) / (west + 84);
+  const line = t => ray.tip * (1 - t) + ray.relayTip * t;
+  function stroke(u,v,a,b,ink,size = 1) {
+    c.strokeStyle = ink;
+    c.lineWidth = size;
+    c.beginPath(); c.moveTo(u,v); c.lineTo(a,b); c.stroke();
+  }
+  function dot(t, z, ink, radius) {
+    c.fillStyle = ink;
+    c.beginPath(); c.arc(x(t),y(z),radius,0,Math.PI*2); c.fill();
+  }
+  for (let z = -4; z <= 6; z += 2) stroke(0,y(z),w,y(z),'#29313a');
+  const fill = c.createLinearGradient(0,0,0,h);
+  fill.addColorStop(0,'#677788'); fill.addColorStop(1,'#19232f');
+  c.beginPath();
+  for (const p of ray.points) c.lineTo(x(p.t),y(p.z));
+  c.strokeStyle = '#b4c3d1'; c.lineWidth = 1.6; c.stroke();
+  c.lineTo(x(1),h); c.lineTo(x(0),h); c.closePath();
+  c.fillStyle = fill; c.fill();
+  const color = ray.margin > 0 ? '#82f3cb' : '#ff987c';
+  const end = ray.hitWest === null ? 1 : fraction(ray.hitWest);
+  for (const t of [0,1]) {
+    const z = ray.points[t ? ray.points.length - 1 : 0].z;
+    if (!t && !fitted) { dot(t,z,'#ffc265',4); continue; }
+    stroke(x(t),y(z),x(t),y(line(t)),'#eef4fc',2.5);
+    dot(t,line(t),t ? '#eef4fc' : '#ffc265',4);
+  }
+  if (!fitted) return;
+  stroke(x(0),y(ray.tip),x(end),y(line(end)),color,2);
+  if (end < 1) {
+    c.setLineDash([4,5]);
+    stroke(x(end),y(line(end)),x(1),y(ray.relayTip),color,1.3);
+    c.setLineDash([]);
+    for (const d of [-5,5]) stroke(x(end)-5,y(line(end))-d,x(end)+5,y(line(end))+d,color,2.5);
+  }
+  const t = fraction(ray.minimumWest), z = line(t);
+  stroke(x(t),y(z),x(t),y(z - ray.margin),color,3);
+  stroke(x(t)-4,y(z - ray.margin),x(t)+4,y(z - ray.margin),color,2);
+  if (pulse >= 0) {
+    const f = end * (pulse < .5 ? 2*pulse : end < 1 ? 1 : 2*(1-pulse));
+    dot(f,line(f),'white',4);
+  }
+};
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const buttons = [...document.querySelectorAll('[data-west]')];
+  const stops = {180:'A',210:'B',236:'C'};
+  const modal = $('manual');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const scene = $('scene').getContext('2d') ? practiceScene($('scene')) : null;
+  if (!scene) {
+    document.body.classList.add('textOnly');
+    $('groundInfo').classList.remove('sr');
+  }
+  let german = navigator.language.toLowerCase().startsWith('de');
+  const tr = key => Phrases[key][+german];
+  const num = (x, digits=1) => x.toFixed(digits).replace('.', german ? ',' : '.');
+  const depth = x => (x && Math.abs(x)<.005 ? '<'+num(.01,2) : num(Math.abs(x),2)) + ' m';
+  const signed = x => x && Math.abs(x)<.005 ? depth(x)
+    : (x>0 ? '+' : x<0 ? '−' : '') + depth(x);
+  const gripLabel = () => tr(grip === 'reduced' ? 'grip' : 'standard');
+  const color = x => x > 0 ? '#82f3cb' : '#ff987c';
+  let rover, fitted, raised, wheel, pulse, target, phase, results, grip;
+  let keys = 0, pointer = 0, tapped = 0, pointerId, pad = 0, padReady = false, previous = [];
+  let active = true, lastTime, opener, audio, bump = false, lastLink;
+  const stop = () => stops[rover.west];
+
+  function goal() {
+    if (!fitted) return 'start';
+    if (phase===1 && !stop() && !target && !rover.speed && Math.abs(210-rover.west)<2) return 'exact';
+    if (phase === 1) {
+      if (stop() !== 'B') return 'toB';
+      if (results.B[+raised] != null) return 'change';
+      return results.B[+!raised] != null ? 'again' : 'atB';
+    }
+    if (phase === 2) return stop() === 'C' ? 'atC' : 'toC';
+    if (phase === 3) return raised ? 'recover' : 'retryTall';
+    return 'finish';
+  }
+
+  function render() {
+    const {west,speed} = rover;
+    const ray = Course.path(west,raised), clear = ray.margin > 0;
+    const tint = fitted ? color(ray.margin) : '#ffc265';
+    $('phase').dataset.step = phase;
+    $('phase').textContent = tr(['','one','two','three'][phase] || 'done');
+    document.querySelectorAll('.stages i').forEach((el,i) => el.classList.toggle('lit',phase==='done'||i<phase));
+    $('goal').textContent = tr(goal());
+    $('position').textContent = num(west)+' m W';
+    $('groundInfo').textContent = tr('terrain')+' '+num(Course.ground(west))+' m.';
+    $('speed').textContent = num(Math.abs(speed))+' m/s';
+    $('height').textContent = fitted ? num(raised ? 3.5 : 1.5)+' m' : '—';
+    $('link').textContent = tr(!fitted ? 'none' : clear ? 'clear' : 'blocked');
+    $('link').style.color = $('margin').style.color = tint;
+    $('margin').textContent = fitted ? signed(ray.margin) : '—';
+    $('mast').querySelector('span').textContent = tr(!fitted ? 'fit' : raised ? 'lower' : 'raise');
+    $('send').disabled = !fitted;
+    $('cursor').style.left = (236-west)/56*100+'%';
+    for (const b of buttons) {
+      b.setAttribute('aria-current',String(+b.dataset.west === west));
+      b.classList.toggle('target',+b.dataset.west === target);
+    }
+    $('west').classList.toggle('held',speed>0);
+    $('east').classList.toggle('held',speed<0);
+    $('scale').textContent = num(Math.hypot(west+84,12),0)+' m'+(scene ? ' · '+tr('scale') : '');
+    const contact = clear ? '' : tr('firstHit')+' '+num(west-ray.hitWest)+' m '+tr('eastOf')+' ';
+    const point = west === ray.minimumWest ? tr('atRover') : num(west-ray.minimumWest)+' '+tr('offset');
+    let note = contact;
+    if (stop()==='C' && !raised) note += tr('suspect')+' ';
+    note += tr(clear ? 'above' : 'deepest')+' '+depth(ray.margin)+' ('+point+').';
+    if (Math.abs(ray.margin)<1) note += ' '+tr('uncertain');
+    $('explanation').textContent = fitted ? note : tr('before');
+    scene?.draw({west,fitted,raised,extension:+raised,wheel,pulse,color:tint,profile:false});
+    drawSection($('section'),west,ray,fitted,pulse);
+    if (fitted && lastLink !== clear && speed) speak();
+    lastLink = clear;
+  }
+
+  function speak() {
+    $('live').textContent = [$('notice').textContent,stop(),$('position').textContent,$('groundInfo').textContent,
+      tr('mast'),$('height').textContent,$('link').textContent,$('explanation').textContent,
+      $('goal').textContent].filter(Boolean).join(' ');
+  }
+  function notice(text) {
+    $('notice').textContent = text;
+    speak();
+  }
+  function parked() {
+    notice([tr('parked'), stop(), gripLabel()].filter(Boolean).join(' · '));
+  }
+  function release() {
+    keys = pointer = tapped = pad = 0;
+    pointerId = target = null;
+    padReady = false;
+  }
+  function park() {
+    release();
+    rover.speed = 0;
+    pulse = -1;
+  }
+  function reset() {
+    rover = {west:180, speed:0};
+    park();
+    fitted = raised = bump = false;
+    wheel = 0;
+    phase = 1;
+    results = {A:[null,null],B:[null,null],C:[null,null]};
+    grip = 'standard';
+    $('grip').setAttribute('aria-pressed','false');
+    $('audio').setAttribute('aria-pressed','false');
+    render();
+    notice(tr('hint'));
+  }
+
+  function tone(hz,delay=0) {
+    if (!audio || $('audio').getAttribute('aria-pressed') !== 'true') return;
+    const t = audio.currentTime + delay;
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.frequency.value = hz;
+    osc.connect(gain); gain.connect(audio.destination);
+    gain.gain.setValueAtTime(.05,t);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.22);
+    osc.start(t); osc.stop(t+.23);
+  }
+  $('audio').onclick = () => {
+    if (!window.AudioContext) return notice(tr('noAudio'));
+    audio ??= new AudioContext();
+    audio.resume();
+    const on = $('audio').getAttribute('aria-pressed') !== 'true';
+    $('audio').setAttribute('aria-pressed',String(on));
+    if (on) tone(680);
+    notice(tr('sound')+' '+tr(on ? 'on' : 'off'));
+  };
+
+  function mast() {
+    if (fitted) raised = !raised;
+    fitted = true;
+    pulse = -1;
+    tone(raised ? 840 : 480);
+    render();
+    notice(tr('mast')+' '+$('height').textContent+' · '+$('link').textContent);
+  }
+  function testPulse() {
+    if (!fitted) return;
+    park();
+    const ray = Course.path(rover.west,raised);
+    const clear = ray.margin > 0;
+    const here = stop();
+    if (here) results[here][+raised] = ray.margin;
+    // A matched pair at the same stop, followed by two tests at the same height.
+    if (phase === 1 && here==='B' && results.B[0] !== null && results.B[0] <= 0 && results.B[1] > 0) phase = 2;
+    else if (phase === 2 && here==='C' && raised && !clear) phase = 3;
+    else if (phase === 3 && raised && clear) phase = 'done';
+    if (!reduce.matches) pulse = 0;
+    tone(790); tone(clear ? 1140 : 210, .26);
+    render();
+    const extra = phase===1 && here==='B' ? ' '+tr('tryAgain') : '';
+    notice(tr('sim')+' · '+tr(clear ? 'reply' : 'fail')+extra);
+  }
+  function navigate(west) {
+    park();
+    if (rover.west === west) { render(); parked(); return; }
+    target = west;
+    render();
+    notice(tr('driving')+' '+stops[west]+' · '+gripLabel());
+  }
+  $('mast').onclick = mast;
+  $('send').onclick = testPulse;
+  $('reset').onclick = reset;
+  for (const b of buttons) b.onclick = () => navigate(+b.dataset.west);
+
+  function comparison() {
+    const ray = Course.path(210,true,bump);
+    $('bump').setAttribute('aria-pressed',String(bump));
+    $('counter').textContent = [tr(bump ? 'altered' : 'base'),signed(ray.margin),
+      tr(ray.margin>0 ? 'clear' : 'blocked')].join(' · ');
+    drawSection($('comparison'),210,ray,true);
+  }
+  function log() {
+    $('low').textContent = num(1.5)+' m';
+    $('high').textContent = num(3.5)+' m';
+    $('results').replaceChildren();
+    for (const [stopName,values] of Object.entries(results)) {
+      const row = $('results').insertRow();
+      const head = document.createElement('th');
+      head.scope = 'row'; head.textContent = stopName; row.append(head);
+      for (const value of values) {
+        const cell = row.insertCell();
+        cell.textContent = value == null ? '—' : signed(value);
+        if (value != null) cell.style.color = color(value);
+      }
+    }
+    bump = false;
+    comparison();
+  }
+  function show(id,section,title) {
+    opener = $(id);
+    park(); render(); parked();
+    for (const name of ['instructions','evidence','archive']) $(name).hidden = name !== section;
+    $('manualTitle').textContent = tr(title);
+    modal.showModal();
+    if (section==='evidence') log();
+    modal.scrollTop = 0;
+    $('close').focus();
+  }
+  $('grip').onclick = () => {
+    grip = grip==='standard' ? 'reduced' : 'standard';
+    $('grip').setAttribute('aria-pressed',String(grip==='reduced'));
+  };
+  $('inspect').onclick = () => show('inspect','evidence','log');
+  $('bump').onclick = () => { bump = !bump; comparison(); };
+  $('notes').onclick = () => show('notes','instructions','help');
+  $('versions').onclick = () => show('versions','archive','versions');
+  $('close').onclick = $('resume').onclick = () => modal.close();
+  modal.onclose = () => { opener.focus(); parked(); };
+
+  function translate() {
+    document.documentElement.lang = german ? 'de' : 'en';
+    document.title = tr('title')+' · Moon Commons';
+    $('language').textContent = german ? 'EN' : 'DE';
+    $('language').lang = german ? 'en' : 'de';
+    $('language').setAttribute('aria-label',german ? 'English' : 'Deutsch');
+    for (const node of document.querySelectorAll('[data-t]')) node.textContent = tr(node.dataset.t);
+    for (const node of document.querySelectorAll('[data-label]')) {
+      node.setAttribute('aria-label',tr(node.dataset.label));
+      node.title = tr(node.dataset.label);
+    }
+    $('versions').setAttribute('aria-label',tr('versions')+' · '+tr('trial')+' 02');
+    for (const b of buttons) {
+      const w = b.dataset.west;
+      b.setAttribute('aria-label',stops[w]+' · '+b.querySelector('span').textContent+' · '+w+' m West');
+    }
+  }
+  $('language').onclick = () => {
+    german = !german;
+    park(); translate(); render(); parked();
+  };
+
+  function manualDrive() {
+    target = null;
+    pulse = -1;
+    notice(gripLabel());
+  }
+  for (const [id,sign] of [['west',1],['east',-1]]) {
+    const b = $(id);
+    b.onpointerdown = e => {
+      if (e.button!==0 || !e.isPrimary) return;
+      b.setPointerCapture(e.pointerId);
+      pointerId = e.pointerId;
+      pointer = sign;
+      tapped = .35;
+      manualDrive();
+    };
+    b.onpointerup = e => {
+      if (e.pointerId === pointerId) {
+        pointerId = null;
+        if (!tapped) pointer = 0;
+      }
+    };
+    b.onpointercancel = b.onlostpointercapture = e => {
+      if (e.pointerId === pointerId) { pointerId = null; pointer = tapped = 0; }
+    };
+    b.onclick = e => {
+      if (e.detail === 0) { pointer = sign; tapped = .6; manualDrive(); }
+    };
+  }
+  document.addEventListener('keydown', e => {
+    if (modal.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (['ArrowLeft','ArrowRight'].includes(e.key)) e.preventDefault();
+    if (e.repeat) return;
+    switch (e.key.toLowerCase()) {
+      case 'arrowleft': case 'arrowright':
+        keys = e.key==='ArrowLeft' ? 1 : -1;
+        manualDrive(); break;
+      case 'm': mast(); break;
+      case 'p': testPulse(); break;
+      case '1': case '2': case '3': navigate([180,210,236][+e.key-1]); break;
+      case 'r': $('inspect').click(); break;
+      case 'escape': interrupt(); break;
+    }
+  });
+  document.addEventListener('keyup', e => {
+    if ((e.key==='ArrowLeft' && keys===1) || (e.key==='ArrowRight' && keys===-1)) keys = 0;
+  });
+  function interrupt() {
+    park(); render(); parked();
+  }
+  addEventListener('blur', () => { active = false; interrupt(); });
+  addEventListener('focus', () => { active = true; lastTime = undefined; });
+  document.addEventListener('visibilitychange', () => {
+    active = !document.hidden && document.hasFocus();
+    interrupt();
+  });
+  addEventListener('gamepaddisconnected',interrupt);
+  function readPad() {
+    let device;
+    try { device = Array.from(navigator.getGamepads?.() || []).find(Boolean); }
+    catch { pad = 0; return; }
+    if (!device) { pad = 0; padReady = false; return; }
+    const axis = device.axes[0] || 0;
+    const pressed = [0,1,14,13,15].map(i => !!device.buttons[i]?.pressed);
+    if (!padReady) {
+      padReady = Math.abs(axis)<=.35 && !pressed.some(Boolean);
+    } else {
+      const input = Math.abs(axis)>.35 ? -Math.sign(axis) : 0;
+      if (input && input!==pad) manualDrive();
+      pad = input;
+      const edge = i => pressed[i] && !previous[i];
+      if (edge(0)) mast();
+      if (edge(1)) testPulse();
+      else if (edge(2)) navigate(236);
+      else if (edge(3)) navigate(210);
+      else if (edge(4)) navigate(180);
+    }
+    previous = pressed;
+  }
+
+  function frame(t) {
+    let dt = Math.max(0,Math.min(.1,(t-(lastTime ?? t))/1000));
+    lastTime = t;
+    if (active && !modal.open && !document.hidden) {
+      readPad();
+      let changed = false, arrived = false;
+      while (dt > 0) {
+        const part = Math.min(dt,1/60);
+        dt -= part;
+        if (pulse >= 0) {
+          pulse += part*1.35;
+          if (pulse >= 1) pulse = -1;
+          changed = true;
+        }
+        tapped = Math.max(0,tapped-part);
+        if (!tapped && pointerId===null) pointer = 0;
+        const input = keys || pointer || pad;
+        if (target===null && !input && !rover.speed) continue;
+        const before = rover;
+        rover = target===null ? Drive.step(rover,input,part,grip) : Drive.guide(rover,target,part,grip);
+        if (target!==null && target===rover.west && rover.speed===0) {
+          target = null;
+          arrived = true;
+        }
+        if (target===null && before.speed && !rover.speed) arrived = true;
+        wheel += (before.west-rover.west)*Math.hypot(1,Drive.grade(before.west))/.37;
+        changed = true;
+      }
+      if (changed) render();
+      if (arrived) parked();
+    }
+    requestAnimationFrame(frame);
+  }
+  function resize() {
+    // A rotating or hidden browser can transiently report a 1 px viewport.
+    if ($('scene').clientWidth < 16 || $('scene').clientHeight < 16) return;
+    scene?.resize();
+    render();
+    if (modal.open && !$('evidence').hidden) comparison();
+  }
+  translate();
+  reset();
+  resize();
+  new ResizeObserver(resize).observe($('scene'));
+  requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+</html>

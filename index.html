@@ -3,313 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0c0e">
-  <title>First Signal · Moon Commons</title>
+  <meta name="theme-color" content="#090d12">
+  <title>Over the ridge · Moon Commons</title>
   <style>
 :root {
   color-scheme: dark;
-  --bg: #0c0e10;
-  --gold: #ffc461;
-  --ink: #f2f4f4;
-  --dim: #adb6bb;
-  --edge: #34393d;
-  --pad: clamp(18px, 5vw, 88px);
-  --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --bg: #0c1015;
+  --fg: #f3f5f7;
+  --faint: #b7c1cc;
+  --amber: #ffc265;
+  --line: #333e48;
+  --pad: max(5vw, (100vw - 1420px)/2);
+  --data: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 }
 * { box-sizing: border-box }
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--ink);
-  font: 16px/1.35 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+  color: var(--fg);
+  font: 16px/1.38 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
 }
-.symbols, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-header, .brand, nav, button, .controls, .drive, .footer, .dialogHead { display: flex; align-items: center }
-header {
-  height: 68px;
-  padding: 0 var(--pad);
-  background: #07090b;
-  border-bottom: 1px solid #25292c;
-  gap: 30px;
-}
-.brand { font-size: 19px; font-weight: 650; letter-spacing: -.6px; gap: 10px; white-space: nowrap }
-.brand svg { width: 38px }
-.edition, .eyebrow, small, .footer span { font: 12px/1.5 var(--mono); color: var(--dim); letter-spacing: 1px }
-.edition { border-left: 1px solid var(--edge); padding-left: 25px; font-size: 11px }
-nav { margin-left: auto; gap: 3px }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+h1,h2,h3,p { margin: 0 }
+header,nav,button,.brand,.row,footer,.telemetry,.stages { display: flex; align-items: center }
+header,footer,.deck { padding-inline: var(--pad) }
+header { gap: 22px; background:#080b0f; border-bottom:1px solid #252b32; min-height:64px }
+.brand { font-size:19px; font-weight:650; letter-spacing:-.6px; gap:9px; white-space:nowrap }
+.brand svg { width:38px }
+nav { margin-left:auto; gap:4px }
 button {
   background: transparent;
-  border: 1px solid transparent;
   color: inherit;
   font: inherit;
   font-weight: 600;
-  cursor: pointer;
-  justify-content: center;
   min-height: 44px;
-  gap: 9px;
-  border-radius: 9px;
+  min-width: 44px;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  justify-content: center;
+  cursor: pointer;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
-nav button { font-size: 14px; padding: 0 11px; color: #d7dddf }
-#notes { padding-right: 0 }
-#audio { position: relative }
-#audio[aria-pressed=false]::after {
-  content: ''; position: absolute; width: 24px; height: 2px;
-  border-top: 2px solid #07090b; background: currentColor; transform: rotate(45deg);
-}
-button:focus-visible, a:focus-visible { outline: 3px solid #9edbff; outline-offset: 3px }
-button:disabled { opacity: .48; cursor: default }
-button:not(:disabled):active, .drive button.held { transform: translateY(1px); filter: brightness(1.25) }
-@media (hover: hover) {
-  button:enabled:hover { color: var(--gold); border-color: #69747c }
-  #mast:hover { background: #ffda92 }
-}
-main { display: flex; flex-direction: column; flex: 1 }
-.view { position: relative; isolation: isolate; flex: 1; min-height: 395px; background: #040609 }
-#scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2 }
+button svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+header button { font-size:14px; color:#d5dde5 }
+#versions { color:var(--amber); text-transform:uppercase; font: bold 13px var(--data); gap:6px; letter-spacing:.04em }
+#versions span+span { font:18px/1 Arial; margin-top:-7px }
+#audio { position:relative }
+#audio[aria-pressed=false]::after { content:''; position:absolute; width:25px; height:2px; border-top:2px solid #090d13; background:currentColor; transform:rotate(45deg) }
+button:focus-visible,a:focus-visible { outline:3px solid #91d6ff; outline-offset:3px }
+button:disabled { opacity:.51; cursor:default }
+button:not(:disabled):active,.controls button.held { filter:brightness(1.35) }
+@media (hover:hover) { button:enabled:hover { border-color:#8296ab; filter:brightness(1.15) } }
+.view { position:relative; isolation:isolate; height:clamp(355px,calc(100svh - 408px),760px); background:#06090e }
+#scene { position:absolute; inset:0; width:100%; height:100%; z-index:-2 }
 .view::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(0deg,#06090bec,transparent 23%),
-              radial-gradient(ellipse at 10% 12%,#020407ad,transparent 46%);
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(0deg,#070b10fb,transparent 25%),radial-gradient(ellipse at 15% 16%,#03060a91,transparent 39%);
 }
-.intro { position: absolute; top: clamp(22px, 4.2vh, 58px); left: var(--pad); width: min(495px, 62%); text-wrap: pretty }
-.yellow { color: var(--gold) }
-h1, h2, h3, p { margin: 0 }
-h1 { font-size: clamp(42px,5.5vw,80px); line-height: 1; letter-spacing: -.06em; margin: 10px 0 13px; font-weight: 600 }
-#goal { font-size: clamp(16px,1.35vw,22px); line-height: 1.38; color: #eef0f1; max-width: 37ch; text-shadow: 0 1px 5px #000 }
-.telemetry {
-  position: absolute; bottom: 20px; inset-inline: var(--pad);
-  display: flex; gap: clamp(20px,5vw,105px); text-shadow: 0 2px 6px #000;
+.intro { padding:clamp(22px,4.2vh,58px) var(--pad) 0 }
+small,.intro p,footer,.axis { font:12px/1.45 var(--data); color:var(--faint); letter-spacing:.075em }
+small { display:block; text-transform:uppercase }
+.intro b,.pilot small { color:var(--amber) }
+h1 { font-size:clamp(39px,4.7vw,74px); line-height:1.04; letter-spacing:-.055em; font-weight:600; margin:9px 0 11px }
+.telemetry { position:absolute; inset-inline:var(--pad); bottom:14px; gap:clamp(30px,5vw,85px); text-shadow:0 2px 6px #000 }
+.telemetry div:nth-child(3) { margin-left:auto }
+.telemetry small { color:#e0e5eb }
+strong { font:600 clamp(17px,1.52vw,23px)/1.35 var(--data); letter-spacing:-.04em }
+.deck { display:grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap:4vw; padding-block:22px 12px; border-top:1px solid var(--line) }
+.science { border-left:1px solid var(--line); padding-left:3.3vw; min-width:0 }
+.row,footer { justify-content:space-between; gap:12px }
+.row { min-height:28px }
+.stages { gap:5px }
+.stages i { width:27px; height:4px; background:var(--line) }
+.stages i.lit { background:var(--amber) }
+h2 { font-size:clamp(20px,1.65vw,27px); line-height:1.2; letter-spacing:-.025em; font-weight:550 }
+#goal { min-height:2.4em; margin-top:3px; text-wrap:pretty }
+.track { position:relative; margin:0 50px 12px; height:74px }
+.ticks { position:absolute; top:23px; left:0; right:0; height:10px; background:linear-gradient(#586574,#586574) center/100% 1px no-repeat,repeating-linear-gradient(to right,#526171 0 1px, transparent 1px calc(100%/56)) }
+#cursor { position:absolute; top:-22px; transform:translateX(-50%); border:6px solid transparent; border-top:8px solid var(--amber) }
+.track button { position:absolute; width:max-content; top:7px; height:66px; transform:translateX(-50%); flex-direction:column; gap:5px; font-size:14px; color:#c8d1dc; padding:0 3px }
+.track b { display:block; border:1px solid #718398; border-radius:50%; background:#1b242e; width:32px; font: bold 16px/30px var(--data) }
+.track button[aria-current=true],.track button.target { color:var(--amber) }
+.track button[aria-current=true] b { background:var(--amber); color:var(--bg); border-color:var(--amber) }
+.track button.target b { border:2px solid var(--amber) }
+[data-west="236"] { left:0 }
+[data-west="210"] { left:46.42857% }
+[data-west="180"] { left:100% }
+.controls { display:grid; grid-template-columns:1fr 1fr 1.65fr 1.55fr; gap:9px }
+.controls button,dialog button:not(#close) { border-color:#465361; background:#1b232d; min-height:52px; padding:6px; font-size:clamp(14px,1.2vw,17px) }
+#west,#east { touch-action:none }
+#east svg { transform:scaleX(-1) }
+#mast,dialog button[aria-pressed=true]:not(#close) { background:var(--amber); color:#1e180e; border-color:var(--amber) }
+#send { color:#a0f4dc; background:#122e2b; border-color:#396f66 }
+#notice,#explanation { font-size:15px; color:#d1d9e3; margin-top:12px; line-height:1.4 }
+#notice { min-height:2.8em }
+#margin { white-space:nowrap }
+#section,#comparison { width:100%; height:103px; display:block; margin-top:5px }
+.axis { font-size:11px; letter-spacing:.01em }
+#inspect { margin-top:2px; padding-left:0; color:var(--amber); font-size:15px; text-align:left }
+footer { letter-spacing:0; font-size:11px; border-top:1px solid #252d35; padding-block:11px max(11px,env(safe-area-inset-bottom)) }
+footer span:last-child { text-align:right }
+dialog { width:min(94vw,590px); color:var(--fg); padding:0 24px 24px; max-height:87svh; border:1px solid #43505c; border-radius:15px; background:#121820 }
+dialog::backdrop { background:#020509cc }
+dialog .row { position:sticky; top:0; background:#121820; border-bottom:1px solid var(--line); padding:10px 0; z-index:1 }
+dialog p { color:#d2dae4; margin:9px 0 13px }
+dialog h3 { margin-top:24px; color:var(--amber); font-size:18px }
+dialog button:not(#close) { min-height:44px; padding-inline:14px }
+#close { font-size:26px }
+#comparison { height:145px }
+table { width:100%; border-collapse:collapse; text-align:center; font:15px/2 var(--data) }
+td,th { border-bottom:1px solid #38424f }
+a { color:#91d6ff }
+@media(max-width:1100px) {
+  :root { --pad: 3.6vw }
+  .deck { gap:3vw }
+  .science { padding-left:2.5vw }
+  .controls button { gap:4px }
+  .controls button svg { width:18px }
 }
-.telemetry div:nth-child(3) { margin-left: auto }
-small { display: block; color: #d1d6db; text-transform: uppercase; margin-bottom: 3px }
-strong { font: 600 clamp(17px,1.6vw,24px)/1.2 var(--mono); letter-spacing: -.04em }
-.deck { padding: 6px var(--pad) max(16px,env(safe-area-inset-bottom)); border-top: 1px solid var(--edge); background: #101316 }
-.track { position: relative; height: 82px; margin: 0 55px }
-.ruler {
-  position: absolute; top: 28px; left: 0; width: 100%; height: 8px;
-  background: linear-gradient(#48505a,#48505a) 50% 50%/100% 1px no-repeat,
-              repeating-linear-gradient(to right,#48505a 0 1px, transparent 1px calc(100% / 56));
+@media(min-width:781px) and (max-width:945px) {
+  .controls button svg { display:none }
+  .deck { grid-template-columns:1.3fr 1fr }
+  .axis { font-size:10px }
 }
-#cursor {
-  position: absolute; left: 100%; top: -19px; transform: translateX(-50%);
-  border: 6px solid transparent; border-top: 8px solid var(--gold)
+@media(max-width:780px) {
+  :root { --pad: 5vw }
+  header { gap:6px; min-height:54px }
+  .brand { font-size:16px; gap:6px }
+  .brand svg { width:31px }
+  nav { gap:0 }
+  header button { padding:3px }
+  #notes span { display:none }
+  .view { height:clamp(275px,41svh,440px) }
+  .intro { padding-top:21px }
+  h1 { font-size:clamp(28px,6.8vw,42px); margin:4px 0 }
+  small,.intro p { font-size:11px; letter-spacing:.04em }
+  .deck { display:block; padding-block:14px 0 }
+  .science { border:0; border-top:1px solid var(--line); padding:14px 0 9px }
+  #section { height:122px }
+  .telemetry { gap:0; bottom:10px; justify-content:space-between }
+  .telemetry div:nth-child(3) { margin-left:0 }
+  .controls button { min-height:50px }
+  .track { margin-bottom:5px }
+  #notice { margin-block:10px 13px }
+  footer { display:block; font-size:11px }
+  footer span { display:block; text-align:left!important }
 }
-.track button {
-  position: absolute; top: 17px; height: 58px; width: max-content;
-  transform: translateX(-50%); flex-direction: column; gap: 3px;
-  font-size: 14px; line-height: 1.1; color: #c3cacf; padding: 0 8px;
+@media(max-width:540px) {
+  header { flex-wrap:wrap; gap:0; padding-inline:3vw }
+  .brand { font-size:14px; letter-spacing:-.3px; gap:4px }
+  .brand svg { width:25px }
+  #versions { font-size:12px; margin-left:5px }
+  #versions span:first-child { display:none }
+  .intro { padding-top:16px }
+  h1 { font-size:clamp(24px,6.8vw,35px) }
+  .telemetry strong { font-size:clamp(13px,3.8vw,17px) }
+  .telemetry small { font-size:10px }
+  .controls { grid-template-columns:1fr 1fr; gap:8px }
+  .controls button { gap:7px; min-height:44px }
+  .track button { font-size:13px }
+  .track { margin-inline:40px }
+  #goal { font-size:18px }
+  .deck { padding-top:8px }
+  .axis { font-size:10px }
+  .row { gap:5px }
 }
-.track button:enabled:active { transform: translate(-50%,1px) }
-.track b { background: #1b2228; border: 1px solid #63717b; border-radius: 100%; width: 24px; line-height: 22px; font: bold 14px/22px var(--mono) }
-.track span { font: 11px var(--mono); color: var(--dim) }
-.track button[aria-current=true], .track button.target { color: var(--gold) }
-.track button[aria-current=true] b, .track button.target b { color: #15191b; background: var(--gold) }
-[data-west="236"] { left: 0 }
-[data-west="210"] { left: 46.42857% }
-[data-west="180"] { left: 100% }
-.controls, .drive { gap: 12px }
-.controls { margin-top: 8px }
-.drive { flex: 2 }
-.controls button {
-  border: 1px solid #49515a; background: #20252a;
-  flex: 1; height: clamp(53px,7vh,72px); font-size: clamp(16px,1.4vw,21px); letter-spacing: -.02em;
+@media(max-width:370px) {
+  .brand svg { display:none }
+  .brand { font-size:13px }
+  #versions { margin:0 }
+  :root { --pad: 4vw }
 }
-#mast { background: var(--gold); color: #161410; border-color: transparent }
-.drive button { touch-action: none }
-.drive button.held { border-color: var(--gold); color: var(--gold) }
-#east svg { transform: rotate(180deg) }
-.footer { min-height: 34px; padding-top: 12px; color: #c9cfd2; font-size: 14px; gap: 15px; justify-content: space-between }
-.footer span { font-size: 11px; letter-spacing: .3px; white-space: nowrap }
-dialog { background: #14181c; border-radius: 15px; color: var(--ink); width: min(90vw,540px); max-height: 82svh; border: 1px solid #4d5960; padding: 0 }
-dialog::backdrop { background: #030609ce }
-.dialogHead { position: sticky; top: 0; background: #14181c; border-bottom: 1px solid var(--edge); justify-content: space-between; padding: 10px 20px 10px 26px }
-#close { font-size: 26px; width: 44px }
-.info { padding: 24px 26px; color: #d1d6db }
-h2 { font-size: 21px }
-h3 { margin: 23px 0 10px; color: var(--ink) }
-.info p { font-size: 15px; line-height: 1.5; margin: 10px 0 }
-a { color: #a4d5ff }
-@media (max-width: 900px) {
-  .edition, .footer span { display: none }
-  header { gap: 6px }
-  .controls, .drive { gap: 8px }
+@media(max-height:500px) and (min-width:650px) {
+  .view { height:240px }
+  .intro { padding-top:15px }
+  h1 { font-size:29px; margin:5px 0 }
+  .deck { padding-top:10px }
 }
-@media (max-width: 650px) {
-  header { height: 58px }
-  .brand { font-size: 16px; gap: 7px }
-  .brand svg { width: 31px }
-  #notes span { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
-  .eyebrow { font-size: 10px; letter-spacing: .5px }
-  .intro { width: 85%; top: 20px }
-  h1 { font-size: 41px; margin: 6px 0 10px }
-  #goal { font-size: 15px; max-width: 26ch }
-  .view { min-height: 370px }
-  .telemetry { display: grid; grid-template-columns: repeat(4,auto); gap: 2px; justify-content: space-between; bottom: 15px }
-  small { font-size: 10px; letter-spacing: .1px }
-  strong { font-size: 14px }
-  .track { margin: 0 36px; height: 78px }
-  .controls { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4px }
-  .drive { grid-column: span 2 }
-  .controls button { height: 50px }
-  .footer { font-size: 13px; min-height: 45px; align-items: start; padding-top: 9px }
-  .deck { padding-bottom: max(4px, env(safe-area-inset-bottom)) }
-  .track button { font-size: 13px }
-  .track span { font-size: 10px }
+@media(forced-colors:active) {
+  button { border:1px solid ButtonText }
+  .track button[aria-current=true],button[aria-pressed=true] { outline:2px solid Highlight }
 }
-@media (max-height: 580px) and (min-width: 651px) {
-  header { height: 46px }
-  .view { min-height: 265px }
-  .intro { top: 12px }
-  h1 { font-size: 32px; margin: 4px 0 }
-  #goal { font-size: 14px; max-width: 32ch }
-  .telemetry { bottom: 8px }
-  .deck { padding-bottom: 4px; padding-top: 0 }
-  .controls button { height: 44px }
-  .track { height: 61px }
-  .track button { height: 44px }
-  .track span { display:none }
-  .footer { padding-top: 4px; min-height: 25px }
+@media(min-width:781px) {
+  :lang(de) h1 { font-size:clamp(32px,4.1vw,64px) }
 }
-@media (max-width:360px) {
-  :root { --pad: 12px }
-  .brand { font-size:15px }
-  .controls button { font-size:14px }
-  .controls svg { width: 17px }
-  strong { font-size: 12px }
+@media(max-width:350px) {
+  header { padding-inline:4px }
+  header button { min-width:41px }
 }
-#profile[aria-pressed=true] { color: var(--gold); border-color: #966c27 }
-#mast[aria-disabled=true] { opacity: .8 }
-@media (max-width: 1030px) {
-  #profile span { display: none }
+@media(max-height:650px) and (max-width:540px) {
+  .view { height:226px }
+  .intro { padding-top:6px }
+  .intro p { font-size:10px }
+  h1 { margin:2px 0 }
+  .track { height:69px; margin-bottom:2px }
+  .controls { gap:5px }
 }
-@media (max-width: 400px) {
-  nav { gap: 0 }
-  nav button { width: 40px; padding: 0 }
-}
-@media (max-height: 700px) and (max-width: 650px) {
-  header { height: 46px }
-  .view { min-height: 300px }
-  .intro { top: 10px }
-  h1 { font-size: 30px; margin: 3px 0 5px }
-  #goal { font-size: 14px; max-width: 24ch }
-  .controls button { height: 44px }
-  .track { height: 63px }
-  .track button { height: 45px }
-  .track span { display:none }
-  .footer { min-height: 40px; padding-top: 5px }
-}
-@media (max-height: 480px) and (min-width: 651px) {
-  .view { min-height: 207px }
-  .telemetry { bottom: 4px }
-  small { font-size: 10px; margin: 0 }
-  strong { font-size: 14px }
-  .footer { font-size: 12px }
-  .track { height: 55px }
-  .controls { margin-top: 5px }
-  .intro { top: 6px }
-  #goal { font-size: 13px; max-width: 33ch }
-  h1 { font-size: 26px }
-}
-.view.profile h1 { font-size: clamp(24px, 3.2vw, 44px); margin: 4px 0 }
-.view.profile .intro { top: 12px }
-.view.profile #goal { font-size: 15px; max-width: 46ch }
-@media (max-width: 650px) {
-  .view.profile #goal { font-size: 14px; max-width: 33ch }
-}
-@media (max-height: 480px) and (min-width: 651px) {
-  .view.profile h1 { display:none }
-  .view.profile .intro { top: 6px; width: 90% }
-  .view.profile #goal { max-width: 62ch; font-size: 13px }
-}
-@media (max-width: 350px) {
-  .brand { gap:3px; font-size: 14px }
-  .brand svg { width: 24px }
-  nav button { width: 37px }
-}
+
+.textOnly canvas { display:none }
+.textOnly .view { height:auto; padding-bottom:18px }
+.textOnly .telemetry { position:static; margin-inline:var(--pad) }
+.textOnly #groundInfo { margin:16px var(--pad) }
+.textOnly .axis { margin-top:12px }
 
 </style>
 </head>
 <body>
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
-  <symbol id="antenna" viewBox="0 0 24 24"><path d="M12 8v13M7 21h10M8 5a5 5 0 0 0 0 7m8-7a5 5 0 0 1 0 7M5 2a9 9 0 0 0 0 13M19 2a9 9 0 0 1 0 13"/><circle cx="12" cy="8" r="1"/></symbol>
-  <symbol id="signal" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+<svg class="sr" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M1 12h5l3-9 5 18 3-9h6"/></symbol>
+  <symbol id="mastIcon" viewBox="0 0 24 24"><path d="M12 9v12m-5 0h10M8 5a5 5 0 0 0 0 7m8-7a5 5 0 0 1 0 7M5 2a9 9 0 0 0 0 13M19 2a9 9 0 0 1 0 13"/><circle cx="12" cy="8" r="1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
   <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
-  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
-  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
 </svg>
 <header>
   <div class="brand">
     <svg viewBox="0 0 44 36" aria-hidden="true"><circle cx="22" cy="18" r="14" fill="#ecf1f3"/><path d="M9 24Q22 27 35 12A14 14 0 0 1 9 24" fill="#80888c"/><ellipse cx="22" cy="18" rx="22" ry="5" transform="rotate(-27 22 18)" fill="none" stroke="#fcba50" stroke-width="2"/></svg>
     Moon Commons
   </div>
-  <span class="edition">APOLLO 11 &nbsp; / &nbsp; TRANQUILITY BASE</span>
-  <nav aria-label="Practice settings">
-    <button id="profile" aria-pressed="false" aria-label="Ridge profile" title="Toggle ridge profile"><svg viewBox="0 0 24 24"><path d="M2 19l8-14 5 9 3-5 5 10zM7 11h6"/></svg><span>Ridge profile</span></button>
-    <button id="audio" aria-pressed="false" aria-label="Sound" title="Toggle sound"><svg><use href="#sound"/></svg></button>
-    <button id="resetRun" aria-label="Restart practice" title="Restart practice"><svg><use href="#reset"/></svg></button>
-    <button id="notes" aria-label="Command Center"><svg><use href="#help"/></svg> <span>Command Center</span></button>
+  <button id="versions" aria-haspopup="dialog"><span data-t="trial"></span> 02 <span aria-hidden="true">⌄</span></button>
+  <nav>
+    <button id="language"></button>
+    <button id="audio" aria-pressed="false" data-label="sound"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+    <button id="reset" data-label="restart"><svg aria-hidden="true"><use href="#retry"/></svg></button>
+    <button id="notes" data-label="help" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#help"/></svg><span data-t="help"></span></button>
   </nav>
 </header>
 <main>
-  <section class="view" aria-label="Rover practice">
+  <section class="view">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="intro">
-      <div class="eyebrow"><span class="yellow">PRACTICE</span> &nbsp;·&nbsp; 21 JUL 1969 &nbsp;18:00 UTC</div>
-      <h1>First Signal</h1>
-      <p id="goal"></p>
+      <small><b data-t="practice"></b> &nbsp; / &nbsp; APOLLO 11</small>
+      <h1 data-t="title"></h1>
+      <p data-t="time"></p>
     </div>
+    <p id="groundInfo" class="sr"></p>
     <div class="telemetry">
-      <div><small>Relay path</small><strong id="link">No mast</strong></div>
-      <div><small>Clearance</small><strong id="margin">—</strong></div>
-      <div><small>Speed</small><strong id="speed">0.0 m/s</strong></div>
-      <div><small>Position</small><strong id="position">180 m W</strong></div>
+      <div><small data-t="position"></small><strong id="position"></strong></div>
+      <div><small data-t="speed"></small><strong id="speed"></strong></div>
+      <div><small data-t="mast"></small><strong id="height"></strong></div>
+      <div><small data-t="path"></small><strong id="link"></strong></div>
     </div>
   </section>
-  <section class="deck" aria-label="Rover controls">
-    <div class="track" role="group" aria-label="Drive to a marked stop, all 120 metres north of Eagle">
-      <div class="ruler"><i id="cursor"></i></div>
-      <button data-west="236"><b>C</b> Lower wall<span>236 m W</span></button>
-      <button data-west="210"><b>B</b> Midway<span>210 m W</span></button>
-      <button data-west="180"><b>A</b> Crest<span>180 m W</span></button>
-    </div>
-    <div class="controls">
-      <div class="drive">
-        <button id="west" aria-label="Drive west, downhill" aria-keyshortcuts="ArrowLeft"><svg><use href="#arrow"/></svg> West</button>
-        <button id="east" aria-label="Drive east, uphill" aria-keyshortcuts="ArrowRight">East <svg><use href="#arrow"/></svg></button>
+  <div class="deck">
+    <section class="pilot" aria-labelledby="phase">
+      <div class="row"><small id="phase"></small><div class="stages" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <h2 id="goal"></h2>
+      <div class="track" role="group" data-label="stops">
+        <div class="ticks"><i id="cursor"></i></div>
+        <button data-west="236"><b>C</b><span data-t="wall"></span></button>
+        <button data-west="210"><b>B</b><span data-t="middle"></span></button>
+        <button data-west="180"><b>A</b><span data-t="crest"></span></button>
       </div>
-      <button id="mast" aria-keyshortcuts="m"><svg><use href="#antenna"/></svg><span>Fit mast</span></button>
-      <button id="send" aria-keyshortcuts="p"><svg><use href="#signal"/></svg>Test pulse</button>
-    </div>
-    <div class="footer"><p id="notice"></p><span>56 m traverse &nbsp; / &nbsp; 120 m north of Eagle</span></div>
-    <span id="live" class="sr-only" role="status" aria-atomic="true"></span>
-  </section>
+      <div class="controls">
+        <button id="west" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-t="west"></span></button>
+        <button id="east" aria-keyshortcuts="ArrowRight"><span data-t="east"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="mast" aria-keyshortcuts="m"><svg aria-hidden="true"><use href="#mastIcon"/></svg><span></span></button>
+        <button id="send" aria-keyshortcuts="p"><svg aria-hidden="true"><use href="#wave"/></svg><span data-t="test"></span></button>
+      </div>
+      <p id="notice"></p>
+    </section>
+    <section class="science" aria-labelledby="chartTitle">
+      <div class="row"><small id="chartTitle" data-t="profile"></small><strong id="margin"></strong></div>
+      <canvas id="section" aria-hidden="true"></canvas>
+      <div class="row axis"><span data-t="rover"></span><span id="scale"></span><span data-t="relay"></span></div>
+      <p id="explanation"></p>
+      <button id="inspect" aria-haspopup="dialog" data-t="inspect"></button>
+    </section>
+  </div>
+  <div class="sr" role="status" aria-atomic="true" id="live"></div>
+  <noscript>Enable JavaScript to drive. Zum Fahren JavaScript aktivieren.</noscript>
 </main>
+<footer><span data-t="credit"></span> <span data-t="mode"></span></footer>
 <dialog id="manual" aria-labelledby="manualTitle">
-  <div class="dialogHead"><h2 id="manualTitle">Command Center</h2><button id="close" aria-label="Close Command Center">×</button></div>
-  <div class="info">
-    <div class="eyebrow yellow">FIRST SIGNAL &nbsp; / &nbsp; LOCAL TRIAL 01</div>
-    <h3>Can you reach the relay?</h3>
-    <p>Fit the antenna. Drive to B and get a reply there. Then visit C, test again and find a way to restore contact. Try both antenna heights at each stop.</p>
-    <p>Choose A, B or C to drive there automatically. Use West and East for manual control. Hold to drive, release to brake. A tap gives a short push. Open this panel to stop immediately.</p>
-    <p>Testing a pulse parks the rover. Choose the mountain icon for a <b>ridge profile</b>. The profile shows the track with a separate vertical scale. The actual path turns slightly north towards the relay, so a marked obstruction can sit just off the track surface.</p>
-    <p><b>Keyboard</b> · Left and right arrows to drive, M for the mast, P to pulse, 1–3 to drive to A–C, R for the ridge profile and Escape to stop. Tab and Enter also work.</p>
-    <p><b>Gamepad</b> · Left stick to drive, bottom face button for the mast, right face button to pulse. Sound is optional.</p>
-    <h3>What's new</h3>
-    <p>Try a 56 m traverse with a 1.5 or 3.5 m antenna. A reply is simulated whenever the line between the two tips clears the ground. Can you explain which part of the landscape breaks the link?</p>
-    <h3>Known limits</h3>
-    <p>This trial has no feedback service, accounts, shared world or saves. No reports are collected. Reloading starts over.</p>
-    <p>Practice uses the Apollo 11 daylight preset. The route and geometric clearances come from the <a href="https://github.com/uwarring82/moon-twin/blob/fe359da06f908c9222ec32c2ecd5d74619ecaa5b/docs/terrain.md" target="_blank" rel="noopener">Moon Twin survey</a> derived from LROC stereo (NASA/GSFC/Arizona State University). A margin under one metre is especially uncertain. The confidence map has yet to be checked.</p>
-    <p>The side view projects the path towards a relay off screen, 84 m east and 132 m north of Eagle. Its tip is 3 m above ground. The route slopes, vertical mast and lunar gravity enter the calculation. The rover, traction, speed limit, background, Earth artwork and pulse timing are illustrative. This is a geometric exercise, with no radio propagation model.</p>
+  <div class="row"><h2 id="manualTitle"></h2><button id="close" data-label="close">×</button></div>
+  <div id="instructions">
+    <h3 data-t="how"></h3><p data-t="controls"></p><p data-t="pad"></p>
+    <h3 data-t="surface"></h3><p data-t="gripInfo"></p>
+    <button id="grip" aria-pressed="false" data-t="grip"></button>
+    <h3 data-t="new"></h3><p data-t="changes"></p>
+    <h3 data-t="limits"></h3><p data-t="local"></p><p data-t="model"></p>
+  </div>
+  <div id="evidence">
+    <h3 data-t="record"></h3>
+    <table><thead><tr><th data-t="stop"></th><th id="low"></th><th id="high"></th></tr></thead><tbody id="results"></tbody></table>
+    <p data-t="recordHelp"></p>
+    <h3 data-t="thought"></h3><p data-t="ridge"></p>
+    <button id="bump" aria-pressed="false" data-t="bump"></button>
+    <canvas id="comparison" aria-hidden="true"></canvas>
+    <p id="counter" role="status"></p>
+    <h3 data-t="survey"></h3><p data-t="quality"></p><p data-t="model"></p>
+    <a href="https://github.com/uwarring82/moon-commons/blob/main/docs/course-validation.md" target="_blank" rel="noopener" data-t="source"></a>
+  </div>
+  <div id="archive">
+    <h3>02 &nbsp;·&nbsp; <span data-t="title"></span></h3><p data-t="changes"></p>
+    <button id="resume" data-t="resume"></button>
+    <h3>01 &nbsp;·&nbsp; First Signal</h3><p data-t="first"></p>
+    <a id="original" target="_blank" rel="noopener" href="https://uwarring82.github.io/moon-commons/first-signal/" data-t="openFirst"></a>
+    <p data-t="local"></p>
   </div>
 </dialog>
 <script>
@@ -710,6 +707,333 @@ globalThis.SignalRoute = {
   globalThis.Course = Object.freeze({ground, path, step});
   if (typeof module !== 'undefined') module.exports = globalThis.Course;
 })(globalThis.SignalRoute);
+
+</script>
+<script>
+// Generated by fan.py from Moon Twin fe359da. See SECTION.md.
+// First row, base height, successive northward differences (cm).
+globalThis.SignalFan = [
+  [0, -389, -7],
+  [0, -345, -5],
+  [0, -299, -4],
+  [0, -257, -3],
+  [0, -221, -2],
+  [0, -187, -3],
+  [0, -154, -6],
+  [0, -123, -6],
+  [0, -93, -7],
+  [0, -64, -9],
+  [0, -37, -10],
+  [0, -12, -13],
+  [0, 12, -15],
+  [0, 35, -15],
+  [0, 58, -15],
+  [0, 81, -14],
+  [0, 105, -14],
+  [0, 127, -12],
+  [0, 148, -11],
+  [0, 167, -9],
+  [0, 186, -8],
+  [0, 205, -8],
+  [0, 222, -6],
+  [0, 238, -6],
+  [0, 252, -7],
+  [0, 262, -8],
+  [0, 268, -8, -8],
+  [0, 271, -9, -8],
+  [0, 271, -9, -7],
+  [0, 268, -7, -7],
+  [0, 263, -5, -5],
+  [0, 258, -4, -4],
+  [0, 253, -3, -4],
+  [0, 248, -3, -6],
+  [0, 242, -4, -8],
+  [0, 235, -7, -10],
+  [0, 224, -9, -10],
+  [0, 213, -12, -10],
+  [0, 201, -13, -10],
+  [0, 189, -13, -10],
+  [0, 177, -12, -11],
+  [0, 167, -13, -10],
+  [0, 156, -11, -10],
+  [0, 145, -10, -8],
+  [0, 134, -9, -7],
+  [0, 123, -9, -7],
+  [0, 111, -8, -8],
+  [0, 100, -9, -8],
+  [0, 91, -10, -9],
+  [0, 83, -11, -9],
+  [0, 74, -11, -10],
+  [1, 54, -10],
+  [1, 44, -8],
+  [1, 36, -8, -6],
+  [1, 29, -7, -5],
+  [1, 24, -4, -4],
+  [1, 22, -2, -1],
+  [1, 23, 0, 1],
+  [1, 24, 2, 2],
+  [1, 24, 4, 2],
+  [1, 22, 4, 3],
+  [1, 18, 4, 2],
+  [1, 12, 4, 2],
+  [1, 7, 3, 1],
+  [1, 2, 2, 1],
+  [1, -2, 3, 0],
+  [1, -4, 2, 1],
+  [1, -6, 3, 2],
+  [1, -8, 4, 4],
+  [1, -9, 4, 4],
+  [1, -10, 4, 5],
+  [1, -11, 6, 6],
+  [1, -10, 8, 8],
+  [2, 1, 8],
+  [2, 1, 8],
+  [2, -2, 7],
+  [2, -9, 2],
+  [2, -19, -3],
+  [2, -29, -5],
+  [2, -35, -5],
+  [2, -39, -4, -5],
+  [2, -39, -4, -7],
+  [2, -37, -5, -9],
+  [2, -34, -7, -12],
+  [2, -33, -10, -13],
+  [2, -36, -11, -12],
+  [2, -39, -11, -11],
+  [2, -42, -10, -10],
+  [2, -42, -11, -10],
+  [2, -43, -11, -10],
+  [2, -43, -11, -10],
+  [2, -41, -12, -11],
+  [2, -39, -12, -12],
+  [2, -36, -13, -13],
+  [2, -33, -13, -14],
+  [3, -44, -15],
+  [3, -43, -16],
+  [3, -43, -16],
+  [3, -44, -16],
+  [3, -46, -15],
+  [3, -48, -14],
+  [3, -48, -14],
+  [3, -48, -13],
+  [3, -46, -12],
+  [3, -43, -12],
+  [3, -39, -11],
+  [3, -34, -12, -12],
+  [3, -29, -12, -11],
+  [3, -25, -10, -10],
+  [3, -20, -10, -8],
+  [3, -15, -9, -7],
+  [3, -10, -7, -7],
+  [3, -7, -5, -5],
+  [3, -6, -2, -5],
+  [3, -7, 0, -3],
+  [3, -11, 3, -2],
+  [3, -15, 4, 1],
+  [4, -14, 3],
+  [4, -17, 6],
+  [4, -19, 6],
+  [4, -22, 7],
+  [4, -25, 6],
+  [4, -29, 6],
+  [4, -34, 6],
+  [4, -38, 6],
+  [4, -42, 8],
+  [4, -45, 9],
+  [4, -48, 8],
+  [4, -50, 7],
+  [4, -54, 7],
+  [4, -57, 7],
+  [4, -58, 6],
+  [4, -58, 6],
+  [4, -59, 6, 6],
+  [4, -60, 5, 6],
+  [4, -63, 5, 5],
+  [4, -67, 4, 5],
+  [4, -71, 3, 4],
+  [4, -76, 3, 3],
+  [5, -78, 2],
+  [5, -84, 2],
+  [5, -90, 2],
+  [5, -96, 2],
+  [5, -103, 3],
+  [5, -110, 4],
+  [5, -117, 5],
+  [5, -124, 5],
+  [5, -132, 5],
+  [5, -139, 5],
+  [5, -145, 3],
+  [5, -151, 2],
+  [5, -157, 1],
+  [5, -164, 0],
+  [5, -170, -1],
+  [5, -177, 0],
+  [5, -184, 0],
+  [5, -190, 0],
+  [5, -196, 0],
+  [5, -203, -1],
+  [5, -211, -1],
+  [5, -220, -2],
+];
+
+</script>
+<script>
+// Continuous section along the oblique path to the relay, using only the
+// columns crossed by the fan of possible rays. See SECTION.md.
+(function (fan) {
+  'use strict';
+  const columns = fan.map(([row, cm, ...differences], i) => {
+    const z = [cm / 100];
+    for (const d of differences) z.push(z.at(-1) + d / 100);
+    const bump = Math.exp(-0.5 * ((2*i - 56)/8)**2);
+    return {row, z, bump};
+  });
+
+  function path(west, raised, bump = false) {
+    if (!Number.isFinite(west) || west < 180 || west > 236) throw new RangeError('Outside track');
+    // x and y in grid intervals east and north from (-236,120).
+    const x0 = (236 - west)/2, dx = 160 - x0;
+    const bulge = ((2*dx)**2 + 12**2) / (2 * 1737400);
+    const westAt = t => west - 2*dx*t;
+    function column(i, y) {
+      const c = columns[i], v = y - c.row;
+      const j = Math.min(Math.floor(v), c.z.length - 2);
+      return c.z[j] + (v - j)*(c.z[j+1] - c.z[j]) + (bump ? c.bump : 0);
+    }
+    function ground(t) {
+      const x = x0 + t*dx, i = Math.min(Math.floor(x), 159);
+      const left = column(i, 6*t), right = column(i+1, 6*t);
+      return left + (x-i)*(right-left) + bulge*t*(1-t);
+    }
+    const tip = ground(0) + (raised ? 3.5 : 1.5), relayTip = ground(1) + 3;
+    const gap = t => tip*(1-t) + relayTip*t - ground(t);
+
+    const cuts = [0, 1];
+    for (let i = Math.floor(x0) + 1; i < 160; i++) cuts.push((i-x0)/dx);
+    for (let j = 1; j < 6; j++) cuts.push(j/6);
+    cuts.sort((a,b) => a-b);
+
+    const points = [{t:0, z:ground(0)}];
+    let margin = gap(0), minimumWest = west, hitWest = null;
+    function visit(t, clearance) {
+      if (clearance < margin) { margin = clearance; minimumWest = westAt(t); }
+      if (clearance <= 0 && hitWest === null) {
+        let lo = points.at(-1).t, hi = t;
+        for (let i = 0; i < 42; i++) {
+          const mid = (lo+hi)/2;
+          if (gap(mid) > 0) lo = mid;
+          else hi = mid;
+        }
+        hitWest = westAt(hi);
+        if (hi < t) points.push({t:hi, z:ground(hi)});
+      }
+      points.push({t, z:ground(t)});
+    }
+
+    let a = 0, ga = margin;
+    for (const b of cuts) {
+      if (a === b) continue;
+      const gb = gap(b);
+      // Inside one cell, gap(s) = ga + linear*s + quadratic*s² for
+      // s=(t-a)/(b-a). Only the xy term and curvature contribute to s².
+      const mid = (a+b)/2, i = Math.floor(x0 + dx*mid), j = Math.floor(6*mid);
+      const slope = k => fan[k][2 + j - fan[k][0]] / 100;
+      const quadratic = (bulge - 6*dx*(slope(i+1) - slope(i))) * (b-a)**2;
+      const linear = gb - ga - quadratic;
+      const s = -linear / (2*quadratic);
+      if (s > 0 && s < 1) {
+        const t = a + s*(b-a);
+        if (t > a && t < b) visit(t, gap(t));
+      }
+      visit(b, gb);
+      a = b;
+      ga = gb;
+    }
+    return {margin, hitWest, tip, relayTip, minimumWest, points};
+  }
+
+  globalThis.Course = Object.freeze({...globalThis.Course, path});
+  if (typeof module !== 'undefined') module.exports = {path};
+})(globalThis.SignalFan);
+
+</script>
+<script>
+// Trial 02. Load the archived route.js and model.js before this script.
+// Position (m) and speed (m/s) are horizontal, positive west.
+(function (course) {
+  'use strict';
+  const gravity = 1.62, speedLimit = 4;
+  const settings = {
+    standard: {drive: 0.65, brake: 0.85},
+    reduced: {drive: 0.46, brake: 0.60},
+  };
+
+  function grade(west) {
+    // Match the chassis pitch probe in the side view.
+    return (course.ground(west + 1.25) - course.ground(west - 1.25)) / 2.5;
+  }
+
+  function check({west, speed}, dt, grip) {
+    if (!Number.isFinite(west) || west < 180 || west > 236 ||
+        !Number.isFinite(speed) || Math.abs(speed) > speedLimit ||
+        !Number.isFinite(dt) || dt < 0 || dt > 1 / 60 ||
+        (grip !== 'standard' && grip !== 'reduced')) {
+      throw new RangeError('Check track, speed, time step and grip');
+    }
+    return settings[grip];
+  }
+
+  function acceleration(west, effort) {
+    const s = grade(west);
+    return gravity * (effort - s) / (1 + s * s);
+  }
+
+  function step({west, speed}, input, dt, grip = 'standard') {
+    const {drive, brake} = check({west, speed}, dt, grip);
+    if (![0, 1, -1].includes(input)) throw new RangeError('Use −1, 0 or 1');
+    if (!dt || (!input && !speed)) return {west, speed};
+    const effort = input ? input * drive : -Math.sign(speed) * brake;
+    const a = acceleration(west, effort);
+    // Accelerate up to the speed limit, or brake to rest, then hold
+    // that velocity for the remaining fraction of this time step.
+    const limit = input * speedLimit;
+    const toLimit = (limit - speed) / a;
+    const duration = Math.min(dt, toLimit);
+    const next = toLimit <= dt ? limit : speed + a * dt;
+    const position = west + (speed + next) * duration / 2 + next * (dt - duration);
+    if (position <= 180) return {west: 180, speed: 0};
+    if (position >= 236) return {west: 236, speed: 0};
+    return {west: position, speed: next};
+  }
+
+  function guide({west, speed}, target, dt, grip = 'standard') {
+    const {drive, brake} = check({west, speed}, dt, grip);
+    if (!Number.isFinite(target) || target < 180 || target > 236) {
+      throw new RangeError('Target outside the practice track');
+    }
+    if (!dt) return {west, speed};
+    const direction = Math.sign(target - west), d = Math.abs(target - west);
+    const v = direction * speed;
+    // The pinned course has −0.25 ≤ grade ≤ 0.025. Reserve enough
+    // braking for the least favourable remaining slope, in either grip.
+    const opposing = direction > 0 ? 0.25 : 0.025;
+    const b = gravity * (brake - opposing) / (1 + 0.25 ** 2);
+    if ((!direction && speed) || v < 0 || v * v > 2 * b * d + 1e-9) {
+      return step({west, speed}, 0, dt, grip);
+    }
+    // A final constant deceleration can now stop within this step.
+    if (d <= v * dt / 2 || d < 1e-10) return {west: target, speed: 0};
+    // Largest end speed u satisfying (v+u)dt/2 + u²/(2b) ≤ d.
+    const h = b * dt / 2;
+    const safe = Math.sqrt(h * h + 2 * b * (d - v * dt / 2)) - h;
+    const powered = v + direction * acceleration(west, direction * drive) * dt;
+    const u = Math.min(speedLimit, powered, safe);
+    return {west: west + direction * (v + u) * dt / 2, speed: direction * u};
+  }
+
+  globalThis.Drive = Object.freeze({grade, step, guide});
+  if (typeof module !== 'undefined') module.exports = globalThis.Drive;
+})(globalThis.Course);
 
 </script>
 <script>
@@ -1136,273 +1460,504 @@ globalThis.practiceScene = function practiceScene(canvas) {
 
 </script>
 <script>
+// Each pair carries the same instruction or observation in English and German.
+globalThis.Phrases = {
+  title:['Over the ridge','Über den Kraterrand'],
+  trial:['Trial','Versuch'], practice:['Practice','Übung'],
+  time:['21 July 1969  ·  18:00 UTC','21. Juli 1969  ·  18:00 UTC'],
+  sound:['Sound','Ton'],restart:['Restart practice','Neu starten'],
+  help:['Command Center','Leitstelle'],close:['Close','Schließen'],
+  versions:['Choose a trial','Versuch wählen'],
+  position:['Position','Position'],speed:['Speed','Tempo'],mast:['Mast','Mast'],
+  path:['Relay path','Signalweg'], none:['No mast','Kein Mast'],clear:['Clear','Frei'],blocked:['Blocked','Blockiert'],
+  stops:['Drive to a stop, 120 m north of Eagle','Haltepunkt anfahren, 120 m nördlich von Eagle'],
+  wall:['Lower wall','Unterer Hang'],middle:['Midway','Mitte'],crest:['Crest','Kamm'],
+  west:['West','West'], east:['East','Ost'], fit:['Fit mast','Mast montieren'],
+  raise:['Raise mast','Ausfahren'], lower:['Lower mast','Einfahren'],test:['Test pulse','Testimpuls'],
+  profile:['Line of sight','Sichtlinie'], rover:['Rover','Rover'],relay:['Relay','Relais'],
+  scale:['height enlarged','Höhe überhöht'],inspect:['Compare pulses & terrain →','Impulse und Gelände vergleichen →'],
+  credit:['Terrain from LROC stereo · NASA/GSFC/Arizona State University','Gelände aus LROC-Stereobildern · NASA/GSFC/Arizona State University'],
+  mode:['Simulated rover & radio · No saves','Rover und Funk simuliert · Kein Spielstand'],
+  one:['01 / 03   ·   Mast height','01 / 03   ·   Masthöhe'],
+  two:['02 / 03   ·   Lower wall','02 / 03   ·   Unterer Hang'],
+  three:['03 / 03   ·   Recovery','03 / 03   ·   Wieder Kontakt'],
+  done:['03 / 03   ·   Complete','03 / 03   ·   Geschafft'],
+  start:['Can you reach the relay? Fit the mast.','Erreichst du das Relais? Montiere den Mast.'],
+  toB:['Select B. Test both mast heights there.','Wähle B. Teste dort beide Masthöhen.'],
+  atB:['Send a test pulse at B at each mast height.','Sende bei B mit jeder Masthöhe einen Impuls.'],
+  change:['Stay at B. Try the other mast height.','Bleib bei B. Probiere die andere Masthöhe.'],
+  again:['Test the new height at B.','Teste die neue Höhe bei B.'],
+  toC:['Can the tall mast still reach the relay at C?','Erreicht der hohe Mast auch bei C das Relais?'],
+  atC:['Test the raised mast here at C.','Teste hier bei C den ausgefahrenen Mast.'],
+  retryTall:['Raise the mast again. Can you get a reply uphill?', 'Fahre den Mast wieder aus. Bekommst du bergauf Antwort?'],
+  exact:['Choose B to park exactly at the marker.', 'Wähle B, um genau an der Marke zu parken.'],
+  recover:['Keep the tall mast. Where can you get a reply?','Lass den Mast oben. Wo bekommst du Antwort?'],
+  finish:['At B, height helped. At C, you had to move uphill.','Bei B half die Höhe. Bei C musstest du bergauf fahren.'],
+  hint:['Choose a stop to drive there, or hold West or East.','Wähle einen Halt oder halte West oder Ost gedrückt.'],
+  driving:['Driving to','Fahrt zu'],parked:['Parked','Geparkt'],sim:['Simulated','Simuliert'],
+  reply:['Reply received.','Antwort erhalten.'],fail:['No reply.','Keine Antwort.'],
+  tryAgain:['Change height and send again.','Ändere die Höhe und sende erneut.'],
+  terrain:['Height relative to Eagle','Höhe relativ zu Eagle'],
+  firstHit:['First obstruction about','Erstes Hindernis etwa'],eastOf:['east of the rover.','östlich des Rovers.'],
+  offset:['m east','m östlich'], atRover:['at the rover','am Rover'],
+  deepest:['Deepest obstruction','Größte Überdeckung'],above:['Minimum clearance','Kleinster Abstand'],
+  uncertain:['Sensitive to terrain error.','Empfindlich gegenüber Höhenfehlern.'],
+  suspect:['An uncertain stereo match can shift first contact.','Ein unsicherer Stereopunkt kann den ersten Bodenkontakt verschieben.'],
+  before:['This profile follows the ground to the relay, 12 m north of the track. Fit a mast to see the line.','Das Profil folgt dem Weg zum Relais 12 m nördlich der Fahrspur. Montiere den Mast für die Sichtlinie.'],
+  noAudio:['Audio unavailable.','Ton nicht verfügbar.'],on:['on','an'],off:['off','aus'],
+  how:['Drive and test','Fahren und testen'],
+  controls:['Choose a stop to park exactly there. Hold West or East to drive, release to brake. A pulse parks the rover immediately. The lower plot follows the actual line to the relay. The side view projects it onto your track. A cross marks first contact. The vertical bar marks the smallest gap.',
+    'Wähle einen Halt zum genauen Einparken. Halte West oder Ost zum Fahren und lass zum Bremsen los. Ein Impuls stoppt sofort. Das untere Profil folgt der Sichtlinie zum Relais. Die Seitenansicht projiziert sie auf die Fahrspur. Das Kreuz zeigt den ersten Bodenkontakt, der senkrechte Strich den kleinsten Abstand.'],
+  pad:['Keyboard · Arrows drive, 1–3 select A–C, M operates the mast, P sends a pulse, R compares results and Esc parks or closes. Tab and Enter work too. Gamepad · Left stick drives. D-pad left, down and right select C, B and A. Bottom button operates the mast, right button sends a pulse.',
+    'Tastatur · Pfeile fahren, 1–3 wählen A–C, M bedient den Mast, P sendet, R vergleicht und Esc parkt oder schließt. Tab und Eingabe funktionieren ebenfalls. Gamepad · Linker Stick fährt. Steuerkreuz links, unten und rechts wählt C, B und A. Unterer Knopf bedient den Mast, rechter Knopf sendet.'],
+  surface:['What if the wheels had less grip?','Was bewirkt weniger Bodenhaftung?'],
+  gripInfo:['Try braking downhill. Lunar gravity is 1.62 m/s² here. At 220 m west and 3 m/s downhill, the model stops in 4.08 m or 6.43 m with reduced grip. Grip and the 4 m/s speed limit are assumptions. Only the terrain heights come from stereo images.',
+    'Bremse bergab. Hier gilt eine Mondschwere von 1,62 m/s². Bei 220 m West und 3 m/s bergab beträgt der Bremsweg im Modell 4,08 m, bei geringerer Haftung 6,43 m. Haftung und Tempolimit von 4 m/s sind Annahmen. Nur die Geländehöhen stammen aus Stereobildern.'],
+  grip:['Reduced grip','Weniger Haftung'], standard:['Standard grip','Normale Haftung'],
+  new:['What’s new','Neu in diesem Versuch'],
+  changes:['18 Dec 2026 · Compare two heights at one stop and two stops with one height. Follow the continuous line of sight, compare your pulses and try a hypothetical higher ridge. English and German.',
+    '18. Dez. 2026 · Vergleiche zwei Höhen an einem Ort und zwei Orte mit gleicher Höhe. Verfolge die durchgehende Sichtlinie, vergleiche deine Impulse und teste einen hypothetisch höheren Kamm. Deutsch und Englisch.'],
+  limits:['Known limits','Grenzen des Modells'],
+  local:['One player, no accounts, saves or reports. Restart or reload to clear the experiment. No visitor responses are collected.',
+    'Einzelspiel ohne Konto, Spielstand oder Meldedienst. Neustart oder Neuladen löscht den Versuch. Wir erfassen keine Besucherantworten.'],
+  model:['The relay stands 84 m east and 132 m north of Eagle, 3 m above ground. A clear path triggers a simulated reply. Real radio reception also depends on the equipment and wave propagation. The vehicle, distant landscape, Earth and pulse timing are illustrations.',
+    'Das Relais steht 84 m östlich und 132 m nördlich von Eagle, 3 m über dem Boden. Eine freie Sichtlinie löst eine simulierte Antwort aus. Echter Empfang hängt auch von Geräten und Wellenausbreitung ab. Fahrzeug, Fernlandschaft, Erde und Impulsdauer dienen der Anschauung.'],
+  log:['Pulse comparison','Impulsvergleich'],record:['Your minimum gaps','Deine kleinsten Abstände'],stop:['Stop','Halt'],
+  recordHelp:['Only pulses at the three marked stops appear here. A minus sign means the ground cuts the line. A dash means no test yet.',
+    'Hier stehen nur Impulse an den drei Haltepunkten. Ein Minuszeichen bedeutet, dass der Boden die Linie schneidet. Ein Strich steht für einen fehlenden Test.'],
+  thought:['Would a slightly higher ridge matter?','Was wäre, wenn der Kamm höher läge?'],
+  ridge:['At B with the tall mast, add a smooth rise peaking 1 m above the surveyed ridge. Both antennas follow the changed terrain. This hypothetical test leaves your drive and results untouched.',
+    'Teste bei B mit hohem Mast einen sanften Hügel, der am Kamm 1 m über das vermessene Gelände ragt. Beide Antennen folgen dem veränderten Boden. Dieser Modellversuch lässt Fahrt und Ergebnisse unverändert.'],
+  bump:['Raise ridge by up to 1 m','Kamm um bis zu 1 m anheben'],
+  base:['Survey model','Geländemodell'], altered:['Hypothetical ridge','Hypothetischer Kamm'],
+  survey:['How well do we know the terrain?','Wie gut kennen wir das Gelände?'],
+  quality:['Moon Twin uses a 2 m grid from 2011 LROC stereo imagery. Some image matches along each path are uncertain. A small calculated gap can change sign if the terrain is wrong. The digits show the calculation. The survey cannot resolve centimetres.',
+    'Moon Twin nutzt ein 2-m-Raster aus LROC-Stereobildern von 2011. Entlang jedes Weges sind einige Bildzuordnungen unsicher. Bei kleinen Abständen kann ein Geländefehler das Vorzeichen ändern. Die Ziffern zeigen das Rechenergebnis. Die Vermessung löst keine Zentimeter auf.'],
+  source:['Read the terrain audit on GitHub (English) ↗','Geländeprüfung auf GitHub lesen (Englisch) ↗'],
+  resume:['Resume Trial 02','Versuch 02 fortsetzen'],
+  first:['18 Dec 2026 · Drive the original 56 m course and try its projected ridge profile. English only.',
+    '18. Dez. 2026 · Fahre den ursprünglichen 56-m-Kurs und probiere das projizierte Profil aus. Nur auf Englisch.'],
+  openFirst:['Open Trial 01 in a new tab ↗','Versuch 01 in neuem Tab öffnen ↗']
+};
+
+</script>
+<script>
+// Display the elevation section along the slant in plan, independent of the side view.
+globalThis.drawSection = function drawSection(canvas, west, ray, fitted, pulse = -1) {
+  const c = canvas.getContext('2d');
+  if (!c || !canvas.clientWidth) return;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const ratio = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(w * ratio);
+  canvas.height = Math.round(h * ratio);
+  c.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const x = t => 9 + (w - 18) * t;
+  const y = z => 5 + (h - 10) * (7.5 - z) / 13;
+  const fraction = m => (west - m) / (west + 84);
+  const line = t => ray.tip * (1 - t) + ray.relayTip * t;
+  function stroke(u,v,a,b,ink,size = 1) {
+    c.strokeStyle = ink;
+    c.lineWidth = size;
+    c.beginPath(); c.moveTo(u,v); c.lineTo(a,b); c.stroke();
+  }
+  function dot(t, z, ink, radius) {
+    c.fillStyle = ink;
+    c.beginPath(); c.arc(x(t),y(z),radius,0,Math.PI*2); c.fill();
+  }
+  for (let z = -4; z <= 6; z += 2) stroke(0,y(z),w,y(z),'#29313a');
+  const fill = c.createLinearGradient(0,0,0,h);
+  fill.addColorStop(0,'#677788'); fill.addColorStop(1,'#19232f');
+  c.beginPath();
+  for (const p of ray.points) c.lineTo(x(p.t),y(p.z));
+  c.strokeStyle = '#b4c3d1'; c.lineWidth = 1.6; c.stroke();
+  c.lineTo(x(1),h); c.lineTo(x(0),h); c.closePath();
+  c.fillStyle = fill; c.fill();
+  const color = ray.margin > 0 ? '#82f3cb' : '#ff987c';
+  const end = ray.hitWest === null ? 1 : fraction(ray.hitWest);
+  for (const t of [0,1]) {
+    const z = ray.points[t ? ray.points.length - 1 : 0].z;
+    if (!t && !fitted) { dot(t,z,'#ffc265',4); continue; }
+    stroke(x(t),y(z),x(t),y(line(t)),'#eef4fc',2.5);
+    dot(t,line(t),t ? '#eef4fc' : '#ffc265',4);
+  }
+  if (!fitted) return;
+  stroke(x(0),y(ray.tip),x(end),y(line(end)),color,2);
+  if (end < 1) {
+    c.setLineDash([4,5]);
+    stroke(x(end),y(line(end)),x(1),y(ray.relayTip),color,1.3);
+    c.setLineDash([]);
+    for (const d of [-5,5]) stroke(x(end)-5,y(line(end))-d,x(end)+5,y(line(end))+d,color,2.5);
+  }
+  const t = fraction(ray.minimumWest), z = line(t);
+  stroke(x(t),y(z),x(t),y(z - ray.margin),color,3);
+  stroke(x(t)-4,y(z - ray.margin),x(t)+4,y(z - ray.margin),color,2);
+  if (pulse >= 0) {
+    const f = end * (pulse < .5 ? 2*pulse : end < 1 ? 1 : 2*(1-pulse));
+    dot(f,line(f),'white',4);
+  }
+};
+
+</script>
+<script>
 (() => {
   'use strict';
-  const byId = id => document.getElementById(id);
-  const scene = practiceScene(byId('scene'));
-  const stops = [...document.querySelectorAll('[data-west]')];
-  const manual = byId('manual');
-  const mast = byId('mast'), send = byId('send');
+  const $ = id => document.getElementById(id);
+  const buttons = [...document.querySelectorAll('[data-west]')];
+  const stops = {180:'A',210:'B',236:'C'};
+  const modal = $('manual');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const sound = byId('audio');
-  let rover, fitted, raised, extension, target, stage, pulse, wheel, lastStatus, lastTime;
-  let pad = 0, held = 0, keys = 0, touchUntil = 0, previousButtons = [false,false];
-  let dirty = true, audio, profile = false;
-  let padReady = false, pointerHeld = false;
-  let active = true;
-  const profileButton = byId('profile');
-  profileButton.onclick = () => {
-    profile = !profile;
-    profileButton.setAttribute('aria-pressed',String(profile));
-    byId('scene').parentElement.classList.toggle('profile',profile);
-    dirty = true;
-    announce(profile ? 'Track profile. Vertical scale varies. The relay is beyond the right edge.' :
-      'Close view. Hold West or East to drive.');
-  };
-
-  function tone(frequency, delay = 0) {
-    if (!audio || sound.getAttribute('aria-pressed') !== 'true') return;
-    const oscillator = audio.createOscillator(), gain = audio.createGain();
-    const t = audio.currentTime + delay;
-    oscillator.frequency.value = frequency;
-    oscillator.connect(gain); gain.connect(audio.destination);
-    gain.gain.setValueAtTime(.052,t);
-    gain.gain.exponentialRampToValueAtTime(.0001,t+.22);
-    oscillator.start(t); oscillator.stop(t+.23);
+  const scene = $('scene').getContext('2d') ? practiceScene($('scene')) : null;
+  if (!scene) {
+    document.body.classList.add('textOnly');
+    $('groundInfo').classList.remove('sr');
   }
-  sound.onclick = () => {
-    if (!window.AudioContext) return announce('Audio is unavailable in this browser.');
+  let german = navigator.language.toLowerCase().startsWith('de');
+  const tr = key => Phrases[key][+german];
+  const num = (x, digits=1) => x.toFixed(digits).replace('.', german ? ',' : '.');
+  const depth = x => (x && Math.abs(x)<.005 ? '<'+num(.01,2) : num(Math.abs(x),2)) + ' m';
+  const signed = x => x && Math.abs(x)<.005 ? depth(x)
+    : (x>0 ? '+' : x<0 ? '−' : '') + depth(x);
+  const gripLabel = () => tr(grip === 'reduced' ? 'grip' : 'standard');
+  const color = x => x > 0 ? '#82f3cb' : '#ff987c';
+  let rover, fitted, raised, wheel, pulse, target, phase, results, grip;
+  let keys = 0, pointer = 0, tapped = 0, pointerId, pad = 0, padReady = false, previous = [];
+  let active = true, lastTime, opener, audio, bump = false, lastLink;
+  const stop = () => stops[rover.west];
+
+  function goal() {
+    if (!fitted) return 'start';
+    if (phase===1 && !stop() && !target && !rover.speed && Math.abs(210-rover.west)<2) return 'exact';
+    if (phase === 1) {
+      if (stop() !== 'B') return 'toB';
+      if (results.B[+raised] != null) return 'change';
+      return results.B[+!raised] != null ? 'again' : 'atB';
+    }
+    if (phase === 2) return stop() === 'C' ? 'atC' : 'toC';
+    if (phase === 3) return raised ? 'recover' : 'retryTall';
+    return 'finish';
+  }
+
+  function render() {
+    const {west,speed} = rover;
+    const ray = Course.path(west,raised), clear = ray.margin > 0;
+    const tint = fitted ? color(ray.margin) : '#ffc265';
+    $('phase').dataset.step = phase;
+    $('phase').textContent = tr(['','one','two','three'][phase] || 'done');
+    document.querySelectorAll('.stages i').forEach((el,i) => el.classList.toggle('lit',phase==='done'||i<phase));
+    $('goal').textContent = tr(goal());
+    $('position').textContent = num(west)+' m W';
+    $('groundInfo').textContent = tr('terrain')+' '+num(Course.ground(west))+' m.';
+    $('speed').textContent = num(Math.abs(speed))+' m/s';
+    $('height').textContent = fitted ? num(raised ? 3.5 : 1.5)+' m' : '—';
+    $('link').textContent = tr(!fitted ? 'none' : clear ? 'clear' : 'blocked');
+    $('link').style.color = $('margin').style.color = tint;
+    $('margin').textContent = fitted ? signed(ray.margin) : '—';
+    $('mast').querySelector('span').textContent = tr(!fitted ? 'fit' : raised ? 'lower' : 'raise');
+    $('send').disabled = !fitted;
+    $('cursor').style.left = (236-west)/56*100+'%';
+    for (const b of buttons) {
+      b.setAttribute('aria-current',String(+b.dataset.west === west));
+      b.classList.toggle('target',+b.dataset.west === target);
+    }
+    $('west').classList.toggle('held',speed>0);
+    $('east').classList.toggle('held',speed<0);
+    $('scale').textContent = num(Math.hypot(west+84,12),0)+' m'+(scene ? ' · '+tr('scale') : '');
+    const contact = clear ? '' : tr('firstHit')+' '+num(west-ray.hitWest)+' m '+tr('eastOf')+' ';
+    const point = west === ray.minimumWest ? tr('atRover') : num(west-ray.minimumWest)+' '+tr('offset');
+    let note = contact;
+    if (stop()==='C' && !raised) note += tr('suspect')+' ';
+    note += tr(clear ? 'above' : 'deepest')+' '+depth(ray.margin)+' ('+point+').';
+    if (Math.abs(ray.margin)<1) note += ' '+tr('uncertain');
+    $('explanation').textContent = fitted ? note : tr('before');
+    scene?.draw({west,fitted,raised,extension:+raised,wheel,pulse,color:tint,profile:false});
+    drawSection($('section'),west,ray,fitted,pulse);
+    if (fitted && lastLink !== clear && speed) speak();
+    lastLink = clear;
+  }
+
+  function speak() {
+    $('live').textContent = [$('notice').textContent,stop(),$('position').textContent,$('groundInfo').textContent,
+      tr('mast'),$('height').textContent,$('link').textContent,$('explanation').textContent,
+      $('goal').textContent].filter(Boolean).join(' ');
+  }
+  function notice(text) {
+    $('notice').textContent = text;
+    speak();
+  }
+  function parked() {
+    notice([tr('parked'), stop(), gripLabel()].filter(Boolean).join(' · '));
+  }
+  function release() {
+    keys = pointer = tapped = pad = 0;
+    pointerId = target = null;
+    padReady = false;
+  }
+  function park() {
+    release();
+    rover.speed = 0;
+    pulse = -1;
+  }
+  function reset() {
+    rover = {west:180, speed:0};
+    park();
+    fitted = raised = bump = false;
+    wheel = 0;
+    phase = 1;
+    results = {A:[null,null],B:[null,null],C:[null,null]};
+    grip = 'standard';
+    $('grip').setAttribute('aria-pressed','false');
+    $('audio').setAttribute('aria-pressed','false');
+    render();
+    notice(tr('hint'));
+  }
+
+  function tone(hz,delay=0) {
+    if (!audio || $('audio').getAttribute('aria-pressed') !== 'true') return;
+    const t = audio.currentTime + delay;
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.frequency.value = hz;
+    osc.connect(gain); gain.connect(audio.destination);
+    gain.gain.setValueAtTime(.05,t);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.22);
+    osc.start(t); osc.stop(t+.23);
+  }
+  $('audio').onclick = () => {
+    if (!window.AudioContext) return notice(tr('noAudio'));
     audio ??= new AudioContext();
     audio.resume();
-    const on = sound.getAttribute('aria-pressed') !== 'true';
-    sound.setAttribute('aria-pressed',String(on));
-    if(on) tone(680);
-    announce(on ? 'Sound on.' : 'Sound off.');
+    const on = $('audio').getAttribute('aria-pressed') !== 'true';
+    $('audio').setAttribute('aria-pressed',String(on));
+    if (on) tone(680);
+    notice(tr('sound')+' '+tr(on ? 'on' : 'off'));
   };
 
-  function stopInputs() {
-    target = null;
-    padReady = pointerHeld = false;
-    held = keys = pad = touchUntil = 0;
-    rover.speed = 0;
-    dirty = true;
-  }
-  function announce(message) {
-    byId('notice').textContent=message;
-    byId('live').textContent=message+' '+byId('goal').textContent;
-  }
-  function instructions() {
-    if (!fitted) return 'Fit the mast to contact a relay beyond the ridge.';
-    if (stage===0) return near(210) ? 'Get a reply here at B. Try a test pulse.' :
-      'Drive to B and get a reply from midway down the wall.';
-    if (stage===1) return near(236) ? 'Test the link here on the lower wall.' :
-      'You reached the relay! Now test from C, lower down.';
-    if (stage===2) return 'Can you get a reply again? Find a place with a clear path.';
-    return 'Challenge complete. You used both height and position.';
-  }
-  function near(w) { return Math.abs(w-rover.west)<=2 }
-  function reset() {
-    rover={west:180,speed:0};
-    profile = false;
-    profileButton.setAttribute('aria-pressed','false');
-    byId('scene').parentElement.classList.remove('profile');
-    stopInputs();
-    fitted = raised = false;
-    stage = wheel = extension = 0;
+  function mast() {
+    if (fitted) raised = !raised;
+    fitted = true;
     pulse = -1;
-    lastStatus = '';
+    tone(raised ? 840 : 480);
     render();
-    announce('Choose a stop to drive there, or hold West or East.');
+    notice(tr('mast')+' '+$('height').textContent+' · '+$('link').textContent);
   }
-  byId('resetRun').onclick = reset;
-
-  function switchMast() {
-    if(manual.open || extension!==Number(raised)) return;
-    if(fitted) raised = !raised;
-    else fitted = true;
-    pulse=-1;
-    if(reduce.matches) extension=Number(raised);
-    dirty = true;
-    tone(raised?830:480);
+  function testPulse() {
+    if (!fitted) return;
+    park();
+    const ray = Course.path(rover.west,raised);
+    const clear = ray.margin > 0;
+    const here = stop();
+    if (here) results[here][+raised] = ray.margin;
+    // A matched pair at the same stop, followed by two tests at the same height.
+    if (phase === 1 && here==='B' && results.B[0] !== null && results.B[0] <= 0 && results.B[1] > 0) phase = 2;
+    else if (phase === 2 && here==='C' && raised && !clear) phase = 3;
+    else if (phase === 3 && raised && clear) phase = 'done';
+    if (!reduce.matches) pulse = 0;
+    tone(790); tone(clear ? 1140 : 210, .26);
     render();
-    if (extension===Number(raised)) describe();
-    else announce(raised?'Raising the mast…':'Lowering the mast…');
+    const extra = phase===1 && here==='B' ? ' '+tr('tryAgain') : '';
+    notice(tr('sim')+' · '+tr(clear ? 'reply' : 'fail')+extra);
   }
-  function describe() {
-    const status = fitted ? (raised?'3.5 m mast. ':'1.5 m mast. ')+byId('link').textContent+
-      ' path, '+byId('margin').textContent+' clearance.' : 'Mast not fitted.';
-    announce(byId('position').textContent+'. '+status);
-  }
-  function transmit() {
-    if (manual.open || !fitted || extension!==Number(raised)) return;
-    stopInputs();
-    const clear=Course.path(rover.west,raised).margin>0;
-    if (stage===0 && near(210) && clear && raised) stage=1;
-    else if (stage===1 && near(236) && !clear) stage=2;
-    else if (stage===2 && clear) stage=3;
-    pulse = reduce.matches ? -1 : 0;
-    tone(790);
-    tone(clear ? 1140 : 210, .26);
-    render();
-    const hit = Course.path(rover.west,raised).hitWest;
-    announce(clear ? 'Reply received. The simulated signal cleared the ridge.' :
-      'No reply. Ridge blocks the path '+(rover.west-hit).toFixed(1)+' m east. Try the ridge profile.');
-  }
-  mast.onclick = switchMast;
-  send.onclick = transmit;
-
   function navigate(west) {
-    stopInputs();
-    if (Math.abs(rover.west-west)<.01) return describe();
-    target=west;
-    pulse=-1;
-    announce('Driving to '+west+' m west. Manual controls take over at any time.');
+    park();
+    if (rover.west === west) { render(); parked(); return; }
+    target = west;
+    render();
+    notice(tr('driving')+' '+stops[west]+' · '+gripLabel());
   }
-  for(const button of stops) button.onclick=()=>navigate(+button.dataset.west);
-  for(const [id,sign] of [['west',1],['east',-1]]) {
-    const button=byId(id);
-    button.onpointerdown = e => {
-      if(e.button!==0) return;
-      button.setPointerCapture(e.pointerId);
-      pointerHeld=true; target=null; held=sign; touchUntil=performance.now()+360; pulse=-1;
+  $('mast').onclick = mast;
+  $('send').onclick = testPulse;
+  $('reset').onclick = reset;
+  for (const b of buttons) b.onclick = () => navigate(+b.dataset.west);
+
+  function comparison() {
+    const ray = Course.path(210,true,bump);
+    $('bump').setAttribute('aria-pressed',String(bump));
+    $('counter').textContent = [tr(bump ? 'altered' : 'base'),signed(ray.margin),
+      tr(ray.margin>0 ? 'clear' : 'blocked')].join(' · ');
+    drawSection($('comparison'),210,ray,true);
+  }
+  function log() {
+    $('low').textContent = num(1.5)+' m';
+    $('high').textContent = num(3.5)+' m';
+    $('results').replaceChildren();
+    for (const [stopName,values] of Object.entries(results)) {
+      const row = $('results').insertRow();
+      const head = document.createElement('th');
+      head.scope = 'row'; head.textContent = stopName; row.append(head);
+      for (const value of values) {
+        const cell = row.insertCell();
+        cell.textContent = value == null ? '—' : signed(value);
+        if (value != null) cell.style.color = color(value);
+      }
+    }
+    bump = false;
+    comparison();
+  }
+  function show(id,section,title) {
+    opener = $(id);
+    park(); render(); parked();
+    for (const name of ['instructions','evidence','archive']) $(name).hidden = name !== section;
+    $('manualTitle').textContent = tr(title);
+    modal.showModal();
+    if (section==='evidence') log();
+    modal.scrollTop = 0;
+    $('close').focus();
+  }
+  $('grip').onclick = () => {
+    grip = grip==='standard' ? 'reduced' : 'standard';
+    $('grip').setAttribute('aria-pressed',String(grip==='reduced'));
+  };
+  $('inspect').onclick = () => show('inspect','evidence','log');
+  $('bump').onclick = () => { bump = !bump; comparison(); };
+  $('notes').onclick = () => show('notes','instructions','help');
+  $('versions').onclick = () => show('versions','archive','versions');
+  $('close').onclick = $('resume').onclick = () => modal.close();
+  modal.onclose = () => { opener.focus(); parked(); };
+
+  function translate() {
+    document.documentElement.lang = german ? 'de' : 'en';
+    document.title = tr('title')+' · Moon Commons';
+    $('language').textContent = german ? 'EN' : 'DE';
+    $('language').lang = german ? 'en' : 'de';
+    $('language').setAttribute('aria-label',german ? 'English' : 'Deutsch');
+    for (const node of document.querySelectorAll('[data-t]')) node.textContent = tr(node.dataset.t);
+    for (const node of document.querySelectorAll('[data-label]')) {
+      node.setAttribute('aria-label',tr(node.dataset.label));
+      node.title = tr(node.dataset.label);
+    }
+    $('versions').setAttribute('aria-label',tr('versions')+' · '+tr('trial')+' 02');
+    for (const b of buttons) {
+      const w = b.dataset.west;
+      b.setAttribute('aria-label',stops[w]+' · '+b.querySelector('span').textContent+' · '+w+' m West');
+    }
+  }
+  $('language').onclick = () => {
+    german = !german;
+    park(); translate(); render(); parked();
+  };
+
+  function manualDrive() {
+    target = null;
+    pulse = -1;
+    notice(gripLabel());
+  }
+  for (const [id,sign] of [['west',1],['east',-1]]) {
+    const b = $(id);
+    b.onpointerdown = e => {
+      if (e.button!==0 || !e.isPrimary) return;
+      b.setPointerCapture(e.pointerId);
+      pointerId = e.pointerId;
+      pointer = sign;
+      tapped = .35;
+      manualDrive();
     };
-    button.onpointerup = () => {
-      if(held===sign) {
-        pointerHeld=false;
-        if(performance.now()>=touchUntil) held=0;
+    b.onpointerup = e => {
+      if (e.pointerId === pointerId) {
+        pointerId = null;
+        if (!tapped) pointer = 0;
       }
     };
-    button.onpointercancel = () => { pointerHeld=false; held=0 };
-    button.onclick = e => {
-      // Keyboard, switch control and assistive technologies can issue clicks alone.
-      if(e.detail===0) { pointerHeld=false; held=sign; touchUntil=performance.now()+630; target=null; }
+    b.onpointercancel = b.onlostpointercapture = e => {
+      if (e.pointerId === pointerId) { pointerId = null; pointer = tapped = 0; }
+    };
+    b.onclick = e => {
+      if (e.detail === 0) { pointer = sign; tapped = .6; manualDrive(); }
     };
   }
   document.addEventListener('keydown', e => {
-    if(manual.open || e.ctrlKey || e.metaKey || e.altKey) return;
-    const driving = e.key==='ArrowLeft' || e.key==='ArrowRight';
-    if (driving) e.preventDefault();
-    // Require a fresh press after parking or selecting a guided stop.
+    if (modal.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (['ArrowLeft','ArrowRight'].includes(e.key)) e.preventDefault();
     if (e.repeat) return;
-    if (driving) {
-      target=null; keys=e.key==='ArrowLeft'?1:-1; pulse=-1;
-      return;
+    switch (e.key.toLowerCase()) {
+      case 'arrowleft': case 'arrowright':
+        keys = e.key==='ArrowLeft' ? 1 : -1;
+        manualDrive(); break;
+      case 'm': mast(); break;
+      case 'p': testPulse(); break;
+      case '1': case '2': case '3': navigate([180,210,236][+e.key-1]); break;
+      case 'r': $('inspect').click(); break;
+      case 'escape': interrupt(); break;
     }
-    if(e.key.toLowerCase()==='r') profileButton.click();
-    if(e.key.toLowerCase()==='m') switchMast();
-    if(e.key.toLowerCase()==='p') transmit();
-    if(['1','2','3'].includes(e.key)) navigate([180,210,236][+e.key-1]);
-    if(e.key==='Escape') { stopInputs(); render(); describe(); }
   });
   document.addEventListener('keyup', e => {
-    if ((e.key==='ArrowLeft' && keys===1)||(e.key==='ArrowRight' && keys===-1)) keys=0;
+    if ((e.key==='ArrowLeft' && keys===1) || (e.key==='ArrowRight' && keys===-1)) keys = 0;
   });
   function interrupt() {
-    stopInputs();
-    render();
-    describe();
+    park(); render(); parked();
   }
-  addEventListener('blur',()=>{active=false; interrupt();});
-  addEventListener('focus',()=>{active=true; lastTime=undefined;});
-  document.addEventListener('visibilitychange',()=>{
-    active=!document.hidden && document.hasFocus();
+  addEventListener('blur', () => { active = false; interrupt(); });
+  addEventListener('focus', () => { active = true; lastTime = undefined; });
+  document.addEventListener('visibilitychange', () => {
+    active = !document.hidden && document.hasFocus();
     interrupt();
   });
   addEventListener('gamepaddisconnected',interrupt);
-  byId('notes').onclick=() => {
-    stopInputs();
-    render();
-    manual.showModal(); manual.scrollTop=0; byId('close').focus();
-  };
-  byId('close').onclick=()=>manual.close();
-  manual.onclose=()=>{ byId('notes').focus(); describe(); };
   function readPad() {
     let device;
-    try { device = Array.from(navigator.getGamepads?.() || []).find(Boolean) } catch { return }
-    if (!device) { pad=0; previousButtons=[false,false]; return; }
-    const axis=device.axes[0] || 0;
-    const pressed=[0,1].map(i=>!!device.buttons[i]?.pressed);
+    try { device = Array.from(navigator.getGamepads?.() || []).find(Boolean); }
+    catch { pad = 0; return; }
+    if (!device) { pad = 0; padReady = false; return; }
+    const axis = device.axes[0] || 0;
+    const pressed = [0,1,14,13,15].map(i => !!device.buttons[i]?.pressed);
     if (!padReady) {
-      padReady=Math.abs(axis)<=.35 && !pressed.some(Boolean);
-      previousButtons=pressed;
-      return;
+      padReady = Math.abs(axis)<=.35 && !pressed.some(Boolean);
+    } else {
+      const input = Math.abs(axis)>.35 ? -Math.sign(axis) : 0;
+      if (input && input!==pad) manualDrive();
+      pad = input;
+      const edge = i => pressed[i] && !previous[i];
+      if (edge(0)) mast();
+      if (edge(1)) testPulse();
+      else if (edge(2)) navigate(236);
+      else if (edge(3)) navigate(210);
+      else if (edge(4)) navigate(180);
     }
-    pad = Math.abs(axis)>.35 ? -Math.sign(axis) : 0;
-    if(pad) target=null;
-    if(pressed[0] && !previousButtons[0]) switchMast();
-    if(pressed[1] && !previousButtons[1]) transmit();
-    previousButtons=pressed;
+    previous = pressed;
   }
-  function render() {
-    const {west,speed}=rover;
-    const ray=Course.path(west,raised);
-    const movingMast=extension!==Number(raised);
-    const status=!fitted?'No mast':movingMast?'Moving':ray.margin>0?'Clear':'Blocked';
-    const color=!fitted||movingMast?'#ffd27d':ray.margin>0?'#84f6cb':'#ff997f';
-    byId('goal').textContent=instructions();
-    byId('position').textContent=west.toFixed(1)+' m W';
-    byId('speed').textContent=Math.abs(speed).toFixed(1)+' m/s';
-    byId('link').textContent=status;
-    byId('link').style.color=color;
-    byId('margin').textContent=!fitted||movingMast?'—':
-      (ray.margin>=0?'+':'−')+Math.abs(ray.margin).toFixed(2)+' m';
-    byId('cursor').style.left=((236-west)/56*100)+'%';
-    for (const b of stops) {
-      b.setAttribute('aria-current',String(near(+b.dataset.west)));
-      b.classList.toggle('target',target===+b.dataset.west);
-    }
-    byId('west').classList.toggle('held',speed>0);
-    byId('east').classList.toggle('held',speed<0);
-    mast.querySelector('span').textContent=!fitted?'Fit mast':raised?'Lower mast':'Raise mast';
-    mast.setAttribute('aria-disabled',String(movingMast));
-    send.disabled=movingMast||!fitted;
-    scene.draw({west, fitted, raised, extension, wheel, pulse, color, profile});
-    if (fitted && status!==lastStatus && !movingMast) describe();
-    lastStatus=status;
-    dirty=false;
-  }
-  function advance(dt) {
-    if (extension!==Number(raised)) {
-      extension=raised?Math.min(1,extension+dt*2):Math.max(0,extension-dt*2);
-      dirty=true;
-    }
-    if(pulse>=0) { pulse+=dt*1.6; if(pulse>=1) pulse=-1; dirty=true; }
-    let input=keys||held||pad;
-    if(target!==null) {
-      const remaining=target-rover.west;
-      // The guide brakes early, then approaches the marker at low speed.
-      const maxSpeed=Math.sqrt(2*.98*Math.abs(remaining));
-      input=rover.speed*Math.sign(remaining)>maxSpeed ? 0 : Math.sign(remaining);
-    }
-    if(!input && !rover.speed && target===null) return;
-    const before=rover;
-    rover=Course.step(rover,input,dt);
-    if(target!==null && (Math.abs(rover.west-target)<.003 ||
-        (target-before.west)*(target-rover.west)<=0)) {
-      rover={west:target,speed:0};
-      target=null;
-    }
-    wheel+=(before.west-rover.west)/.37;
-    dirty=true;
-    if (rover.speed===0 && target===null && before.speed!==0) { render(); describe(); }
-  }
+
   function frame(t) {
-    let dt=Math.min(.1,(t-(lastTime??t))/1000);
-    lastTime=t;
-    if(active && !manual.open && !document.hidden) {
+    let dt = Math.max(0,Math.min(.1,(t-(lastTime ?? t))/1000));
+    lastTime = t;
+    if (active && !modal.open && !document.hidden) {
       readPad();
-      if (held && t>=touchUntil && !pointerHeld) held=0;
-      while(dt>0) {
-        const part=Math.min(dt,1/60);
-        advance(part); dt-=part;
+      let changed = false, arrived = false;
+      while (dt > 0) {
+        const part = Math.min(dt,1/60);
+        dt -= part;
+        if (pulse >= 0) {
+          pulse += part*1.35;
+          if (pulse >= 1) pulse = -1;
+          changed = true;
+        }
+        tapped = Math.max(0,tapped-part);
+        if (!tapped && pointerId===null) pointer = 0;
+        const input = keys || pointer || pad;
+        if (target===null && !input && !rover.speed) continue;
+        const before = rover;
+        rover = target===null ? Drive.step(rover,input,part,grip) : Drive.guide(rover,target,part,grip);
+        if (target!==null && target===rover.west && rover.speed===0) {
+          target = null;
+          arrived = true;
+        }
+        if (target===null && before.speed && !rover.speed) arrived = true;
+        wheel += (before.west-rover.west)*Math.hypot(1,Drive.grade(before.west))/.37;
+        changed = true;
       }
+      if (changed) render();
+      if (arrived) parked();
     }
-    if(dirty) render();
     requestAnimationFrame(frame);
   }
-  function resize() { scene.resize(); dirty=true; }
-  resize(); reset();
-  new ResizeObserver(resize).observe(byId('scene'));
+  function resize() {
+    // A rotating or hidden browser can transiently report a 1 px viewport.
+    if ($('scene').clientWidth < 16 || $('scene').clientHeight < 16) return;
+    scene?.resize();
+    render();
+    if (modal.open && !$('evidence').hidden) comparison();
+  }
+  translate();
+  reset();
+  resize();
+  new ResizeObserver(resize).observe($('scene'));
   requestAnimationFrame(frame);
 })();
 
