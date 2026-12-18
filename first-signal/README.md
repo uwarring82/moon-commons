@@ -45,7 +45,7 @@ python3 first-signal/pack.py > First-Signal.html
 TRIAL_HTML=First-Signal.html node --test first-signal/browser.test.cjs
 ```
 
-[First Signal CI](../.github/workflows/ci.yml) runs on pull requests into `main` and pushes to `main`. It checks the README entry point, relative links and diagrams, reproduces the pinned Moon Twin results, and exercises both the source and packed page in Chromium. The public site is served separately from `gh-pages`. To verify a publication, compare the SHA-256 of `First-Signal.html` with the files served at both the project root and `/first-signal/`.
+[First Signal CI](../.github/workflows/ci.yml) runs on pull requests into `main` and pushes to `main`. It checks the README entry point, relative links and diagrams, reproduces the pinned Moon Twin results, and exercises both the source and packed page in Chromium. The public site is served separately from `gh-pages`. To verify a publication, compare the SHA-256 of `First-Signal.html` with the file served at `/first-signal/`. The project root tracks the latest trial.
 
 The browser test advances the frame clock in 50 ms increments. It covers the guided exercise, keyboard, touch, focus, interruption with a simulated stick, movement limits, viewport widths and absence of external requests. A physical kiosk trial is still needed.
 

@@ -6,9 +6,11 @@
 
 **Schichtwechsel** · Wählt **DE**. Ihr habt drei Schichten, um das Relais zu erreichen. Ändert pro Schicht eine Sache. Bei einer Kollision dürft ihr es erneut versuchen. Gebt die Karte mit der Nummer und allen drei Einstellungen an die nächste Gruppe weiter. Auf einem zweiten Gerät beginnt sie mit **Ich habe eine Karte**.
 
-## Play the offline candidate
+## Play online or offline
 
-Open [index.html](index.html) from a checkout or run the command below at the repository root. Open the resulting file in a browser. It includes the terrain values, kit, artwork and both languages. Only the optional links to earlier trials and terrain checks require a connection. [The public homepage](https://uwarring82.github.io/moon-commons/) still opens Trial 03.
+Open [Trial 04 on GitHub Pages](https://uwarring82.github.io/moon-commons/fourth-signal/) or the [project homepage](https://uwarring82.github.io/moon-commons/). Choose **Trial 04** at the top to open [Trial 03](https://uwarring82.github.io/moon-commons/third-signal/), [Trial 02](https://uwarring82.github.io/moon-commons/second-signal/) or [Trial 01](https://uwarring82.github.io/moon-commons/first-signal/) in a separate tab.
+
+For offline play, open [index.html](index.html) from a checkout or run the command below at the repository root. Open the resulting file in a browser. It includes the terrain values, kit, artwork and both languages. Only the optional links to earlier trials and terrain checks require a connection. See the [release record and staging commands](../docs/handoff-2026-12-18-pages-04.md).
 
 ```sh
 python3 fourth-signal/pack.py > The-next-shift.html
