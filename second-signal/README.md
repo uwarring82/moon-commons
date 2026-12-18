@@ -57,15 +57,17 @@ Every essential observation is available in text, including the first obstructio
 - The [driving model](DRIVING.md) separates the measured profile from assumed force limits. The [pixel audit](../docs/confidence.md) describes the source registration, local quality and uncertainty. The results only describe line of sight. They say nothing conclusive about real radio performance.
 - [D-09 to D-11](../docs/decisions.md) stay proposed. The reuse review under D-16 remains open. No new development or runtime dependencies are introduced.
 
-To reproduce the release, use the [Trial 01 test setup](../first-signal/README.md#check-a-build) and the [pinned grid](SECTION.md#reproduce). The output directory must be new.
+To test the checkout with the newer controls, use the [Trial 01 test setup](../first-signal/README.md#check-a-build) and the [pinned grid](SECTION.md#reproduce). The public Trial 02 retains the controls from the original release.
 
 ```sh
 python3 docs/checks/links.py
 python3 second-signal/fan.py ../moon-twin/data/terrain/apollo11-relief.i16 --check
 node --test first-signal/*.test.cjs second-signal/*.test.cjs
-python3 docs/checks/build-pages.py _site
-TRIAL_HTML=_site/first-signal/index.html TRIAL2_HTML=_site/second-signal/index.html \
+out="$(mktemp -d)"
+python3 first-signal/pack.py > "$out/first.html"
+python3 second-signal/pack.py > "$out/second.html"
+TRIAL_HTML="$out/first.html" TRIAL2_HTML="$out/second.html" \
   node --test first-signal/browser.test.cjs second-signal/browser.test.cjs
 ```
 
-[CI](../.github/workflows/ci.yml) verifies the original published digest and checks that the project root and Trial 02 are identical. Deployment is separate. Publish the contents of the staging directory to `gh-pages` after merged-main checks. Compare each served response with the built bytes. The archived Trial 01 notes describe the root at its release date. Its permanent URL ends in `/first-signal/`.
+[CI](../.github/workflows/ci.yml) also checks the separately preserved public files. See the [Trial 03 release record](../docs/handoff-2026-12-18-pages-03.md) for staging instructions. The permanent Trial 02 URL ends in `/second-signal/`.

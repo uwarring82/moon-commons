@@ -29,7 +29,7 @@ def check():
             first_link = re.search(r"\]\(([^ )]+)", text)
             if not first_link or first_link[1] != PLAY:
                 raise ValueError(f"Keep {PLAY} as the first README link")
-            for slug in ('first-signal', 'second-signal'):
+            for slug in ('first-signal', 'second-signal', 'third-signal'):
                 if f']({PLAY}{slug}/)' not in text.split('## The shared')[0]:
                     raise ValueError(f'Keep a prominent direct link to {slug}')
         for href in re.findall(r"\]\(([^ )]+)", text):
