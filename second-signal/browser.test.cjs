@@ -287,3 +287,78 @@ test('Standard gamepad can park at each exact stop and complete the experiment',
   await press(1);
   await step('done');
 });
+
+test('B and C remain playable by Tab and Enter with letter and digit shortcuts off', async t => {
+  const {page, tick, text, key, step, focused} = await trial(t, {noCanvas: true});
+  const tabTo = async id => {
+    for (let i = 0; i < 24; i++) {
+      if (await page.evaluate(() => document.activeElement.id) === id) return;
+      await key('Tab');
+    }
+    assert.fail('Tab cannot reach #' + id);
+  };
+  const button = async id => { await tabTo(id); await key('Enter'); };
+  const chooseStop = async (position, west, label) => {
+    await button(position);
+    await tick(27000);
+    assert.equal(await text('position'), label);
+    assert.equal(await page.getAttribute('#' + position, 'aria-current'), 'true');
+    assert.match(await live(), new RegExp(west));
+  };
+  const live = () => page.getByRole('status').ariaSnapshot();
+
+  await button('notes');
+  await focused('close');
+  assert.match(await page.getByRole('dialog').ariaSnapshot(),
+    /button "Letter and digit shortcuts" \[pressed\]/);
+  await button('shortcuts');
+  assert.doesNotMatch(await page.getByRole('dialog').ariaSnapshot(),
+    /button "Letter and digit shortcuts" \[pressed\]/);
+  await key('Escape');
+  await focused('notes');
+  assert.equal(await page.getAttribute('#mast', 'aria-keyshortcuts'), null);
+  assert.equal(await page.getAttribute('#east', 'aria-keyshortcuts'), 'ArrowRight');
+  for (const k of ['m', '1', '2', '3', 'p', 'r']) await key(k);
+  await tick(27000);
+  assert.equal(await text('position'), '180.0 m W');
+  assert.ok(await page.isDisabled('#send'));
+  assert.ok(!(await page.locator('#manual').isVisible()));
+
+  await button('mast');
+  await chooseStop('stopB', '210', '210.0 m W');
+  await button('send');
+  assert.match(await live(), /No reply/);
+  await button('mast');
+  await key('p'); // A disabled shortcut cannot complete the height comparison.
+  await step('1');
+  await button('send');
+  await step('2');
+  assert.match(await live(), /Reply received/);
+  await button('inspect');
+  await focused('close');
+  await key('Escape');
+  await focused('inspect');
+
+  await button('language');
+  assert.equal(await page.getAttribute('html', 'lang'), 'de');
+  await chooseStop('stopC', '236', '236,0 m W');
+  await button('send');
+  await step('3');
+  assert.match(await live(), /Keine Antwort/);
+  await chooseStop('stopB', '210', '210,0 m W');
+  await button('send');
+  await step('done');
+  assert.match(await live(), /Antwort erhalten.*Bei B half die Höhe/s);
+
+  await button('reset');
+  await key('m');
+  assert.ok(await page.isDisabled('#send'), 'Restart keeps shortcut preference');
+  await button('notes');
+  assert.match(await page.getByRole('dialog').ariaSnapshot(), /button "Buchstaben- und Ziffernkürzel"/);
+  await button('shortcuts');
+  await key('Escape');
+  await focused('notes');
+  assert.equal(await page.getAttribute('#mast', 'aria-keyshortcuts'), 'M');
+  await key('m');
+  assert.ok(await page.isEnabled('#send'));
+});

@@ -3,6 +3,8 @@
   const $ = id => document.getElementById(id);
   const buttons = [...document.querySelectorAll('[data-west]')];
   const stops = {180:'A',210:'B',236:'C'};
+  const singleKeys = {'1':'stopA','2':'stopB','3':'stopC',m:'mast',p:'send',r:'inspect'};
+  let shortcuts = true;
   const modal = $('manual');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const scene = $('scene').getContext('2d') ? practiceScene($('scene')) : null;
@@ -201,6 +203,18 @@
     modal.scrollTop = 0;
     $('close').focus();
   }
+  function renderShortcuts() {
+    $('shortcuts').setAttribute('aria-pressed',String(shortcuts));
+    for (const [key,id] of Object.entries(singleKeys)) {
+      if (shortcuts) $(id).setAttribute('aria-keyshortcuts',key.toUpperCase());
+      else $(id).removeAttribute('aria-keyshortcuts');
+    }
+  }
+  $('shortcuts').onclick = () => {
+    shortcuts = !shortcuts;
+    renderShortcuts();
+  };
+  renderShortcuts();
   $('grip').onclick = () => {
     grip = grip==='standard' ? 'reduced' : 'standard';
     $('grip').setAttribute('aria-pressed',String(grip==='reduced'));
@@ -266,7 +280,9 @@
     if (modal.open || e.ctrlKey || e.metaKey || e.altKey) return;
     if (['ArrowLeft','ArrowRight'].includes(e.key)) e.preventDefault();
     if (e.repeat) return;
-    switch (e.key.toLowerCase()) {
+    const key = e.key.toLowerCase();
+    if (!shortcuts && Object.hasOwn(singleKeys,key)) return;
+    switch (key) {
       case 'arrowleft': case 'arrowright':
         keys = e.key==='ArrowLeft' ? 1 : -1;
         manualDrive(); break;

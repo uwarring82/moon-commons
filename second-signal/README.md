@@ -24,6 +24,8 @@ Choose **Trial 02** in the top bar to open the unchanged original in a new tab. 
 
 A short tap or an assisted click gives a small drive input. A marker selection parks first and drives to the exact stop. Speed and position are horizontal, positive west for the calculation. The rover travels 180–236 m west of Eagle along a line 120 m north. The time label uses the [practice daylight preset](../docs/checks/practice-sky.mjs). No historical rover or radio operation is depicted.
 
+In **Command Center → Letter and digit shortcuts**, turn off 1–3, M, P and R if they conflict with assistive controls. **Leitstelle → Buchstaben- und Ziffernkürzel** does the same in German. Tab, Enter, the arrow keys and Escape still work. Restart keeps the choice for this page; reloading turns shortcuts back on.
+
 Every essential observation is available in text, including the first obstruction, the smallest gap, its location and the next objective. Sound is opt-in. The game works without a canvas context. Reduced motion suppresses the signal animation. The drive still takes simulated time. Physical controller, screen-reader and museum usability tests remain open. No WCAG conformance claim is made.
 
 ## A question for the exhibition

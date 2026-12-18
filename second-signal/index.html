@@ -51,15 +51,15 @@
       <h2 id="goal"></h2>
       <div class="track" role="group" data-label="stops">
         <div class="ticks"><i id="cursor"></i></div>
-        <button data-west="236"><b>C</b><span data-t="wall"></span></button>
-        <button data-west="210"><b>B</b><span data-t="middle"></span></button>
-        <button data-west="180"><b>A</b><span data-t="crest"></span></button>
+        <button id="stopC" data-west="236"><b>C</b><span data-t="wall"></span></button>
+        <button id="stopB" data-west="210"><b>B</b><span data-t="middle"></span></button>
+        <button id="stopA" data-west="180"><b>A</b><span data-t="crest"></span></button>
       </div>
       <div class="controls">
         <button id="west" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-t="west"></span></button>
         <button id="east" aria-keyshortcuts="ArrowRight"><span data-t="east"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button id="mast" aria-keyshortcuts="m"><svg aria-hidden="true"><use href="#mastIcon"/></svg><span></span></button>
-        <button id="send" aria-keyshortcuts="p"><svg aria-hidden="true"><use href="#wave"/></svg><span data-t="test"></span></button>
+        <button id="mast"><svg aria-hidden="true"><use href="#mastIcon"/></svg><span></span></button>
+        <button id="send"><svg aria-hidden="true"><use href="#wave"/></svg><span data-t="test"></span></button>
       </div>
       <p id="notice"></p>
     </section>
@@ -79,6 +79,8 @@
   <div class="row"><h2 id="manualTitle"></h2><button id="close" data-label="close">×</button></div>
   <div id="instructions">
     <h3 data-t="how"></h3><p data-t="controls"></p><p data-t="pad"></p>
+    <button id="shortcuts" aria-pressed="true" aria-describedby="shortcutHelp" data-t="shortcuts"></button>
+    <p id="shortcutHelp" data-t="shortcutHelp"></p>
     <h3 data-t="surface"></h3><p data-t="gripInfo"></p>
     <button id="grip" aria-pressed="false" data-t="grip"></button>
     <h3 data-t="new"></h3><p data-t="changes"></p>
