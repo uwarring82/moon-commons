@@ -4,7 +4,7 @@
 
 **Can you get a signal over the ridge?** A rover is waiting beside a low rise. You have a folding antenna and a crew on the other side. You can try the equipment, change where you park and tell the people building the game what happened, all in one short visit.
 
-[Try the local driving exercise](../first-signal/README.md) to compare the two mast heights. That exercise is limited to one track and a simulated relay. The rest of this page describes the proposed visitor release.
+The [original exercise](../first-signal/README.md) and [second trial](../second-signal/README.md) let you compare the two mast heights. Both are limited to one track and a simulated relay. The rest of this page describes the proposed visitor release.
 
 ## What visitors should be able to feel
 

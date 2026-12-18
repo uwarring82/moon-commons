@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[2]
-PLAY = "https://uwarring82.github.io/moon-commons/first-signal/"
+PLAY = "https://uwarring82.github.io/moon-commons/"
 
 
 def headings(page):
@@ -29,6 +29,9 @@ def check():
             first_link = re.search(r"\]\(([^ )]+)", text)
             if not first_link or first_link[1] != PLAY:
                 raise ValueError(f"Keep {PLAY} as the first README link")
+            for slug in ('first-signal', 'second-signal'):
+                if f']({PLAY}{slug}/)' not in text.split('## The shared')[0]:
+                    raise ValueError(f'Keep a prominent direct link to {slug}')
         for href in re.findall(r"\]\(([^ )]+)", text):
             url = urlsplit(href)
             if url.scheme or url.netloc:

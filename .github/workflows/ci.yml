@@ -53,6 +53,7 @@ jobs:
           python first-signal/derive.py "$grid" --check
           python -m unittest discover -s docs/checks
           python docs/checks/ray-audit.py "$grid" --check
+          python second-signal/fan.py "$grid" --check
 
   rover:
     name: Rover model and Chromium
@@ -66,16 +67,17 @@ jobs:
         with:
           node-version: '24'
       - name: Check course outcomes, brakes and motion
-        run: node --test first-signal/model.test.cjs
+        run: node --test first-signal/model.test.cjs second-signal/drive.test.cjs second-signal/section.test.cjs
       - name: Install locked Playwright and its Chromium shell
         working-directory: first-signal
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Exercise browser controls and complete the challenge from source
-        run: node --test first-signal/browser.test.cjs
-      - name: Pack and test the single-page build
+        run: node --test first-signal/browser.test.cjs second-signal/browser.test.cjs
+      - name: Check archive identity and exercise both single-page builds
         run: |
-          python3 first-signal/pack.py > First-Signal.html
-          sha256sum First-Signal.html
-          TRIAL_HTML=First-Signal.html node --test first-signal/browser.test.cjs
+          python3 docs/checks/build-pages.py _site
+          cmp _site/index.html _site/second-signal/index.html
+          TRIAL_HTML=_site/first-signal/index.html TRIAL2_HTML=_site/second-signal/index.html \
+            node --test first-signal/browser.test.cjs second-signal/browser.test.cjs
