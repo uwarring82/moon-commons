@@ -1,0 +1,59 @@
+# What survives a visit?
+
+[Moon Commons](../README.md) · Design discussion
+
+**Agreed direction.** Every visit leaves a record. The astronaut, rover and individual builds stay where the visitor left them until collected. Others can inspect them and build nearby. Moving a rover requires ownership or an explicit loan. The browser kit is open to everyone, with a matching physical kit as an option at the museum.
+
+The rules below are proposals. Try the story with two people, a paper map and a few bricks before choosing software.
+
+## The closing-time test
+
+| Moment | What the visitors see | What the world remembers |
+| --- | --- | --- |
+| Friday, at the museum | Crew A opens a browser, chooses Apollo 11 and builds a rover and a mast. They take a private return pass. | One visit begins. The build has a parts list, assembly and revision. The physical tray can be reused. |
+| Five minutes later | A drives east, deploys the mast and walks uphill. | Three objects have separate identities and positions. The rover faces east, the astronaut stands uphill and the mast broadcasts **Shelter needed**. |
+| Closing time | The kiosk clears. The last browser tab closes. | The visit ends. The rover is parked and the resting figure is visibly offline. Nothing returns to the launch point. |
+| Saturday, at home | Crew B follows the signal, inspects the rover and builds a shelter beside the mast. | A second visit adds a shelter owned by B and a **Shelter ready** reply. A's three objects stay put. |
+| Sunday, on a phone | A uses the pass to resume, looks at the shelter and packs up the rover and astronaut separately. | A third visit records two pickups. The mast and shelter remain, and the gallery can explain what changed. |
+
+Two weeks later, someone should be able to follow the same route even if neither builder is online. That is the attraction of starting with **cooperation across visits**. Live crews can meet in the same world later.
+
+## A return ticket for the Moon
+
+An account makes recovery easier but can turn a five-minute museum visit into a registration exercise. A browser-only save strands the rover on a public kiosk. Try **a private return pass** for the first exhibition.
+
+- Hand the visitor a one-time claim code on paper or let them transfer it privately to a phone. Explain why it matters before their first deployment. Let them play without a phone.
+- Keep the public exhibit link separate from the private claim. A photograph of the exhibit label should let someone inspect the rover and never grant control.
+- Clear the kiosk's access on exit or inactivity. A new visitor gets a new visit. The previous visitor's creations remain visible.
+- Decide how to recover a lost pass before opening. If nobody can prove ownership, keep the build parked. An optional account could help repeat visitors recover access.
+
+## What belongs to whom?
+
+**Look, lend, collect.** Looking includes inspecting an assembly and its public story. An owner can offer one named crew a drive, with a clear end condition. The borrower can steer, with no right to dismantle, lend again or take the rover out of the world. Try ending a loan by parking at the last confirmed stop and returning control to the owner. Show that rule before both crews agree.
+
+**Build together.** Start settlements with separately owned modules. Crews can connect a relay, power unit and shelter through agreed attachment points. Removing a power unit leaves an unpowered shelter that its owner can reconnect. Preview the effect before pickup. A parked object gives no claim to the surrounding land. Keep shared approaches usable and protect mission exhibits from construction.
+
+**Pick up.** Show the selected object and anything travelling inside it. Resolve passengers and loans before collection. Move the object into its owner's private inventory, ending its public presence. Redeployment should preserve its identity. Decide separately whether visitors should also be able to export a parts list or erase a build permanently.
+
+## What should the museum keep?
+
+| Record | Purpose | Who needs it? |
+| --- | --- | --- |
+| Visit | A new visit ID, entry place, start and end, and links to confirmed actions. Include visits with no builds. | Restricted world service. The visitor can review their own trips. |
+| Object and changes | Current assembly, position, orientation, occupants, owner, loan and revision, with dated moves, edits and pickups. | The game publishes the visible state. It keeps control credentials and private history separate. |
+| Exhibition entry | A selected build, caption, place, date, permission and link to its current status. | A curator and the public, with the builder's opt-in. |
+
+For the first gallery, pair a sourced Apollo 11 equipment record with a label that reads **Visitor build · Relay mast · Still here**. A visitor can go to the mast, hear the signal and follow it to the shelter. After pickup, the label can say **Collected**. An approved historical view can show what used to stand there. The live map should have no duplicate.
+
+The museum need not publish visitor identities, precise itineraries or a chat archive to tell this story. Keep real visit data and return credentials out of GitHub. Agree on retention, deletion, reporting, moderation and recovery procedures before collecting real visits.
+
+## Try to break the promise
+
+- **An abrupt disconnect.** Mark the last confirmed positions as saved during play. If the connection drops, show any unsaved progress. Close an abandoned visit after a timeout and restore the last confirmed state on return.
+- **Two people reach for one rover.** If the owner packs up while a loan is being accepted, allow only one change to take effect. Refresh the other view and explain why. Retrying a pickup must never produce a second rover.
+- **The service restarts.** Restore the visit history and the current world from backup. Check that the mast still works, the rover is in inventory and the shelter still belongs to B.
+- **A launch area fills up.** Offer nearby free ground and a way to filter crowded views. Preserve every parked position. Give stewards a documented way to handle abuse without silently clearing old settlements.
+
+The hardest choice for a first exhibition is recovery. Would a family understand what the return pass protects, how to keep it safe and how to come back? Try that handover with a paper ticket before settling on an account system.
+
+[Next · Which project owns what?](layers.md)
