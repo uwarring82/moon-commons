@@ -8,7 +8,7 @@
 
 ## Play online or offline
 
-Open [Trial 05 on GitHub Pages](https://uwarring82.github.io/moon-commons/fifth-signal/). The [project homepage](https://uwarring82.github.io/moon-commons/) also opens this trial for the current release. Choose **Trial 05** at the top to open any earlier game in its own tab.
+Open [Trial 05 on GitHub Pages](https://uwarring82.github.io/moon-commons/fifth-signal/). Choose **Trial 05** at the top to open any earlier game in its own tab.
 
 For bookmarks that keep working when the homepage changes, start at the permanent Trial 05 address above. A checkpoint made on the homepage can be moved to the permanent address by copying its entire fragment, including the `#`, after `/fifth-signal/`.
 

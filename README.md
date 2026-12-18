@@ -1,26 +1,25 @@
 # Moon Commons
 
-## [Play Far side delivery · Trial 05](https://uwarring82.github.io/moon-commons/)
+## [Play Departure window · Trial 06](https://uwarring82.github.io/moon-commons/)
 
-**Can you get a receipt back from the far side of the Moon?** Fly a spare hinge to a rover crew. Choose an approach and find a relay window before the battery runs low. Speed up the flight or jump to the next decision.
+**Where do you leave Earth orbit for the Moon?** Launch Apollo 11 or Apollo 17 from Florida. Compare their parking orbits in side view, watch the upper stage restart and try the approach with and without a midcourse correction. The historical reconstruction stops at the scheduled start of lunar braking.
 
-**Auf Deutsch spielen** · Wähle **DE**. Fliege ein Ersatzgelenk zur Mondrückseite. Vergleiche beide Anflüge und finde den richtigen Moment, um die Lieferung über das Relais zu bestätigen.
+**Auf Deutsch spielen** · Wähle **DE**. Vergleiche die Parkbahnen von Apollo 11 und Apollo 17. Beobachte die erneute Zündung der Oberstufe und fliege mit oder ohne Kurskorrektur zum Mond.
 
 | Playable milestone · 18 December 2026 | What to try |
 | --- | --- |
+| [06 · Departure window](https://uwarring82.github.io/moon-commons/sixth-signal/) · EN / DE | Compare two historical departures and measure the offset at lunar braking. [Controls, evidence and offline play](sixth-signal/README.md) |
 | [05 · Far side delivery](https://uwarring82.github.io/moon-commons/fifth-signal/) · EN / DE | Try both approaches and compare the flight logs. [Controls, checkpoints and offline play](fifth-signal/README.md) |
 | [04 · The next shift](https://uwarring82.github.io/moon-commons/fourth-signal/) · EN / DE | Repair the rover in three shifts. Rebuild another crew’s design from a card. [Controls and offline play](fourth-signal/README.md) |
 | [03 · Fold for flight](https://uwarring82.github.io/moon-commons/third-signal/) · EN / DE | Try eight designs at the building table. Which one passes all three checks? [Controls and offline play](third-signal/README.md) |
 | [02 · Over the ridge](https://uwarring82.github.io/moon-commons/second-signal/) · EN / DE | Compare pulses at two heights, follow the line through the measured profile and try a hypothetical higher ridge. [Controls and offline play](second-signal/README.md) |
 | [01 · First Signal](https://uwarring82.github.io/moon-commons/first-signal/) · EN | Drive the original course and switch to its projected ridge view. [Original controls](first-signal/README.md) |
 
-Open any trial directly with touch, keyboard or a standard controller. No earlier trial, installation or account is required. The replies, flight paths and energy costs are simulated. Choose **Trial 05** in the top bar to open an earlier trial in a separate tab.
+Open any trial directly with touch, keyboard or a standard controller. No earlier trial, installation or account is required. The trials use simulations. The final choice in Trial 06 lets you test a hypothetical change to a reconstructed flight. Choose **Trial 06** in the top bar to open an earlier trial in a separate tab.
 
-For a **flight checkpoint**, start at the [permanent Trial 05 address](https://uwarring82.github.io/moon-commons/fifth-signal/). Open **Flight log and checkpoints** and choose **Make checkpoint link**. The homepage follows the newest release.
+For a **Trial 05 flight checkpoint**, start at the [permanent Trial 05 address](https://uwarring82.github.io/moon-commons/fifth-signal/). Open **Flight log and checkpoints** and choose **Make checkpoint link**. To reopen a Trial 05 checkpoint saved on the homepage, move the entire fragment starting with `#` to the end of the permanent Trial 05 address.
 
-[Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Trial 04 handover](fourth-signal/README.md) · [Trial 05 model](fifth-signal/README.md#model-and-limits) · [Release record](docs/handoff-2026-12-18-pages-05.md)
-
-**Offline preview · [Trial 06 · Departure window](sixth-signal/README.md)** · Compare Apollo 11 and 17 from launch to lunar braking. Change the midcourse decision and measure the offset. [Model checks and handoff](docs/handoff-2026-12-18-orbits.md)
+[Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Trial 04 handover](fourth-signal/README.md) · [Trial 05 model](fifth-signal/README.md#model-and-limits) · [Trial 06 launch model](sixth-signal/LAUNCH.md) · [Release record](docs/handoff-2026-12-18-pages-06.md)
 
 ## The shared Moon we are designing
 

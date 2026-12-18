@@ -1,4 +1,4 @@
-"""Stage five independent trials. Preserve all four prior publications."""
+"""Stage six independent trials. Preserve all five prior publications."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -13,6 +13,7 @@ DIGESTS = {
     'third-signal': '3048462c07b6fdbc5727aa0a97a1d9d3d402b62047da3b17a07873fe351eb911',
     'fourth-signal': '0cdbe62fb203e80f7305a6c828a2cea8f8223203fbcefe416873ca6db1c16399',
     'fifth-signal': 'd86218e9bf94a4a1e4f3f7323875bdb51904934e85f5bfe36de94c75fb07cea8',
+    'sixth-signal': '404ff1f80e2cf535c4d873b53023abef968e3507e7c602e5b40ced54ccabe864',
 }
 
 
@@ -26,7 +27,7 @@ def archive(source):
             ['git', 'show', f'{TRIAL_02_RELEASE}:second-signal/index.html'],
             cwd=ROOT, stderr=subprocess.PIPE)
     except subprocess.CalledProcessError:
-        raise SystemExit('Fetch the gh-pages history or pass --trial-02 FILE. See fifth-signal/README.md.') from None
+        raise SystemExit('Fetch the gh-pages history or pass --trial-02 FILE. See sixth-signal/README.md.') from None
 
 
 def build(output, trial_02=None):

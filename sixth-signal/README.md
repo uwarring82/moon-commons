@@ -6,7 +6,9 @@
 
 **Kurs zum Mond** · Wähle **DE**. Vergleiche die Neigung und die Höhe beider Parkbahnen. Wo zündet die dritte Stufe zum zweiten Mal? Fliege anschließend mit und ohne Kurskorrektur zum Mond.
 
-## Play offline
+## Play online or offline
+
+Open [Trial 06 on GitHub Pages](https://uwarring82.github.io/moon-commons/sixth-signal/). The [project homepage](https://uwarring82.github.io/moon-commons/) also opens this trial for the current release. Choose **Trial 06** at the top to open any earlier game in its own tab. See the [release record and staging commands](../docs/handoff-2026-12-18-pages-06.md).
 
 Open [index.html](index.html) in a checkout. To take a single file to the exhibition, run the following command at the repository root and open its output in a browser.
 
