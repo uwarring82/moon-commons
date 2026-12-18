@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e16">
+  <title>Far side delivery · Moon Commons</title>
+  <style>
+:root {
+  color-scheme:dark; --bg:#0a1019; --ink:#f2f5f7; --muted:#b5c3d0; --line:#33404e;
+  --gold:#ffc263; --mint:#84efce; --red:#ff9d80; --mono:ui-monospace,Consolas,'Liberation Mono',monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body,h1,h2,p,dl,dd,fieldset { margin:0 }
+body { background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif }
+.wrap { margin:auto; width:min(92%,1360px) }
+header { background:#080d12; border-bottom:1px solid #25313b }
+button,summary { font:inherit; font-weight:600; color:inherit; cursor:pointer; touch-action:manipulation }
+button,.bar,.brand,.intro,footer,.meter,.meter span,.rateTitle,#paths div { display:flex; align-items:center; gap:10px }
+button { min-height:46px; min-width:44px; padding:8px 13px; font-size:15px; border:1px solid transparent; background:transparent; border-radius:9px; justify-content:center }
+button:disabled { opacity:.58; cursor:default }
+button svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none }
+:focus-visible,body:has(#padHint:not([hidden])) :is(button,summary):focus { outline:3px solid #98d7ff; outline-offset:3px }
+h2[tabindex]:focus { outline:none }
+.bar { min-height:64px; gap:14px }
+.brand { font-size:19px; line-height:1; letter-spacing:-.6px; white-space:nowrap }
+.brand svg { width:40px }
+#language { margin-left:auto }
+#versions,small,dt,legend { font:600 12px/1.4 var(--mono); letter-spacing:.075em; text-transform:uppercase }
+#versions,small { color:var(--gold) }
+#versions { gap:5px; font-size:13px }
+#versions span+span { font-size:19px }
+.intro { padding:clamp(20px,4.2vh,46px) 0; gap:5vw }
+.intro small { letter-spacing:.13em }
+.intro p { width:min(45%,590px); color:#c8d3dd; font-size:clamp(16px,1.35vw,20px); text-wrap:pretty }
+h1 { margin-top:5px; font-size:clamp(35px,4vw,60px); letter-spacing:-.05em; line-height:1.04 }
+h2 { font-size:clamp(24px,2.1vw,32px); line-height:1.15; letter-spacing:-.03em; margin:11px 0 14px }
+#padHint { margin:0 0 14px; color:var(--muted); font-size:14px }
+#game { display:grid; grid-template-columns:minmax(0,1.78fr) minmax(352px,1fr); gap:clamp(24px,3vw,54px) }
+.view { border:1px solid var(--line); align-self:start; border-radius:15px; overflow:hidden; background:#101a27 }
+.stage { position:relative; isolation:isolate; background:radial-gradient(ellipse at 30% 65%,#102b44,#030710 70%); aspect-ratio:16/9 }
+#map { position:absolute; width:100%; height:100%; inset:0 }
+.sceneLabel { position:absolute; top:5%; left:3.6%; text-shadow:0 1px 5px #000 }
+.sceneLabel small,.sceneLabel span { display:block }
+#chartNote { font-size:14px; color:#c4d2e0; padding-top:3px }
+.plate { position:absolute; right:3.5%; bottom:5%; color:#91a5bd; font:12px var(--mono); letter-spacing:.06em }
+.spec { display:grid; grid-template-columns:1.03fr .96fr 1.15fr; padding:18px 0; border-top:1px solid var(--line) }
+.spec>div { padding-inline:clamp(12px,1.7vw,27px); min-width:0 }
+.spec>div+div { border-left:1px solid var(--line) }
+dt { color:var(--muted) }
+dd { font-weight:600; font-size:clamp(17px,1.55vw,24px); margin-top:4px }
+#clock,#power { font-family:var(--mono); letter-spacing:-.04em }
+.gauge { height:4px; background:#344354; margin-top:5px; border-radius:2px; max-width:110px }
+.gauge i { display:block; height:100%; background:var(--mint); border-radius:2px }
+.controls { display:flex; flex-direction:column; min-width:0; gap:0 }
+.meter,.rateTitle,footer,#paths div { justify-content:space-between }
+.meter span { gap:6px }
+.meter i { width:32px; height:4px; background:#35414f }
+.meter .lit { background:var(--gold) }
+#status { line-height:1.48; margin:0 0 18px; text-wrap:pretty; color:#d5dfe9; font-size:clamp(16px,1.3vw,19px) }
+#paths { border-block:1px solid var(--line); padding-block:5px; margin-bottom:13px }
+#paths div { padding:5px 0; font-size:15px }
+#paths b { color:var(--red) }
+#paths b.clear { color:var(--mint) }
+#rates { margin:8px 0 18px }
+.rateTitle { margin-bottom:8px; align-items:baseline }
+.rateTitle small { color:#b5c3d0 }
+#pace { font:13px var(--mono); color:var(--gold) }
+#speed,.pair,#signals,#routes,.actions { display:grid; gap:9px }
+#speed { grid-template-columns:.73fr 1fr 1.16fr }
+.pair { grid-template-columns:1fr 1fr }
+#speed button,.actions button,#save { background:#151f2c; border-color:#415162 }
+#speed button { font:600 16px var(--mono); padding-inline:5px; white-space:nowrap }
+#speed button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); background:#31261a; box-shadow:inset 0 0 0 .4px var(--gold) }
+.actions { margin-top:0 }
+.actions button { min-height:51px; font-size:16px }
+.actions .primary { background:var(--gold); color:#22170d; border-color:var(--gold); font-size:17px }
+#action,#wait,#routes button { justify-content:space-between; padding-inline:18px }
+#action::after { content:'→'; font-size:24px; font-weight:400 }
+body[data-state=flying] #action::after { content:'Ⅱ'; font-size:18px; font-weight:700 }
+#routes button { padding:16px; text-align:left }
+#routes small { display:block; margin-top:5px; font-size:12px; color:#b8c5d5; letter-spacing:0; text-transform:none }
+#routes b,#wait b { font:600 15px var(--mono); color:var(--gold); flex:none }
+#routes strong { font-size:18px }
+body[data-state=won] :is(#turn,#cargo),body[data-state=landed] #cargo { color:var(--mint) }
+body[data-state=empty] :is(#turn,#power) { color:var(--red) }
+body[data-state=won] #action,body[data-contact=true] #relay { background:var(--mint); border-color:var(--mint) }
+details { border-bottom:1px solid var(--line); color:var(--muted); font-size:15px }
+details:not([open]) .detailsBody { display:none }
+#game[data-stage="2"] .sceneLabel { top:auto; bottom:7% }
+#timing { margin-top:auto; padding-bottom:14px; color:#b5c3d0; font-size:15px }
+#eta { color:#e4edf9; font:600 15px var(--mono) }
+#bar { height:4px; background:#344354 }
+#elapsed { display:block; height:100%; background:var(--gold) }
+#game[data-stage="3"] #eta,body[data-state=choice] #eta { font-family:inherit }
+#record { margin-top:26px; border-top:1px solid var(--line) }
+summary { color:#dce7f0; padding:15px 0 }
+#count { float:right; color:#c7d7e9; font:14px var(--mono); padding:3px 4px }
+.detailsBody { display:grid; grid-template-columns:1fr 1fr; gap:5vw; padding:10px 0 16px }
+.detailsBody p { margin-bottom:15px; max-width:72ch }
+h3 { margin:0 0 6px; color:var(--gold); font-size:16px }
+#events { list-style:none; margin:0; padding:0 }
+#events li { display:grid; grid-template-columns:auto 1fr auto; gap:15px; padding:8px 0; border-bottom:1px solid #293745 }
+#events :is(time,b) { font:500 14px/1.5 var(--mono) }
+#events span { color:var(--ink) }
+#bookmark { display:inline-block; padding:12px 0 }
+#restore { margin:6px 0 }
+footer { align-items:flex-start; color:#9fb0bf; font:12px/1.45 var(--mono); padding:17px 0 25px }
+a { color:#99d9ff; text-underline-offset:3px }
+dialog { width:min(94vw,500px); max-height:88svh; border:1px solid #475b6d; border-radius:14px; color:var(--ink); background:#101a24; padding:12px 22px 24px }
+dialog h2 { font-size:22px; margin:0 }
+#close { border-color:#475b6d; font-size:22px; margin-left:auto }
+dialog a { display:block; padding:12px 0 }
+@media(hover:hover) {
+  button:not(:disabled):hover,.actions button:hover,#speed button:hover { border-color:#fbddaa; filter:brightness(1.09) }
+}
+@media(max-width:1060px) {
+  .wrap { width:94% }
+  #game { grid-template-columns:minmax(0,1fr) 335px; gap:20px }
+  .intro { gap:3vw }
+  .intro p { width:48% }
+  .actions button { padding-inline:10px }
+  .spec>div { padding-inline:12px }
+}
+@media(max-width:840px) {
+  .wrap { max-width:680px }
+  #game,.detailsBody,.intro { display:flex; flex-direction:column; align-items:stretch; gap:18px }
+  .view { width:100% }
+  .intro { padding:17px 0; gap:10px }
+  .intro p { width:auto }
+  .spec { padding:12px 0 }
+  h2 { margin:6px 0 10px }
+  #status { margin-bottom:13px }
+  #rates { margin:4px 0 14px }
+  .actions button { min-height:47px }
+  #record { margin-top:18px }
+  .detailsBody { gap:12px }
+}
+@media(max-width:560px) {
+  .wrap { width:92% }
+  .bar { min-height:54px; gap:4px }
+  .brand { font-size:15px; gap:5px }
+  .brand svg { width:28px }
+  .bar button { padding:4px }
+  #versions span:first-child,#reset span { display:none }
+  h1 { font-size:clamp(27px,7vw,34px) }
+  .intro small { font-size:10px; letter-spacing:.055em }
+  .intro p,#status { font-size:15px }
+  body:not([data-state=ready]) .intro p { display:none }
+  .sceneLabel { top:4% }
+  .plate,.sceneLabel small { font-size:10px }
+  #chartNote { font-size:11px; padding-top:1px }
+  .spec>div { padding-inline:8px }
+  .spec dt { font-size:10px; letter-spacing:.025em }
+  .spec dd { font-size:15px }
+  .gauge { margin-top:3px }
+  #speed button { font-size:14px }
+  .rateTitle small { font-size:11px }
+  #pace { font-size:12px }
+  #paths div { font-size:14px }
+  #timing,#eta { font-size:13px }
+  #timing { padding-bottom:8px }
+  #game[data-stage="1"] #chartNote { display:none }
+  #game[data-stage="2"] .sceneLabel { bottom:5% }
+  #game[data-stage="2"] #chartNote { max-width:110px }
+  #game[data-stage="3"] .sceneLabel { max-width:34% }
+  #game[data-stage="3"] #chartNote { line-height:1.15 }
+  #routes button { padding:12px }
+  #routes b,#wait b { font-size:13px }
+  .actions button,.actions .primary { font-size:15px }
+  #events li { gap:9px; font-size:14px }
+  #events :is(time,b) { font-size:12px }
+  footer { flex-direction:column; gap:5px; font-size:11px }
+}
+@media(max-width:355px) {
+  .brand { font-size:14px; gap:4px }
+  .brand svg { width:24px }
+  .bar { gap:0 }
+  button { padding-inline:6px }
+  .spec dd { font-size:13px }
+  .spec dt { font-size:9px }
+  #paths div { font-size:13px }
+  #routes strong { font-size:16px }
+  #routes small { font-size:11px }
+  #routes b { font-size:12px }
+}
+@media(forced-colors:active) { button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-4px } }
+
+</style>
+</head>
+<body data-state="ready">
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><svg viewBox="0 0 46 38" aria-hidden="true"><circle cx="23" cy="19" r="15" fill="#eef2f5"/><path d="M12 9a15 15 0 0 0 22 20A30 30 0 0 1 12 9" fill="#8f9da9"/><ellipse cx="23" cy="19" rx="23" ry="6" fill="none" stroke="#ffc263" stroke-width="2.2" transform="rotate(-27 23 19)"/></svg>Moon Commons</strong>
+    <button id="versions" aria-haspopup="dialog"><span data-t="trial"></span> 05 <span aria-hidden="true">⌄</span></button>
+    <button id="language">DE</button>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg><span data-t="restart"></span></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><small data-t="kicker"></small><h1 data-t="title"></h1></div>
+    <p data-t="mission"></p>
+  </div>
+  <p id="padHint" hidden data-t="pad"></p>
+  <section id="game" aria-labelledby="turn">
+    <div class="view">
+      <div class="stage">
+        <canvas id="map" width="1600" height="900" aria-hidden="true"></canvas>
+        <div class="sceneLabel"><small id="chart"></small><span id="chartNote"></span></div>
+        <span class="plate" aria-hidden="true">H-05.1</span>
+      </div>
+      <dl class="spec">
+        <div><dt data-t="time"></dt><dd id="clock">00:00:00</dd></div>
+        <div><dt data-t="energy"></dt><dd id="power">100 Wh</dd><div class="gauge"><i id="cell"></i></div></div>
+        <div><dt data-t="parcel"></dt><dd id="cargo"></dd></div>
+      </dl>
+    </div>
+    <div class="controls">
+      <div class="meter"><small id="step"></small><span aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <h2 id="turn" tabindex="-1"></h2>
+      <div id="paths" hidden>
+        <div><span data-t="leg1"></span><b id="up"></b></div>
+        <div><span data-t="leg2"></span><b id="down"></b></div>
+      </div>
+      <p role="status" id="status" aria-atomic="true"></p>
+      <div id="rates">
+        <div class="rateTitle"><small data-t="playback"></small><span id="pace"></span></div>
+        <div role="group" id="speed">
+          <button id="real">1×</button><button id="hour">3 600×</button><button id="rapid">14 400×</button>
+        </div>
+      </div>
+      <div id="timing">
+        <div class="rateTitle"><span id="nextStop"></span><b id="eta"></b></div>
+        <div id="bar"><i id="elapsed"></i></div>
+      </div>
+      <div class="actions">
+        <button id="action" class="primary" aria-describedby="status"></button>
+        <button id="jump" data-t="jump" hidden></button>
+        <div id="routes" hidden>
+          <button id="fast"><span><strong data-t="fast"></strong><small data-t="boost"></small></span><b>60 h · 18 Wh</b></button>
+          <button id="coast"><span><strong data-t="coast"></strong><small data-t="drift"></small></span><b>72 h · 28 Wh</b></button>
+        </div>
+        <div id="signals" hidden>
+          <button id="wait"><span data-t="wait"></span><b id="cost"></b></button>
+          <div class="pair"><button id="direct" data-t="direct"></button><button id="relay" class="primary" data-t="relay"></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <details id="record">
+    <summary><span data-t="journal"></span><span id="count"></span></summary>
+    <div class="detailsBody">
+      <div>
+        <h3 data-t="logTitle"></h3>
+        <ol id="events"></ol>
+        <p id="noEvents" data-t="noEvents"></p>
+      </div>
+      <div>
+        <h3 data-t="saveTitle"></h3>
+        <p data-t="saveHelp"></p>
+        <button id="save" data-t="save"></button>
+        <a id="bookmark" target="_blank" rel="noopener" hidden></a>
+        <p id="restore" role="status"></p>
+      </div>
+    </div>
+  </details>
+  <details id="notes">
+    <summary data-t="about"></summary>
+    <div class="detailsBody">
+      <div>
+        <h3 data-t="timeline"></h3><p data-t="how"></p>
+        <h3 data-t="energyTitle"></h3><p data-t="rules"></p>
+      </div>
+      <div>
+        <h3 data-t="geometry"></h3><p data-t="sightline"></p>
+        <h3 data-t="limits"></h3><p data-t="illustration"></p>
+        <a href="https://github.com/uwarring82/moon-commons/blob/main/docs/flight.md" target="_blank" rel="noopener" data-t="design"></a>
+      </div>
+    </div>
+  </details>
+  <footer><span data-t="credit"></span><span data-t="privacy"></span></footer>
+  <noscript>Enable JavaScript to play. Zum Spielen JavaScript aktivieren.</noscript>
+</main>
+<dialog id="log" aria-labelledby="versionsTitle">
+  <div class="bar"><h2 data-t="versions" id="versionsTitle"></h2><button id="close">×</button></div>
+  <a href="https://uwarring82.github.io/moon-commons/fourth-signal/" target="_blank" rel="noopener">04 · The next shift ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/third-signal/" target="_blank" rel="noopener">03 · Fold for flight ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/second-signal/" target="_blank" rel="noopener">02 · Over the ridge ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/first-signal/" target="_blank" rel="noopener">01 · First Signal ↗</a>
+</dialog>
+<script>
+// Trial 05. Fixed rehearsal H-05.1. Mission time is integer milliseconds.
+// This is an illustrated itinerary with a game battery, not a flight solution.
+(() => {
+  'use strict';
+  const version = 'H-05.1';
+  const hour = 3600000, decision = 48*hour, sendWh = 16;
+  const station = Object.freeze([Math.SQRT1_2, Math.SQRT1_2]);
+  const earth = Object.freeze([-220, 0]);
+
+  // [mission hour, x, y] in a Moon-centred plane, in lunar radii.
+  // +x points away from Earth, +y is up. Both branches share the outbound leg.
+  const path = points => Object.freeze(points.map(Object.freeze));
+  const outbound = path([
+    [0,-216,0], [6,-201,15], [12,-184,26], [18,-163,33], [24,-140,36],
+    [30,-115,35], [36,-89,32], [42,-62,27], [48,-36,20]
+  ]);
+  const fast = path([...outbound, [51,-23,15], [54,-11,9], [56,-5,5],
+    [58,-1,2.7], [59,1.3,1.7], [60,...station]]);
+  const coast = path([...outbound, [53,-26,18], [58,-16,15], [63,-7,11],
+    [67,-1,7], [70,1.6,4], [71,1.3,2], [72,...station]]);
+
+  function track(route = null) {
+    if (route === null) return outbound;
+    if (route === 'fast') return fast;
+    if (route === 'coast') return coast;
+    throw new RangeError('Unknown approach');
+  }
+
+  function position({route, ms}) {
+    const points = track(route);
+    const i = points.findIndex(([h]) => h*hour > ms);
+    if (i < 0) return Object.freeze(points.at(-1).slice(1));
+    const [h0,x0,y0] = points[i-1], [h1,x1,y1] = points[i];
+    const f = (ms-h0*hour) / ((h1-h0)*hour);
+    return Object.freeze([x0+(x1-x0)*f, y0+(y1-y0)*f]);
+  }
+
+  function geometry({ms}) {
+    const angle = (ms % (5*hour)) / 50000; // 5 h per revolution, 50 s per degree
+    const a = angle*Math.PI/180;
+    const relay = Object.freeze([2*Math.cos(a), 2*Math.sin(a)]);
+    // A ray leaving the surface must point strictly above the local horizon.
+    // The dot product at the station equals 1 for a grazing line of sight.
+    const above = p => station[0]*p[0]+station[1]*p[1] > 1+1e-12;
+
+    // The other leg has two exterior endpoints. Find the point on the
+    // finite relay–Earth segment closest to the centre of the unit Moon.
+    const [x,y] = relay, dx = earth[0]-x, dy = earth[1]-y;
+    const t = Math.max(0, Math.min(1, -(x*dx+y*dy)/(dx*dx+dy*dy)));
+    const downlink = Math.hypot(x+t*dx, y+t*dy) > 1+1e-12;
+    return Object.freeze({station, relay, earth, angle, uplink:above(relay), downlink, direct:above(earth)});
+  }
+
+  function start() {
+    return Object.freeze({phase:'ready', ms:0, route:null, wh:100, events:Object.freeze([]), deliveries:0});
+  }
+
+  function record(state, id, changes = {}) {
+    const next = {...state, ...changes};
+    const event = Object.freeze({id, ms:next.ms, wh:next.wh});
+    next.events = Object.freeze([...state.events, event]);
+    return Object.freeze(next);
+  }
+
+  // Set energy from mission time instead of accumulating frame-by-frame
+  // consumption. Cruise draws 1 W. Only the fast approach spends 22 Wh extra.
+  function fly(state, elapsed) {
+    const stop = state.route ? track(state.route).at(-1)[0]*hour : decision;
+    const ms = state.ms + Math.min(elapsed, stop-state.ms);
+    if (state.ms < 24*hour && ms >= 24*hour) {
+      state = record(state, 'cruise', {ms:24*hour, wh:76});
+    }
+    const wh = 100 - ms/hour - (state.route === 'fast' ? 22 : 0);
+    if (ms < stop) return Object.freeze({...state, ms, wh});
+    if (stop === decision) return record(state, 'choice', {ms, wh, phase:'choice'});
+    return record(state, 'landed', {ms, wh, phase:'landed', deliveries:1});
+  }
+
+  function advance(state, realMs, rate) {
+    if (!Number.isSafeInteger(realMs) || realMs < 0 || ![1,3600,14400].includes(rate)) {
+      throw new RangeError('Expected nonnegative whole milliseconds and a supported rate');
+    }
+    if (state.phase !== 'flying' || !realMs) return state;
+    return fly(state, realMs*rate);
+  }
+
+  function skip(state) {
+    return ['flying','paused'].includes(state.phase) ? fly(state, Infinity) : state;
+  }
+
+  function act(state, action) {
+    if (action === 'launch' && state.phase === 'ready') {
+      return record(state, 'launch', {phase:'flying'});
+    }
+    if (action === 'pause' && state.phase === 'flying') return Object.freeze({...state, phase:'paused'});
+    if (action === 'resume' && state.phase === 'paused') return Object.freeze({...state, phase:'flying'});
+    if (state.phase === 'choice' && (action === 'fast' || action === 'coast')) {
+      const wh = state.wh - (action === 'fast' ? 22 : 0);
+      return record(state, action, {phase:'flying', route:action, wh});
+    }
+    if (state.phase !== 'landed') return state;
+    if (action === 'wait') {
+      const next = record(state, 'wait', {ms:state.ms+hour/2, wh:state.wh-1.5});
+      return next.wh < sendWh ? record(next, 'empty', {phase:'empty'}) : next;
+    }
+    if (action === 'direct' || action === 'relay') {
+      const g = geometry(state);
+      const clear = action === 'direct' ? g.direct : g.uplink && g.downlink;
+      if (clear && state.wh >= sendWh) {
+        return record(state, 'sent', {phase:'won', wh:state.wh-sendWh});
+      }
+    }
+    return state;
+  }
+
+  globalThis.Flight = Object.freeze({version, start, act, advance, skip, track, position, geometry});
+  if (typeof module !== 'undefined') module.exports = globalThis.Flight;
+})();
+
+</script>
+<script>
+// A bookmark carries replay instructions only. Flight derives the energy,
+// events, delivery and outcome. Opening a bookmark never starts the clock.
+(() => {
+  'use strict';
+  const {version, start, act, advance} = globalThis.Flight;
+
+  function encode(state, rate) {
+    const phase = state.phase === 'flying' ? 'paused' : state.phase;
+    return [version, state.route ?? 'out', state.ms, phase, rate].join('~');
+  }
+
+  function decode(code) {
+    if (typeof code !== 'string' || code.length > 64) return null;
+    const match = /^([\w.-]+)~(out|fast|coast)~(\d{1,9})~(ready|paused|choice|landed|empty|won)~(1|3600|14400)$/.exec(code);
+    if (!match || match[1] !== version) return null;
+    const [, , route, time, phase, speed] = match;
+    const ms = Number(time), rate = Number(speed);
+    let state = start();
+    if (phase !== 'ready') state = advance(act(state, 'launch'), ms, 1);
+    if (state.phase === 'choice' && route !== 'out') {
+      state = advance(act(state, route), ms - state.ms, 1);
+    }
+    // A wait spends energy, so even a far-future timestamp stops at depletion.
+    while (state.phase === 'landed' && state.ms < ms) state = act(state, 'wait');
+    if (phase === 'won') state = act(state, 'relay');
+    state = act(state, 'pause');
+    // Reject non-canonical and unreachable checkpoints, including a false win.
+    return encode(state, rate) === code ? {state, rate} : null;
+  }
+
+  globalThis.Checkpoint = Object.freeze({encode, decode});
+  if (typeof module !== 'undefined') module.exports = globalThis.Checkpoint;
+})();
+
+</script>
+<script>
+globalThis.Phrases = {
+  en: {
+    title:'Far side delivery', kicker:'Cargo flight · Simulation', trial:'Trial', restart:'Restart', language:'Deutsch', close:'Close',
+    mission:'A rover needs a new hinge. Fly it to the far side of the Moon, then get a delivery signal back to Earth before the battery runs low.',
+    pad:'D-pad moves focus · Bottom button selects · Right stick scrolls · Right button closes the trial list',
+    time:'Flight clock', energy:'Battery', parcel:'Hinge H-05', packed:'Packed', outbound:'In flight', delivered:'Delivered',
+    step:'Stage', of:'of', ready:'Ready to depart', flying:'Bound for the Moon', final:'On approach', paused:'Flight paused',
+    choice:'Choose an approach', landed:'Send the receipt', won:'Earth received it!', empty:'Too little power',
+    brief:'Your first decision comes at 48 hours. Pick a speed or jump ahead after launch. The flight stops for your choice.',
+    flyingHelp:'Next stop at 48 h. The cargo draws 1 W. Changing the playback speed leaves the flight plan and battery use unchanged.',
+    flyingFast:'The fast approach used 22 Wh extra. The hinge will reach the depot at 60 h.',
+    flyingCoast:'Coasting saves the extra burn. The hinge will reach the depot at 72 h.',
+    pauseHelp:'The clock and battery are on hold. Resume at any speed or jump to the next stop.',
+    compare:'Both routes deliver the hinge. Compare arrival time and remaining energy. You need 16 Wh to send the receipt, plus power while waiting for the relay.',
+    seek:'Hinge delivered. The relay must see both the depot and Earth. Wait for a clear path and keep 16 Wh for the signal.',
+    contact:'Both links are clear. Send via the relay for 16 Wh. Waiting longer will cost more energy.',
+    last:'Both links are clear. This is your last chance to send via the relay for 16 Wh.',
+    directFail:'The Moon blocks the direct path. Try the relay. The failed check spent no energy.',
+    firstFail:'The depot cannot see the relay yet. Wait for it to come above the horizon. Keep 16 Wh for the signal.',
+    secondFail:'The Moon blocks the relay’s path to Earth. Try a later position. Keep 16 Wh for the signal.',
+    complete:'One hinge delivered and one receipt sent through the relay. Compare the flight log with a run at another speed.',
+    depleted:'The hinge arrived. Waiting left less than 16 Wh for the receipt. Try again and send as soon as both paths are clear.',
+    untilChoice:'Playback to decision', untilLanding:'Playback to landing', when:'Arrival time', reserve:'Battery at landing',
+    required:'Energy to transmit', received:'Receipt sent at',
+    leg1:'Depot → relay', leg2:'Relay → Earth', clear:'Clear', blocked:'Blocked',
+    playback:'Playback speed', real:'Real time', hour:'1 s = 1 h', rapid:'1 s = 4 h',
+    launch:'Launch cargo', pause:'Pause flight', resume:'Resume flight', jump:'Jump to next stop', again:'Fly again',
+    fast:'Fast approach', coast:'Coast', boost:'22 Wh extra', drift:'No extra burn', wait:'Wait 30 min', direct:'Send direct', relay:'Use relay',
+    transfer:'Earth to Moon', approach:'Lunar approach', schematic:'Schematic flight path', view:'Relay orbit', straight:'Direct path',
+    next:'○ +30 min', hidden:'Moon blocks signal', signals:'Line of sight',
+    earth:'Earth', moon:'Moon', satellite:'Relay', depot:'Depot',
+    journal:'Flight log and checkpoints', logTitle:'Mission events', noEvents:'Launch to begin the log.',
+    saveTitle:'Return to this point', save:'Make checkpoint link', open:'Open checkpoint', saved:'Link ready. Right-click or press and hold to copy it.',
+    saveHelp:'Making a link pauses an active flight. Open it in a new tab to resume from that moment. The link needs this version of the game at the same address. A downloaded copy must stay in the same place.',
+    invalid:'This checkpoint could not be replayed. A new flight is ready.',
+    about:'How to play and what the model assumes', timeline:'Time belongs to your flight',
+    how:'Use touch or Tab and Enter. One second at 14 400× plays four flight hours. Your flight pauses when you hide this tab. The log shows mission hours, minutes and seconds. Use a checkpoint to return later. Time away never advances the rehearsal.',
+    energyTitle:'Energy budget', rules:'Start with 100 Wh. The flight uses 1 Wh per hour plus 22 Wh for the fast approach. On the surface the clock moves only when you wait. Each half hour costs 1.5 Wh. One successful transmission costs 16 Wh. A blocked attempt only checks the path.',
+    geometry:'Can Earth hear you?', sightline:'The depot is on the far side. In this flat diagram the Moon is a disk. Its edge blocks a grazing path. The relay circles at twice the lunar radius every five hours. The ring marks the next half-hour position. Clear links are solid. Blocked links are dashed. Earth is far off the left edge.',
+    limits:'What is simulated?', illustration:'The cargo, times, paths, energy costs and relay are invented for play. The flight drawings enlarge the planets. Only the radio panel uses equal scales. It tests geometry alone. The model omits signal strength, terrain and real orbital dynamics.',
+    design:'Read the flight proposal online ↗', credit:'Practice flight H-05.1 · Illustrative route', privacy:'No accounts, uploads or automatic saves',
+    versions:'Play earlier trials online',
+    events:{launch:'Departed Earth orbit',cruise:'Cruise check',choice:'Approach decision',fast:'Fast approach',coast:'Coasting',landed:'Hinge delivered',wait:'Waited 30 min',sent:'Receipt sent',empty:'Below signal budget'}
+  },
+  de: {
+    title:'Fracht zur Rückseite', kicker:'Frachtflug · Simulation', trial:'Versuch', restart:'Neustart', language:'English', close:'Schließen',
+    mission:'Ein Rover braucht ein neues Gelenk. Bring es zur Mondrückseite und bestätige die Lieferung auf der Erde, bevor der Akku zu schwach wird.',
+    pad:'Steuerkreuz zur Auswahl · Untere Taste bestätigt · Rechter Stick scrollt · Rechte Taste schließt die Liste',
+    time:'Flugzeit', energy:'Akku', parcel:'Gelenk H-05', packed:'Verpackt', outbound:'Unterwegs', delivered:'Geliefert',
+    step:'Etappe', of:'von', ready:'Bereit zum Abflug', flying:'Auf dem Weg zum Mond', final:'Im Anflug', paused:'Flug pausiert',
+    choice:'Wähle den Anflug', landed:'Lieferung bestätigen', won:'Die Erde hat Empfang!', empty:'Zu wenig Energie',
+    brief:'Nach 48 Stunden steht die erste Entscheidung an. Wähle das Tempo oder springe nach dem Start vor. Der Flug hält an, wenn du gefragt bist.',
+    flyingHelp:'Nächster Halt nach 48 h. Die Fracht benötigt 1 W. Das Tempo der Wiedergabe ändert weder Flugplan noch Energieverbrauch.',
+    flyingFast:'Der schnelle Anflug kostet zusätzlich 22 Wh. Das Gelenk erreicht das Depot nach 60 h.',
+    flyingCoast:'Beim langsamen Anflug entfällt das zusätzliche Manöver. Das Gelenk erreicht das Depot nach 72 h.',
+    pauseHelp:'Die Uhr steht und der Akku behält seine Ladung. Fliege in deinem Tempo weiter oder springe zum nächsten Halt.',
+    compare:'Beide Wege führen zum Depot. Vergleiche Ankunftszeit und Restenergie. Du brauchst 16 Wh für die Bestätigung und Strom für die Wartezeit.',
+    seek:'Gelenk geliefert. Das Relais muss Depot und Erde sehen. Warte auf freie Sicht und halte 16 Wh für das Signal zurück.',
+    contact:'Beide Wege sind frei. Sende über das Relais für 16 Wh. Weiteres Warten kostet Energie.',
+    last:'Beide Wege sind frei. Jetzt hast du die letzte Chance, für 16 Wh über das Relais zu senden.',
+    directFail:'Der Mond versperrt die direkte Sicht zur Erde. Versuche es über das Relais. Die Prüfung hat keine Energie verbraucht.',
+    firstFail:'Vom Depot aus ist das Relais noch nicht zu sehen. Warte, bis es über dem Horizont steht. Du brauchst noch 16 Wh zum Senden.',
+    secondFail:'Der Mond liegt zwischen Relais und Erde. Warte auf eine bessere Position. Du brauchst noch 16 Wh zum Senden.',
+    complete:'Ein Gelenk geliefert und die Bestätigung über das Relais gesendet. Vergleiche das Protokoll mit einem Flug bei anderem Tempo.',
+    depleted:'Das Gelenk ist da. Nach dem Warten fehlen dir die nötigen 16 Wh. Versuche es erneut und sende, sobald beide Wege frei sind.',
+    untilChoice:'Spielzeit bis zur Wahl', untilLanding:'Spielzeit bis zur Landung', when:'Ankunftszeit', reserve:'Akku bei Landung',
+    required:'Energie zum Senden', received:'Bestätigung gesendet um',
+    leg1:'Depot → Relais', leg2:'Relais → Erde', clear:'Frei', blocked:'Blockiert',
+    playback:'Flugtempo', real:'Echtzeit', hour:'1 s = 1 h', rapid:'1 s = 4 h',
+    launch:'Fracht starten', pause:'Flug pausieren', resume:'Weiterfliegen', jump:'Zum nächsten Halt', again:'Erneut fliegen',
+    fast:'Schneller Anflug', coast:'Langsamer Anflug', boost:'22 Wh zusätzlich', drift:'Ohne Zusatzmanöver', wait:'30 min warten', direct:'Direkt senden', relay:'Über Relais',
+    transfer:'Erde zum Mond', approach:'Mondanflug', schematic:'Schematische Flugbahn', view:'Relaisbahn', straight:'Direkter Weg',
+    next:'○ +30 min', hidden:'Mond verdeckt die Erde', signals:'Sichtlinie',
+    earth:'Erde', moon:'Mond', satellite:'Relais', depot:'Depot',
+    journal:'Flugprotokoll und Lesezeichen', logTitle:'Flugereignisse', noEvents:'Das Protokoll beginnt beim Start.',
+    saveTitle:'Hier weiterspielen', save:'Link erstellen', open:'Lesezeichen öffnen', saved:'Link erstellt. Zum Kopieren rechtsklicken oder lange drücken.',
+    saveHelp:'Ein Link hält einen laufenden Flug an. Öffne ihn in einem neuen Tab, um an dieser Stelle fortzufahren. Er benötigt diese Spielversion unter derselben Adresse. Eine heruntergeladene Datei muss am selben Ort bleiben.',
+    invalid:'Dieses Lesezeichen ist ungültig. Ein neuer Flug steht bereit.',
+    about:'Spielregeln und Annahmen des Modells', timeline:'Deine Flugzeit',
+    how:'Tippe auf die Tasten oder nutze Tab und Eingabe. Bei 14 400× vergehen in einer Sekunde vier Flugstunden. Wenn du den Tab verlässt, pausiert der Flug. Das Protokoll zeigt Stunden, Minuten und Sekunden. Mit einem Lesezeichen kannst du später weitermachen. Während deiner Abwesenheit steht die Uhr.',
+    energyTitle:'Energiebilanz', rules:'Du startest mit 100 Wh. Der Flug kostet 1 Wh je Stunde, der schnelle Anflug zusätzlich 22 Wh. Am Boden vergeht die Zeit nur beim Warten. Jede halbe Stunde kostet 1,5 Wh. Eine erfolgreiche Übertragung kostet 16 Wh. Bei einer Blockade wird nur die Sicht geprüft.',
+    geometry:'Kann die Erde dich hören?', sightline:'Das Depot liegt auf der Rückseite. In dieser Ebene ist der Mond eine Scheibe. Auch eine Berührung am Rand blockiert das Signal. Das Relais kreist in fünf Stunden im Abstand von zwei Mondradien um den Mittelpunkt. Der Ring zeigt die Position in 30 Minuten. Freie Wege sind durchgezogen, blockierte gestrichelt. Die Erde liegt weit links außerhalb des Bildes.',
+    limits:'Was ist simuliert?', illustration:'Fracht, Zeiten, Flugbahnen, Energiebedarf und Relais sind für das Spiel erfunden. Die Flugskizzen vergrößern Erde und Mond. Nur die Funkansicht hat gleiche Achsenmaßstäbe. Sie prüft allein die Geometrie. Signalstärke, Gelände und reale Bahndynamik bleiben unberücksichtigt.',
+    design:'Flugkonzept online lesen ↗', credit:'Übungsflug H-05.1 · Schematische Route', privacy:'Ohne Konto, Upload oder automatisches Speichern',
+    versions:'Frühere Versuche online spielen',
+    events:{launch:'Erdorbit verlassen',cruise:'Systemcheck',choice:'Wahl des Anflugs',fast:'Schneller Anflug',coast:'Langsamer Anflug',landed:'Gelenk geliefert',wait:'30 min gewartet',sent:'Bestätigung gesendet',empty:'Zu wenig Funkenergie'}
+  }
+};
+
+</script>
+<script>
+// Fixed illustrative lighting and invented surface detail. Neither disk supplies
+// coordinates to the flight or visibility model. Bake each texture only once.
+(() => {
+  'use strict';
+  const size = 448;
+  const mix = (a,b,t) => a+(b-a)*t;
+  const unit = x => Math.max(0, Math.min(1,x));
+  const smooth = t => t*t*(3-2*t);
+  function seed(n) {
+    return () => (n = (Math.imul(n,1664525)+1013904223) >>> 0) / 4294967296;
+  }
+  const lattice = Float32Array.from({length:65536},seed(2081));
+  function noise(x,y) {
+    const i=Math.floor(x), j=Math.floor(y), p=i+256*j;
+    const u=smooth(x-i), v=smooth(y-j);
+    return mix(mix(lattice[p&65535],lattice[(p+1)&65535],u),
+      mix(lattice[(p+256)&65535],lattice[(p+257)&65535],u),v)-.5;
+  }
+  function clouds(x,y) {
+    // Stretch along latitude, twist around pressure centres, break into wisps.
+    const ax=x-(y<0?-.64:.94), ay=y-(y<0?-.61:.55);
+    const spin=(y<0?3.5:-4)*Math.exp(-9*(ax*ax+ay*ay));
+    const a=2.8*(x-ax+ax*Math.cos(spin)-ay*Math.sin(spin));
+    const b=6.2*(y-ay+ay*Math.cos(spin)+ax*Math.sin(spin));
+    const u=a+.55*noise(4*a,b)+.16*noise(9*a,3*b);
+    const v=b+.73*noise(2*a,b)+.19*noise(9*a,4*b);
+    const vapor=noise(u,v)+.58*noise(2*u,2*v)+.45*noise(6*u,5*v)+
+      .31*noise(14*u,13*v)+.23*noise(40*u,24*v);
+    return smooth(unit(1.63*vapor+.15+.33*noise(295*x,315*y)));
+  }
+  function earth(p,i,x,y,z,light) {
+    const lon=Math.atan2(.95*x-.31*y,z), lat=Math.asin(.31*x+.95*y);
+    const coast=noise(2*lon,2*lat+31)+.44*noise(5*lon,6*lat)+.2*noise(lon*14,lat*16)
+      +.12*noise(lon*43,lat*39)+.055*noise(lon*103,lat*89);
+    const land=smooth(unit(28*(coast-.14)));
+    const sand=unit(4*noise(3*lon,4*lat+17)+.52);
+    const shelf=unit(1-10*Math.abs(coast-.12));
+    const glint=95*Math.exp(-32*((x+.406)**2+(y+.17)**2));
+    const water=glint*(1-land);
+    const cloud=Math.max(clouds(lon,lat),unit((Math.abs(lat)-1.21)*6));
+    const sun=Math.sqrt(unit(light)), haze=(1-z)**2;
+    const rim=(sun+.08)*(haze+.5*haze**4);
+    const r=mix(9+water,53+143*sand,land);
+    const g=mix(62+water+52*shelf,88+64*sand,land);
+    const b=mix(132+water+37*shelf,63+29*sand,land);
+    p[i]=3+sun*mix(r,255,cloud)+112*rim;
+    p[i+1]=10+sun*mix(g,254,cloud)+168*rim;
+    p[i+2]=24+sun*mix(b,255,cloud)+223*rim;
+  }
+
+  // Project each impact bowl onto the sphere, compressing it towards the limb.
+  function impacts() {
+    const heights=new Float32Array(size*size), rng=seed(1969);
+    for(let n=0;n<2800;n++) {
+      const x=2*rng()-1,y=2*rng()-1,z=Math.sqrt(1-x*x-y*y);
+      if (!(z>.12)) continue;
+      const r=1+30/(1+n/22)*rng()+1.25*rng();
+      const cx=(x+1)*size/2, cy=(y+1)*size/2, bound=1.6*r;
+      for(let j=Math.max(0,Math.floor(cy-bound));j<Math.min(size,cy+bound);j++) {
+        for(let i=Math.max(0,Math.floor(cx-bound));i<Math.min(size,cx+bound);i++) {
+          const u=(i-cx)/r, v=(j-cy)/r, w=(x*u+y*v)/z;
+          const d=Math.sqrt(u*u+v*v+w*w);
+          if(d<1.6) heights[j*size+i]+=r*(.33*Math.exp(-28*(d-1)**2)-unit(1.1-d*d));
+        }
+      }
+    }
+    return heights;
+  }
+
+  function moon(p,i,x,y,z,light,bowls) {
+    const u=Math.atan2(x,z), v=Math.asin(y);
+    const basin=noise(3.1*u+1,3.1*v+3)+.36*noise(6*u,6*v)+.19*noise(17*u,17*v);
+    const high=smooth(unit(basin*6+1.24));
+    const stone=104+84*high+26*noise(12*u,13*v)+41*noise(37*u,38*v)+53*noise(129*u,131*v);
+    const k=i/4;
+    const slope=(bowls[k+1]-bowls[k-1])*.34+(bowls[k+size]-bowls[k-size])*.16;
+    const relief=(slope||0)+(.1+.24*high)*noise(216*u,214*v);
+    const sun=unit(light+.68*relief*unit(8*light+1));
+    const brightness=stone*(.13+.98*Math.sqrt(sun));
+    p[i]=brightness;
+    p[i+1]=brightness+3;
+    p[i+2]=brightness+11-12*sun;
+  }
+
+  function planet(paint) {
+    let disk;
+    return (ctx,x,y,r) => {
+      if (!disk) {
+        disk=document.createElement('canvas');
+        disk.width=disk.height=size;
+        const c=disk.getContext('2d');
+        const image=c.createImageData(size,size);
+        const bowls=paint===moon ? impacts() : null;
+        for(let row=0; row<size; row++) for(let col=0; col<size; col++) {
+          const a=(2*col+1)/size-1, b=(2*row+1)/size-1;
+          const z=Math.sqrt(1-a*a-b*b);
+          if (!(z>=0)) continue;
+          const i=4*(row*size+col);
+          paint(image.data,i,a,b,z,-.738*a-.327*b+.59*z,bowls);
+          image.data[i+3]=255*unit(z*z*size*.32);
+        }
+        c.putImageData(image,0,0);
+      }
+      ctx.save();
+      ctx.imageSmoothingEnabled=true;
+      ctx.imageSmoothingQuality='high';
+      if (paint===earth) {
+        const glow=ctx.createRadialGradient(x,y,r*.99,x,y,r*1.17);
+        glow.addColorStop(0,'#3fbcff82');
+        glow.addColorStop(.23,'#237cff38');
+        glow.addColorStop(1,'#237cff00');
+        ctx.fillStyle=glow;
+        ctx.fillRect(x-1.17*r,y-1.17*r,r*2.34,r*2.34);
+      }
+      ctx.drawImage(disk,x-r,y-r,2*r,2*r);
+      ctx.restore();
+    };
+  }
+  globalThis.Planets=Object.freeze({earth:planet(earth), moon:planet(moon)});
+})();
+
+</script>
+<script>
+// The first two panels are schematic transfers. The radio view alone uses
+// the same scale along both axes, with Earth well outside the frame.
+(() => {
+  'use strict';
+  const canvas = document.getElementById('map');
+  const c = canvas.getContext('2d');
+  if (!c) {
+    document.querySelector('.stage').hidden = true;
+    globalThis.Chart05 = {draw() {}};
+    return;
+  }
+  const tau = 2*Math.PI, warm = '#ffc66b', cool = '#9bceff', mint = '#80f1cc', coral = '#ff927f';
+  const small = () => canvas.clientWidth < 500;
+  const ink = '#060e18';
+  const line = (points,color,width=2,dash=[]) => {
+    c.beginPath();
+    for (const [x,y] of points) c.lineTo(x,y);
+    c.setLineDash(dash); c.strokeStyle=color; c.lineWidth=width; c.stroke(); c.setLineDash([]);
+  };
+  function circle(x,y,r,fill,stroke,width=2) {
+    c.beginPath(); c.arc(x,y,r,0,tau);
+    if (fill) { c.fillStyle=fill; c.fill(); }
+    if (stroke) { c.strokeStyle=stroke; c.lineWidth=width; c.stroke(); }
+  }
+  function text(label,x,y,color='#deeaff',align='center') {
+    c.save();
+    c.font='600 '+(small()?31:21)+'px system-ui, sans-serif';
+    c.textAlign=align; c.textBaseline='middle';
+    c.strokeStyle=ink; c.lineWidth=6;
+    c.strokeText(label,x,y); c.fillStyle=color; c.fillText(label,x,y);
+    c.restore();
+  }
+
+  // Draw the same star field on every frame.
+  const background = document.createElement('canvas');
+  background.width=canvas.width; background.height=canvas.height;
+  const sky = background.getContext('2d');
+  const gradient=sky.createRadialGradient(320,530,0,320,530,1070);
+  gradient.addColorStop(0,'#142d4b'); gradient.addColorStop(.63,'#071424'); gradient.addColorStop(1,'#040914');
+  sky.fillStyle=gradient; sky.fillRect(0,0,background.width,background.height);
+  let seed=5;
+  const random=() => (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+  for (let i=0;i<1900;i++) {
+    const r=.4+random()**6*1.7;
+    sky.fillStyle='rgba(215,232,255,'+(.18+random()*.72)+')';
+    sky.beginPath(); sky.arc(random()*1600,random()*900,r,0,tau); sky.fill();
+  }
+  for (let x=40;x<960;x+=80) for (let y=30;y<540;y+=80) {
+    sky.fillStyle='#aac6ec38';
+    sky.fillRect(x*5/3-4,y*5/3,9,1);
+    sky.fillRect(x*5/3,y*5/3-4,1,9);
+  }
+  function vehicle(x,y,angle,scale=1,satellite=false) {
+    c.save(); c.translate(x,y); c.rotate(angle); c.scale(scale,scale);
+    const box=(x,y,w,h,fill) => { c.fillStyle=fill; c.fillRect(x,y,w,h); };
+    c.shadowColor='#01060f'; c.shadowBlur=10;
+    box(-4,-48,8,96,'#8399ad');
+    c.shadowBlur=0;
+    for (const y of [-69,23]) {
+      box(-18,y,36,46,'#bacde2');
+      box(-16,y+2,32,42,'#244f9b');
+      for (let j=0;j<5;j++) box(-16,y+2+10*j,32,1,'#84addb');
+      for (let j=0;j<3;j++) box(-15+14*j,y+2,1,42,'#93b7e9');
+      box(-18,y,36,3,'#ecf5ff');
+    }
+    const foil=c.createLinearGradient(0,-20,0,20);
+    for(const [stop,color] of [[0,'#ffecb3'],[.25,'#ffc460'],[.68,'#b36324'],[1,'#613a23']]) foil.addColorStop(stop,color);
+    if (!satellite) {
+      box(-38,-13,15,26,'#72859a');
+      box(-42,-15,6,30,'#c7d8e6');
+      box(21,-15,17,30,'#dfe8ef');
+      box(21,3,17,12,'#778ea4');
+      box(31,-13,4,26,'#435a70');
+      line([[37,0],[53,0]],'#cbdcec',3);circle(53,0,4,warm);
+    }
+    box(-26,-20,52,40,foil);
+    for(const i of [-24,15]) box(i,-21,6,42,'#dce4ef');
+    box(-12,-13,21,24,'#1c2b43');box(-10,-11,17,20,'#344e68');
+    circle(-2,-2,6,'#a8e1ff','#7897ac');
+    if(satellite){
+      c.beginPath();c.arc(42,0,22,Math.PI/2,1.5*Math.PI);c.fillStyle='#dae7ee';c.fill();
+      line([[28,0],[54,0]],'#e4f6ff',3);circle(54,0,4,warm);
+    }
+    c.restore();
+  }
+
+  function transfer(state,t) {
+    const near=state.phase==='choice' || !!state.route;
+    const project=([x,y])=> near
+      ? [680+(x<0 ? -130*Math.log1p(-2*x) : x*96),360-(y>1 ? 96+42*Math.log(y) : 96*y)]
+      : [254+(x+216)*2.56,230-y*3.1];
+    const path = route=>Flight.track(route).filter(([h])=>near?h>=48:h<=48).map(([,x,y])=>project([x,y]));
+    if (!near) {
+      circle(161,310,162,null,'#7fa6de4d');
+      circle(161,310,180,null,'#769ccd29');
+      Planets.earth(c,161,310,131);
+      Planets.moon(c,808,267,79);
+      circle(808,267,97,null,'#a6c4e848');
+      text(t.earth,161,478);
+      text(t.moon,808,391);
+      const points=path(null);
+      line(points,'#95b8d2',3,[7,9]);
+      line([points.at(-1),[755,189]],'#95b8d2',3,[7,9]);
+      for(const [i,label] of [[4,'24 h'],[8,'48 h']]) {
+        const [x,y]=points[i];
+        circle(x,y,7,ink,warm,3);
+        text(label,x,y+(i===4?86:-82),warm);
+      }
+    } else {
+      circle(680,360,122,null,'#7395bc4a');
+      Planets.moon(c,680,360,96);
+      text(t.moon,680,485);
+      for(const route of ['fast','coast']) {
+        const active=state.route===route;
+        const color=route==='fast'?warm:cool;
+        line(path(route),active?color:state.route?'#576578':color,active?5:3,active?[]:[7,7]);
+        if(!state.route || active) {
+          const [x,y]=path(route)[2];
+          const target=[x,route==='fast'?y+72:y-65];
+          line([[x,y],target],color,1.5);
+          circle(x,y,5,color);
+          text(route==='fast'?'60 h':'72 h',x,target[1]+(route==='fast'?22:-22),color);
+        }
+      }
+      const [x,y]=project(Flight.geometry(state).station);
+      circle(x,y,8,ink,mint,4);
+      text(t.depot,x+24,y+18,mint,'left');
+    }
+    const chosen=Flight.track(state.route).filter(([h])=>(near?h>=48:true) && h*3600000<=state.ms);
+    const [x,y]=project(Flight.position(state));
+    const passed=chosen.map(([,x,y])=>project([x,y]));
+    const next=Flight.track(state.route).find(([h])=>h*3600000>state.ms);
+    const [dx,dy]=next?project(next.slice(1)):[x+1,y];
+    const angle=Math.atan2(dy-passed.at(-1)[1],dx-passed.at(-1)[0]);
+    line([...passed,[x,y]],warm,4);
+    vehicle(x,y,angle,state.phase==='ready'?1.04:.75);
+  }
+
+  function radio(state,t,direct) {
+    const g=Flight.geometry(state);
+    const cx=557,cy=273,k=105;
+    const point=([x,y])=>[cx+k*x,cy-k*y];
+    const [x,y]=point(g.relay), depot=point(g.station);
+    const [ex,ey]=point(g.earth);
+    const start=direct?depot:[x,y];
+    const edge=[116,start[1]+(ey-start[1])*(116-start[0])/(ex-start[0])];
+    const link=(p,q,clear)=>line([p,q],clear?mint:coral,clear?4:3,clear?[]:[8,7]);
+    circle(cx,cy,2*k,null,'#7291b5',1.8);
+    // Mark the next half-hour step on this counterclockwise orbit.
+    if(state.phase==='landed') {
+      const [nx,ny]=point(Flight.geometry({ms:state.ms+1800000}).relay);
+      circle(nx,ny,7,ink,'#cfdeef',2);
+    }
+    Planets.moon(c,cx,cy,k);
+    if(!direct) link(depot,[x,y],g.uplink);
+    link(start,edge,!direct && g.downlink);
+    line([[132,edge[1]-11],edge,[132,edge[1]+11]],!direct && g.downlink?mint:coral,3);
+    text('← '+t.earth,66,300,'#e1ebff','left');
+    circle(...depot,9,warm,ink,3);
+    text(t.depot,634,263,warm,'left');
+    vehicle(x,y,Math.PI,.52,true);
+    const right=x>=cx;
+    text(t.satellite,x+(right?43:-43),y+(right?0:32),cool,right?'left':'right');
+    if(state.phase==='won') {
+      circle(...depot,19,null,mint,2);
+      circle(...depot,30,null,'#80f1cc99',2);
+    }
+  }
+
+  function draw(state,t,direct) {
+    c.setTransform(1,0,0,1,0,0); c.drawImage(background,0,0);
+    c.setTransform(canvas.width/960,0,0,canvas.height/540,0,0);
+    c.lineJoin='round'; c.lineCap='round';
+    if(state.deliveries) radio(state,t,direct);
+    else transfer(state,t);
+  }
+  globalThis.Chart05={draw};
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const speeds = {real:1,hour:3600,rapid:14400};
+  const actions = {ready:'launch',flying:'pause',paused:'resume',won:'again',empty:'again'};
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const stamp = () => Math.floor(performance.now());
+  const clock = ms => [3600000,60000,1000].map((scale,i)=>
+    String(Math.floor(ms/scale) % (i ? 60 : 100)).padStart(2,'0')).join(':');
+  let language = /^de/i.test(navigator.language) ? 'de' : 'en';
+  let t = Phrases[language];
+  let state = Flight.start(), rate = speeds.rapid, feedback = '', checkpoint = '', savedTime;
+  let last, frame, lastPaint;
+  const energy = wh => wh.toLocaleString(language,{maximumFractionDigits:1}) + ' Wh';
+  const set = (id, value) => {
+    if ($(id).textContent !== value) $(id).textContent = value;
+  };
+
+  function translate() {
+    t = Phrases[language];
+    document.documentElement.lang = language;
+    document.title = t.title + ' · Moon Commons';
+    document.querySelectorAll('[data-t]').forEach(node => { node.textContent = t[node.dataset.t]; });
+    set('language', language === 'en' ? 'DE' : 'EN');
+    for (const id of ['reset','language','close','speed','versions']) {
+      const key = {reset:'restart',speed:'playback'}[id] || id;
+      $(id).setAttribute('aria-label', id==='versions' ? t.trial+' 05 · '+t.versions : t[key]);
+    }
+    set('cost', '−'+energy(1.5));
+  }
+
+  function log() {
+    const rows = state.events.map(event => {
+      const row = document.createElement('li');
+      row.dataset.event = event.id;
+      const time = document.createElement('time');
+      time.dateTime = 'PT' + event.ms/1000 + 'S';
+      time.textContent = clock(event.ms);
+      const label = document.createElement('span');
+      label.textContent = t.events[event.id];
+      const wh = document.createElement('b');
+      wh.textContent = energy(event.wh);
+      row.append(time,label,wh);
+      return row;
+    });
+    $('events').replaceChildren(...rows);
+    set('count', String(rows.length).padStart(2,'0'));
+    $('noEvents').hidden = !!rows.length;
+    $('bookmark').hidden = checkpoint !== 'saved';
+    if (checkpoint === 'saved') set('bookmark',t.open+' · '+clock(savedTime)+' ↗');
+    set('restore', checkpoint ? t[checkpoint] : '');
+  }
+
+  function telemetry() {
+    set('clock',clock(state.ms));
+    set('power',energy(state.wh));
+    if (state.phase==='choice') {
+      set('nextStop',t.when);
+      set('eta',t.reserve);
+    } else if (state.deliveries) {
+      set('nextStop', state.phase==='won'?t.received:t.required);
+      set('eta', state.phase==='won'?clock(state.ms):energy(16));
+    } else {
+      const stop=Flight.track(state.route).at(-1)[0]*3600000;
+      const start=state.route?48*3600000:0;
+      const playMs=Math.ceil((stop-state.ms)/(rate*1000))*1000;
+      set('nextStop',state.route?t.untilLanding:t.untilChoice);
+      set('eta',clock(playMs));
+      $('elapsed').style.width=(state.ms-start)/(stop-start)*100+'%';
+    }
+    $('cell').style.width = state.wh+'%';
+    $('cell').style.background = state.wh<16 ? 'var(--red)' : state.wh<20 ? 'var(--gold)' : 'var(--mint)';
+  }
+
+  function paint() {
+    Chart05.draw(state,t,feedback==='directFail');
+    lastPaint = state.ms;
+  }
+
+  function render() {
+    const {phase,route,deliveries} = state;
+    const g = Flight.geometry(state);
+    const contact = g.uplink && g.downlink;
+    const stage = deliveries ? 3 : route || phase==='choice' ? 2 : 1;
+    document.body.dataset.state = phase;
+    document.body.dataset.contact = String(contact && phase==='landed');
+    set('step',[t.step,stage,t.of,3].join(' '));
+    document.querySelectorAll('.meter i').forEach((el,i) => el.classList.toggle('lit',i<stage));
+    set('turn',phase==='flying' && route ? t.final : t[phase]);
+    $('game').dataset.stage=stage;
+    $('bar').hidden = !!deliveries || phase==='choice';
+    set('chart',deliveries ? (feedback==='directFail'?t.straight:t.view) : stage===2?t.approach:t.transfer);
+    set('chartNote', !deliveries?t.schematic:feedback==='directFail'?t.hidden:phase==='landed'?t.next:t.signals);
+    set('cargo', deliveries ? t.delivered : phase==='ready' ? t.packed : t.outbound);
+    const hints = {
+      ready:'brief', flying:route==='fast'?'flyingFast':route?'flyingCoast':'flyingHelp',
+      paused:'pauseHelp', choice:'compare', landed:!contact?'seek':state.wh<17.5?'last':'contact',
+      won:'complete', empty:'depleted'
+    };
+    set('status',t[feedback || hints[phase]]);
+    $('paths').hidden = !deliveries;
+    for (const [id,clear] of [['up',g.uplink],['down',g.downlink]]) {
+      set(id,clear?'✓ '+t.clear:'× '+t.blocked);
+      $(id).classList.toggle('clear',clear);
+    }
+    $('rates').hidden = !!deliveries;
+    for (const [id,speed] of Object.entries(speeds)) {
+      $(id).setAttribute('aria-pressed',String(rate===speed));
+      if (rate===speed) set('pace',t[id]);
+    }
+    $('action').hidden = !actions[phase];
+    if (actions[phase]) set('action',t[actions[phase]]);
+    $('jump').hidden = !['flying','paused'].includes(phase);
+    $('routes').hidden = phase!=='choice';
+    $('signals').hidden = phase!=='landed';
+    telemetry();
+    paint();
+    log();
+  }
+
+  function focusPanel() {
+    const target = state.phase==='choice'?'fast':state.phase==='landed'?'wait':'action';
+    $(target).focus({preventScroll:true});
+    const area = $('game').getBoundingClientRect();
+    if (area.top<0 || area.bottom>innerHeight) {
+      $('game').scrollIntoView({block:'start'});
+      document.querySelector('.actions').scrollIntoView({block:'nearest'});
+    }
+  }
+
+  // Account for elapsed time at the old rate before changing it. The model
+  // clips overshoots at the next decision and discards all unused time.
+  function sample() {
+    if (state.phase!=='flying') return;
+    const now = stamp();
+    const before = state;
+    state = Flight.advance(state, now-last, rate);
+    last = now;
+    if (state.phase!=='flying') {
+      render();
+      if ($('game').contains(document.activeElement) || document.activeElement===document.body) focusPanel();
+    } else {
+      telemetry();
+      if (before.events !== state.events) log();
+      if (!reduced.matches || before.events !== state.events || state.ms-lastPaint>=3600000) paint();
+    }
+  }
+  function tick() {
+    sample();
+    if (state.phase==='flying') frame = requestAnimationFrame(tick);
+  }
+  function apply(action) {
+    const initial = state.phase;
+    if (action!=='again') sample();
+    if (state.phase!==initial) return;
+    cancelAnimationFrame(frame);
+    feedback = '';
+    if (action==='again') {
+      state = Flight.start();
+      rate = speeds.rapid;
+      checkpoint = '';
+      $('bookmark').removeAttribute('href');
+      $('record').open = $('notes').open = false;
+      if (location.hash) history.replaceState(null,'',location.href.split('#')[0]);
+    } else if (action==='jump') {
+      state = Flight.skip(state);
+    } else {
+      state = Flight.act(state, action);
+      if (state.phase==='landed' && action==='direct') feedback='directFail';
+      if (state.phase==='landed' && action==='relay') feedback=Flight.geometry(state).uplink?'secondFail':'firstFail';
+    }
+    render();
+    if (state.phase==='flying') {
+      last = stamp();
+      frame = requestAnimationFrame(tick);
+    }
+    if (['again','fast','coast','jump'].includes(action) || ['won','empty'].includes(state.phase)) focusPanel();
+  }
+
+  for (const [id,speed] of Object.entries(speeds)) $(id).onclick = () => {
+    sample();
+    rate=speed;
+    render();
+  };
+  for (const id of ['fast','coast','wait','direct','relay','jump']) $(id).onclick = () => apply(id);
+  $('action').onclick = () => apply(actions[state.phase]);
+  $('reset').onclick = () => apply('again');
+  $('language').onclick = () => {
+    language = language==='en'?'de':'en';
+    translate();
+    render();
+  };
+  const pause = () => { if (state.phase==='flying') apply('pause'); };
+  $('versions').onclick = () => { pause(); $('log').showModal(); };
+  $('close').onclick = () => $('log').close();
+  $('save').onclick = () => {
+    pause();
+    $('bookmark').href = '#' + Checkpoint.encode(state,rate);
+    savedTime = state.ms;
+    checkpoint = 'saved';
+    log();
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  addEventListener('pagehide',pause);
+  addEventListener('resize',paint);
+  // Opening a different captured moment in this tab must also stop the
+  // old animation. Replaying a checkpoint never changes any other session.
+  function openFlight() {
+    cancelAnimationFrame(frame);
+    const restored = Checkpoint.decode(location.hash.slice(1));
+    state = restored?.state ?? Flight.start();
+    rate = restored?.rate ?? speeds.rapid;
+    feedback = '';
+    checkpoint = location.hash && !restored ? 'invalid' : '';
+    $('bookmark').removeAttribute('href');
+    $('record').open = checkpoint==='invalid';
+    $('notes').open = false;
+    render();
+  }
+  addEventListener('hashchange', openFlight);
+  addEventListener('keydown', event => {
+    if (event.repeat && (event.key==='Enter' || event.key===' ') && event.target.matches('button')) {
+      event.preventDefault();
+    }
+  });
+  translate();
+  openFlight();
+})();
+
+</script>
+<script>
+// Adapted from Trial 03. Each shift can replace the whole panel.
+// Treat the D-pad like forward/backward Tab. Only operate local controls.
+(() => {
+  'use strict';
+  const dialog = document.getElementById('log');
+  const hint = document.getElementById('padHint');
+  const forget = () => { armed = false; };
+  let armed = false, index, id, inDialog = false, last;
+  addEventListener('blur', forget);
+  addEventListener('gamepaddisconnected', forget);
+  document.addEventListener('visibilitychange', forget);
+
+  function move(direction) {
+    const controls = [...document.querySelectorAll('button, summary')]
+      .filter(el => !el.disabled && el.getClientRects().length && !dialog.contains(el));
+    const i = controls.indexOf(document.activeElement);
+    const target = i < 0 ? controls.find(el => el.closest('section'))
+      : controls[(i+direction+controls.length) % controls.length];
+    target?.focus();
+  }
+
+  function tick(time) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(100,time-(last ?? time))/1000;
+    last = time;
+    if (document.hidden || !document.hasFocus()) return;
+    let pad;
+    try { pad = Array.from(navigator.getGamepads?.() || []).find(p => p?.mapping==='standard'); }
+    catch { /* No gamepad access. Touch and keyboard remain available. */ }
+    if (!pad) {
+      if (!hint.hidden) hint.hidden = true;
+      armed = false;
+      return;
+    }
+    if (hint.hidden) hint.hidden = false;
+    if (index!==pad.index || id!==pad.id || inDialog!==dialog.open) {
+      index = pad.index;
+      id = pad.id;
+      inDialog = dialog.open;
+      armed = false;
+    }
+    const pressed = i => pad.buttons[i]?.pressed;
+    const button = [0,1,12,13,14,15].find(pressed);
+    const scroll = Math.abs(pad.axes[3]) > .35 ? pad.axes[3] : 0;
+    if (!armed) {
+      armed = !scroll && button===undefined;
+      return;
+    }
+    if (button!==undefined) {
+      armed = false;
+      if (dialog.open) {
+        if (button===0 || button===1) dialog.close();
+      } else if (button===0) {
+        const focus = document.activeElement;
+        if (focus.matches('button, summary')) focus.click();
+        else move(1);
+      } else if (button>=12) {
+        move(button===12 || button===14 ? -1 : 1);
+      }
+    } else if (scroll) {
+      (dialog.open ? dialog : window).scrollBy(0,scroll*420*dt);
+    }
+  }
+
+  if (navigator.getGamepads) requestAnimationFrame(tick);
+})();
+
+</script>
+</body>
+</html>
