@@ -6,15 +6,16 @@ The museum wants to answer **What was here?** A returning player wants to know *
 
 ## Proposed dependencies
 
-The three existing repositories are Moon Twin, Game Labs and this design project. The table proposes how they could work together and where new repositories might help.
+The existing repositories are Moon Twin, Earth Phases, Game Labs and this design project. The table proposes how they could work together and where new repositories might help.
 
 | Layer | What it provides to Moon Commons | Who decides what changes? |
 | --- | --- | --- |
 | [Moon Twin](https://github.com/uwarring82/moon-twin) | Versioned site references, global relief, local surveys, sky and mission evidence with credits and limits. | Moon Twin maintains the science. Game events stay in the play world. |
+| [Earth Phases](https://github.com/uwarring82/earth-phases) | Dated satellite views and a link into Moon Twin at the same instant for [daily comparisons](earth.md). | Earth Phases identifies the observation and its age. Moon Commons uses the time and source reference in the daily log. |
 | Reusable browser controls | Touch, optional phone tilt, keyboard and gamepad inputs expressed as actions. Accessible prompts and remapping. | A shared project could maintain device support with [Game Labs](https://github.com/uwarring82/game-labs). Each game assigns meaning to actions. |
 | Brick building | A kit edition, parts and connections, assembly instructions and usable seats, wheels and sockets. | Kit maintainers [map physical builds to game equipment](building-table.md). The world keeps each placed copy's identity independently of its visual model. |
 | Mission planning | A [flight plan](flight.md) links suits, landing zones, rover payloads, launch opportunities and flight events to dated sources and assumptions. | Moon Commons selects a scenario. The world service handles entry to the shared surface once per expedition. |
-| Shared world | Visits, permissions, locations, discovery, signals, loans and pickup history. | The world service accepts changes and resolves conflicting actions. Browsers and exhibits read the confirmed result. |
+| Shared world | Visits, character growth, stock on Earth and the Moon, shipments, permissions, locations, discovery, signals, loans and pickups. | The world service accepts changes and resolves conflicting actions. Browsers and exhibits read the confirmed result. |
 | Museum exhibition | Curated records, accessible labels, tours and links to places and builds. | Curators select and date stories. A label gives no permission to edit the featured object. |
 | Moon Commons | Connects these layers into a browser visit. Defines travel, vehicle behaviour, settlement rules and the editions that work together. | The game selects compatible releases and checks that old visits still resolve. |
 

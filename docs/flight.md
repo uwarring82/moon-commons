@@ -44,7 +44,7 @@ NASA's [crewed landing plan](https://www.nasa.gov/mission/artemis-iv/) targets t
 - **Accelerated flight.** Let visitors speed through coasting, then return to 1× for an approach. At 3,600×, a 24-hour coast takes 24 seconds. Use identical mission events, trajectory, energy consumption and elapsed mission time at either rate. Stop at decisions even at high speed.
 - **Arrival.** Treat the flight as a personal simulation with its own dated sky. Show the transition to the shared world's current time and lighting before joining. Recheck landing-zone occupancy, power and contact under those conditions. If conditions differ, offer a new window or keep the flight in rehearsal. Never advance another visitor's clock or place a rover twice.
 
-These are separate clocks by design. The transition at arrival is a game convention. An end-to-end flight tied to one absolute date would require a compatible departure window and a fixed shared arrival time. That remains an alternative for future scheduled group missions.
+The transition at arrival is a game convention for personal starter expeditions. [Supply flights arranged by visitors on Earth](earth.md) follow the shared calendar. Watching a faster preview never changes a delivery date or ages a character. A future group mission could also use one absolute departure window and arrival time.
 
 ## Test the idea
 

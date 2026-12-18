@@ -12,10 +12,17 @@ The next morning, someone at home finds your rover at the foot of the ridge. You
 
 That sequence is the first design test for Moon Commons. **Every visit leaves a record.** Anyone can inspect a parked rover and build nearby. Only its owner can move it unless they explicitly lend it to another crew.
 
-## One Moon, three ways in
+## A place on Earth, too
+
+You can spend a whole visit on Earth. Build a replacement hinge, pack it into a shipment and follow its journey from mission control. Come back to hear the lunar crew's first signal after the repair. Your character can grow older, change roles and remember who helped along the way.
+
+[Take a shift on Earth](docs/earth.md) · [Compare a satellite view with Moon Twin today](https://uwarring82.github.io/earth-phases/live.html)
+
+## Four ways into the same world
 
 | Start here | What you can do | What the next visitor finds |
 | --- | --- | --- |
+| **Earth** | Prepare supplies, coordinate deliveries and compare today's sky from Earth and the Moon. | A parcel ready to launch, a handover from the last shift or a message from the ridge. |
 | **Building table** | Assemble a starter kit, change the vehicle or design a module for a settlement. | The actual build you deployed, down to its arrangement of bricks. |
 | **Surface** | Walk, drive, signal a route and link your outpost to another crew's. | Parked vehicles, saved astronaut positions and a growing network of outposts. |
 | **Gallery** | Compare a mission record with a visitor creation, then travel to that location. | A curated story that can point to a build in the world or explain when it left. |

@@ -40,6 +40,8 @@ An account makes recovery easier but can turn a five-minute museum visit into a 
 | Record | Purpose | Who needs it? |
 | --- | --- | --- |
 | Visit | A new visit ID, entry place, start and end, and links to confirmed actions. Include visits with no builds. | Restricted world service. The visitor can review their own trips. |
+| Character | A figure's fictional age, appearance, roles, skills and links to its possessions. Keep the same character across birthdays and changes of suit. | The visitor controls their figure. The gallery can show an approved history without collecting the visitor's real age. |
+| Supply history | A request, parcel, quantity, reservations, route, delivery and acknowledgement. Retain the story of each handover across [Earth and Moon shifts](earth.md). | The crews see the next job and the result of earlier work. |
 | Expedition | One mission across visits. Record the suit and rover, chosen landing zone, flight profiles, capability labels, elapsed mission time, pace changes and arrival status. | A returning crew can resume a real-time coast at home after the museum closes. |
 | Object and changes | Current assembly, position, orientation, occupants, owner, loan and revision, with dated moves, edits and pickups. | The game publishes the visible state. It keeps control credentials and private history separate. |
 | Exhibition entry | A selected build, caption, place, date, permission and link to its current status. | A curator and the public, with the builder's opt-in. |
