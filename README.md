@@ -11,7 +11,7 @@
 | [02 · Over the ridge](https://uwarring82.github.io/moon-commons/second-signal/) · EN / DE | Compare pulses at two heights, follow the line through the measured profile and try a hypothetical higher ridge. [Controls and offline play](second-signal/README.md) |
 | [01 · First Signal](https://uwarring82.github.io/moon-commons/first-signal/) · EN | Drive the original course and switch to its projected ridge view. [Original controls](first-signal/README.md) |
 
-Use touch, keyboard or a standard controller. Each trial runs on its own without installation or an account. Reloading starts over. The replies are simulated. [Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md)
+Use touch, keyboard or a standard controller. Each trial runs on its own without installation or an account. Reloading starts over. The replies are simulated. [Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Development handoff](docs/handoff-2026-12-18.md)
 
 ## The shared Moon we are designing
 
