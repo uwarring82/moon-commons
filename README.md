@@ -16,6 +16,8 @@ Open any trial directly with touch, keyboard or a standard controller. No earlie
 
 [Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Release record](docs/handoff-2026-12-18-pages-03.md)
 
+**Offline candidate** · [04 · The next shift](fourth-signal/README.md) lets a second crew take over a repair using a printed or handwritten card. Play in English or German from a checkout or a single HTML file.
+
 ## The shared Moon we are designing
 
 *A proposal for a shared lunar building game and a museum exhibition. The official game will always be free to play and free of advertising.*
