@@ -108,8 +108,16 @@ dialog h3 { margin-top:24px; color:var(--amber); font-size:18px }
 dialog button:not(#close) { min-height:44px; padding-inline:14px }
 #close { font-size:26px }
 #comparison { height:145px }
+#counter { scroll-margin-bottom:16px }
 table { width:100%; border-collapse:collapse; text-align:center; font:15px/2 var(--data) }
 td,th { border-bottom:1px solid #38424f }
+td { padding:5px 0; line-height:1.4 }
+td span { display:block; font:14px/1.4 system-ui, sans-serif }
+.padHint { font-size:14px; color:var(--faint); margin-top:10px }
+.padScroll { padding:0 var(--pad) 8px }
+@media(min-width:781px) and (min-height:760px) {
+  .padScroll { display:none }
+}
 a { color:#91d6ff }
 @media(max-width:1100px) {
   :root { --pad: 3.6vw }

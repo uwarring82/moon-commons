@@ -6,6 +6,7 @@
   const singleKeys = {'1':'stopA','2':'stopB','3':'stopC',m:'mast',p:'send',r:'inspect'};
   let shortcuts = true;
   const modal = $('manual');
+  const padHints = document.querySelectorAll('.padHint');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const scene = $('scene').getContext('2d') ? practiceScene($('scene')) : null;
   if (!scene) {
@@ -186,8 +187,13 @@
       head.scope = 'row'; head.textContent = stopName; row.append(head);
       for (const value of values) {
         const cell = row.insertCell();
-        cell.textContent = value == null ? '—' : signed(value);
-        if (value != null) cell.style.color = color(value);
+        const label = document.createElement('span');
+        label.textContent = tr(value == null ? 'untested' : value > 0 ? 'clear' : 'blocked');
+        cell.append(label);
+        if (value != null) {
+          cell.append(' '+signed(value));
+          cell.style.color = color(value);
+        }
       }
     }
     bump = false;
@@ -306,25 +312,52 @@
     interrupt();
   });
   addEventListener('gamepaddisconnected',interrupt);
-  function readPad() {
+  let padInDialog = false, padIndex, padId;
+  function readPad(dt) {
     let device;
-    try { device = Array.from(navigator.getGamepads?.() || []).find(Boolean); }
-    catch { pad = 0; return; }
+    try { device = Array.from(navigator.getGamepads?.() || []).find(p => p?.mapping === 'standard'); }
+    catch { /* Treat unavailable access as a disconnected controller. */ }
+    if (padIndex !== device?.index || padId !== device?.id) {
+      padIndex = device?.index;
+      padId = device?.id;
+      pad = 0;
+      padReady = false;
+      for (const hint of padHints) hint.hidden = !device;
+    }
     if (!device) { pad = 0; padReady = false; return; }
+    // The dialog close event runs asynchronously. Check the mode before
+    // using a shared button, including after Escape or a pointer close.
+    if (padInDialog !== modal.open) {
+      padInDialog = modal.open;
+      padReady = false;
+    }
     const axis = device.axes[0] || 0;
-    const pressed = [0,1,14,13,15].map(i => !!device.buttons[i]?.pressed);
+    const scroll = Math.abs(device.axes[3]) > .35 ? device.axes[3] : 0;
+    const pressed = device.buttons.map(b => b.pressed);
+    const edge = i => pressed[i] && !previous[i];
     if (!padReady) {
-      padReady = Math.abs(axis)<=.35 && !pressed.some(Boolean);
+      padReady = Math.abs(axis)<=.35 && !scroll && ![0,1,2,12,13,14,15].some(i => pressed[i]);
+    } else if (modal.open) {
+      if (edge(1) || edge(2)) modal.close();
+      else if (edge(0)) {
+        $('bump').click();
+        $('counter').scrollIntoView({block:'end'});
+      } else if (pressed[13] || pressed[12] || scroll) {
+        const direction = (Number(pressed[13]) - Number(pressed[12])) || scroll;
+        modal.scrollTop += direction * 360 * dt;
+      }
+    } else if (edge(2)) {
+      $('inspect').click();
     } else {
+      if (scroll) window.scrollBy(0, scroll * 360 * dt);
       const input = Math.abs(axis)>.35 ? -Math.sign(axis) : 0;
       if (input && input!==pad) manualDrive();
       pad = input;
-      const edge = i => pressed[i] && !previous[i];
       if (edge(0)) mast();
       if (edge(1)) testPulse();
-      else if (edge(2)) navigate(236);
-      else if (edge(3)) navigate(210);
-      else if (edge(4)) navigate(180);
+      else if (edge(14)) navigate(236);
+      else if (edge(13)) navigate(210);
+      else if (edge(15)) navigate(180);
     }
     previous = pressed;
   }
@@ -332,8 +365,9 @@
   function frame(t) {
     let dt = Math.max(0,Math.min(.1,(t-(lastTime ?? t))/1000));
     lastTime = t;
-    if (active && !modal.open && !document.hidden) {
-      readPad();
+    const running = active && !document.hidden;
+    if (running && (!modal.open || !$('evidence').hidden)) readPad(dt);
+    if (running && !modal.open) {
       let changed = false, arrived = false;
       while (dt > 0) {
         const part = Math.min(dt,1/60);
