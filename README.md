@@ -1,19 +1,20 @@
 # Moon Commons
 
-## [Play Over the ridge · Trial 02](https://uwarring82.github.io/moon-commons/)
+## [Play Fold for flight · Trial 03](https://uwarring82.github.io/moon-commons/)
 
-**Can you get a signal over the ridge?** Fit the mast, drive the 56 m course near Apollo 11 and test the link at B and C. When the signal disappears, what can you change? Open **Compare pulses & terrain** to see how much you can trust the result.
+**Will your mast fit on the rover and reach the relay?** Pick a mast, a hinge socket and a direction to fold it. Check the fit, raise the mast and send a pulse from B. Compare your builds in the test log.
 
-**Auf Deutsch spielen** · Wähle **DE**, montiere den Mast und teste das Relais bei B und C. Was hilft, wenn die Verbindung abbricht?
+**Auf Deutsch spielen** · Wähle **DE**. Passt der Mast liegend auf den Rover? Kommt er am Dach vorbei? Sende einen Impuls von B und vergleiche deine Entwürfe im Protokoll.
 
 | Playable milestone · 18 December 2026 | What to try |
 | --- | --- |
+| [03 · Fold for flight](https://uwarring82.github.io/moon-commons/third-signal/) · EN / DE | Try eight designs at the building table. Which one passes all three checks? [Controls and offline play](third-signal/README.md) |
 | [02 · Over the ridge](https://uwarring82.github.io/moon-commons/second-signal/) · EN / DE | Compare pulses at two heights, follow the line through the measured profile and try a hypothetical higher ridge. [Controls and offline play](second-signal/README.md) |
 | [01 · First Signal](https://uwarring82.github.io/moon-commons/first-signal/) · EN | Drive the original course and switch to its projected ridge view. [Original controls](first-signal/README.md) |
 
-Use touch, keyboard or a standard controller. Each trial runs on its own without installation or an account. Reloading starts over. The replies are simulated. [Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Development handoff](docs/handoff-2026-12-18.md)
+Open any trial directly with touch, keyboard or a standard controller. No earlier trial, installation or account is required. Reloading starts over. The replies are simulated. Choose **Trial 03** in the top bar of the building table to open either earlier trial.
 
-**In development · [Trial 03 · Fold for flight](third-signal/README.md)** · Try the bilingual building table offline. Can you pack a mast, swing it past the canopy and get a reply from B? [Review notes](docs/handoff-2026-12-18-fold.md)
+[Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Release record](docs/handoff-2026-12-18-pages-03.md)
 
 ## The shared Moon we are designing
 
@@ -81,6 +82,6 @@ Moon Twin already has [global lunar relief](https://github.com/uwarring82/moon-t
 3. [Join the discussion](https://github.com/uwarring82/moon-commons/issues). Try changing one rule in the story above. What happens to the second crew?
 4. [What is settled?](docs/decisions.md) See which rules are agreed, which choices are open and what has been tested on paper. The [glossary](docs/glossary.md) explains the terms.
 
-**Status** · Public rover trial and design discussion. The shared world and visitor services are still proposals. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
+**Status** · Three playable trials and design discussion. The shared world and visitor services are still proposals. Commercial reuse of the technology is welcome in principle. Specific licences and asset permissions remain open.
 
 LEGO® is a trademark of the LEGO Group. Moon Commons is independent and has no sponsorship, authorisation or endorsement from the LEGO Group.

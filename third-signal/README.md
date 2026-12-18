@@ -6,15 +6,15 @@
 
 **Startklar verstaut** · Wähle **DE**, einen Mast, ein Gelenk und die Klapprichtung. Passt der Mast liegend auf den Rover? Kommt er beim Aufrichten am Dach vorbei? Sende einen Testimpuls von B und vergleiche zwei Entwürfe im **Protokoll**.
 
-## Play the candidate
+## Play online or offline
 
-Open [index.html](index.html) in a browser from a checkout. Or run the following command at the repository root and open the resulting file offline.
+Open [Trial 03 on GitHub Pages](https://uwarring82.github.io/moon-commons/third-signal/) or start [index.html](index.html) in a browser from a checkout. Or run the following command at the repository root and open the resulting file offline.
 
 ```sh
 python3 third-signal/pack.py > Fold-for-flight.html
 ```
 
-The file includes the rover artwork, terrain values, model and interface in both languages. Only the optional links to earlier trials and the terrain audit need a connection. The [public site](https://uwarring82.github.io/moon-commons/) still opens Trial 02. This candidate stays out of the Pages staging directory.
+The file includes the rover artwork, terrain values, model and interface in both languages. Only the optional links to earlier trials and the terrain audit need a connection. The [project root](https://uwarring82.github.io/moon-commons/) opens Trial 03. Choose **Trial 03** in the top bar for [Trial 02](https://uwarring82.github.io/moon-commons/second-signal/) and [Trial 01](https://uwarring82.github.io/moon-commons/first-signal/). Each trial runs independently. See the [release record and staging commands](../docs/handoff-2026-12-18-pages-03.md).
 
 | Input | Controls |
 | --- | --- |

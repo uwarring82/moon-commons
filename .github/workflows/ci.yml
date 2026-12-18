@@ -76,11 +76,21 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Exercise browser controls and complete the challenge from source
         run: node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs
-      - name: Check archive identity and exercise the three offline builds
+      - name: Read the original Trial 02 publication
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: f62ef6d50ca283034333ebf2ef560cef0dd711d0
+          path: _previous
+          persist-credentials: false
+      - name: Check release digests, selector links and all three offline builds
         run: |
-          python3 docs/checks/build-pages.py _site
-          cmp _site/index.html _site/second-signal/index.html
-          python3 third-signal/pack.py > Fold-for-flight.html
-          TRIAL3_HTML=Fold-for-flight.html \
-          TRIAL_HTML=_site/first-signal/index.html TRIAL2_HTML=_site/second-signal/index.html \
+          python3 docs/checks/build-pages.py _site --trial-02 _previous/second-signal/index.html
+          cmp _site/index.html _site/third-signal/index.html
+          cmp _previous/first-signal/index.html _site/first-signal/index.html
+          cmp _previous/second-signal/index.html _site/second-signal/index.html
+          # The published Trial 02 predates the extra keyboard and controller options.
+          TRIAL2_HTML=_site/second-signal/index.html \
+            node --test --test-name-pattern='Keyboard experiment|Touch in German|Interrupts park' second-signal/browser.test.cjs
+          python3 second-signal/pack.py > Over-the-ridge.html
+          TRIAL_HTML=_site/first-signal/index.html TRIAL2_HTML=Over-the-ridge.html TRIAL3_HTML=_site/third-signal/index.html \
             node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs

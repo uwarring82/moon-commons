@@ -1,4 +1,4 @@
-"""Write the independent Trial 03 candidate to stdout. Never stage a deployment."""
+"""Write the independent Trial 03 HTML to stdout."""
 from base64 import b64encode
 from pathlib import Path
 import re
