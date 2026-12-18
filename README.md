@@ -17,6 +17,8 @@ Open any trial directly with touch, keyboard or a standard controller. No earlie
 
 [Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Trial 04 handover](fourth-signal/README.md) · [Release record](docs/handoff-2026-12-18-pages-04.md)
 
+**Offline candidate** · [05 · Far side delivery](fifth-signal/README.md) lets you fly a spare hinge to the Moon and find a relay window to confirm delivery. Try the same flight at three speeds in English or German.
+
 ## The shared Moon we are designing
 
 *A proposal for a shared lunar building game and a museum exhibition. The official game will always be free to play and free of advertising.*

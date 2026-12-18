@@ -1,0 +1,180 @@
+:root {
+  color-scheme:dark; --bg:#0a1019; --ink:#f2f5f7; --muted:#b5c3d0; --line:#33404e;
+  --gold:#ffc263; --mint:#84efce; --red:#ff9d80; --mono:ui-monospace,Consolas,'Liberation Mono',monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body,h1,h2,p,dl,dd,fieldset { margin:0 }
+body { background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif }
+.wrap { margin:auto; width:min(92%,1360px) }
+header { background:#080d12; border-bottom:1px solid #25313b }
+button,summary { font:inherit; font-weight:600; color:inherit; cursor:pointer; touch-action:manipulation }
+button,.bar,.brand,.intro,footer,.meter,.meter span,.rateTitle,#paths div { display:flex; align-items:center; gap:10px }
+button { min-height:46px; min-width:44px; padding:8px 13px; font-size:15px; border:1px solid transparent; background:transparent; border-radius:9px; justify-content:center }
+button:disabled { opacity:.58; cursor:default }
+button svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none }
+:focus-visible,body:has(#padHint:not([hidden])) :is(button,summary):focus { outline:3px solid #98d7ff; outline-offset:3px }
+h2[tabindex]:focus { outline:none }
+.bar { min-height:64px; gap:14px }
+.brand { font-size:19px; line-height:1; letter-spacing:-.6px; white-space:nowrap }
+.brand svg { width:40px }
+#language { margin-left:auto }
+#versions,small,dt,legend { font:600 12px/1.4 var(--mono); letter-spacing:.075em; text-transform:uppercase }
+#versions,small { color:var(--gold) }
+#versions { gap:5px; font-size:13px }
+#versions span+span { font-size:19px }
+.intro { padding:clamp(20px,4.2vh,46px) 0; gap:5vw }
+.intro small { letter-spacing:.13em }
+.intro p { width:min(45%,590px); color:#c8d3dd; font-size:clamp(16px,1.35vw,20px); text-wrap:pretty }
+h1 { margin-top:5px; font-size:clamp(35px,4vw,60px); letter-spacing:-.05em; line-height:1.04 }
+h2 { font-size:clamp(24px,2.1vw,32px); line-height:1.15; letter-spacing:-.03em; margin:11px 0 14px }
+#padHint { margin:0 0 14px; color:var(--muted); font-size:14px }
+#game { display:grid; grid-template-columns:minmax(0,1.78fr) minmax(352px,1fr); gap:clamp(24px,3vw,54px) }
+.view { border:1px solid var(--line); align-self:start; border-radius:15px; overflow:hidden; background:#101a27 }
+.stage { position:relative; isolation:isolate; background:radial-gradient(ellipse at 30% 65%,#102b44,#030710 70%); aspect-ratio:16/9 }
+#map { position:absolute; width:100%; height:100%; inset:0 }
+.sceneLabel { position:absolute; top:5%; left:3.6%; text-shadow:0 1px 5px #000 }
+.sceneLabel small,.sceneLabel span { display:block }
+#chartNote { font-size:14px; color:#c4d2e0; padding-top:3px }
+.plate { position:absolute; right:3.5%; bottom:5%; color:#91a5bd; font:12px var(--mono); letter-spacing:.06em }
+.spec { display:grid; grid-template-columns:1.03fr .96fr 1.15fr; padding:18px 0; border-top:1px solid var(--line) }
+.spec>div { padding-inline:clamp(12px,1.7vw,27px); min-width:0 }
+.spec>div+div { border-left:1px solid var(--line) }
+dt { color:var(--muted) }
+dd { font-weight:600; font-size:clamp(17px,1.55vw,24px); margin-top:4px }
+#clock,#power { font-family:var(--mono); letter-spacing:-.04em }
+.gauge { height:4px; background:#344354; margin-top:5px; border-radius:2px; max-width:110px }
+.gauge i { display:block; height:100%; background:var(--mint); border-radius:2px }
+.controls { display:flex; flex-direction:column; min-width:0; gap:0 }
+.meter,.rateTitle,footer,#paths div { justify-content:space-between }
+.meter span { gap:6px }
+.meter i { width:32px; height:4px; background:#35414f }
+.meter .lit { background:var(--gold) }
+#status { line-height:1.48; margin:0 0 18px; text-wrap:pretty; color:#d5dfe9; font-size:clamp(16px,1.3vw,19px) }
+#paths { border-block:1px solid var(--line); padding-block:5px; margin-bottom:13px }
+#paths div { padding:5px 0; font-size:15px }
+#paths b { color:var(--red) }
+#paths b.clear { color:var(--mint) }
+#rates { margin:8px 0 18px }
+.rateTitle { margin-bottom:8px; align-items:baseline }
+.rateTitle small { color:#b5c3d0 }
+#pace { font:13px var(--mono); color:var(--gold) }
+#speed,.pair,#signals,#routes,.actions { display:grid; gap:9px }
+#speed { grid-template-columns:.73fr 1fr 1.16fr }
+.pair { grid-template-columns:1fr 1fr }
+#speed button,.actions button,#save { background:#151f2c; border-color:#415162 }
+#speed button { font:600 16px var(--mono); padding-inline:5px; white-space:nowrap }
+#speed button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); background:#31261a; box-shadow:inset 0 0 0 .4px var(--gold) }
+.actions { margin-top:0 }
+.actions button { min-height:51px; font-size:16px }
+.actions .primary { background:var(--gold); color:#22170d; border-color:var(--gold); font-size:17px }
+#action,#wait,#routes button { justify-content:space-between; padding-inline:18px }
+#action::after { content:'→'; font-size:24px; font-weight:400 }
+body[data-state=flying] #action::after { content:'Ⅱ'; font-size:18px; font-weight:700 }
+#routes button { padding:16px; text-align:left }
+#routes small { display:block; margin-top:5px; font-size:12px; color:#b8c5d5; letter-spacing:0; text-transform:none }
+#routes b,#wait b { font:600 15px var(--mono); color:var(--gold); flex:none }
+#routes strong { font-size:18px }
+body[data-state=won] :is(#turn,#cargo),body[data-state=landed] #cargo { color:var(--mint) }
+body[data-state=empty] :is(#turn,#power) { color:var(--red) }
+body[data-state=won] #action,body[data-contact=true] #relay { background:var(--mint); border-color:var(--mint) }
+details { border-bottom:1px solid var(--line); color:var(--muted); font-size:15px }
+details:not([open]) .detailsBody { display:none }
+#game[data-stage="2"] .sceneLabel { top:auto; bottom:7% }
+#timing { margin-top:auto; padding-bottom:14px; color:#b5c3d0; font-size:15px }
+#eta { color:#e4edf9; font:600 15px var(--mono) }
+#bar { height:4px; background:#344354 }
+#elapsed { display:block; height:100%; background:var(--gold) }
+#game[data-stage="3"] #eta,body[data-state=choice] #eta { font-family:inherit }
+#record { margin-top:26px; border-top:1px solid var(--line) }
+summary { color:#dce7f0; padding:15px 0 }
+#count { float:right; color:#c7d7e9; font:14px var(--mono); padding:3px 4px }
+.detailsBody { display:grid; grid-template-columns:1fr 1fr; gap:5vw; padding:10px 0 16px }
+.detailsBody p { margin-bottom:15px; max-width:72ch }
+h3 { margin:0 0 6px; color:var(--gold); font-size:16px }
+#events { list-style:none; margin:0; padding:0 }
+#events li { display:grid; grid-template-columns:auto 1fr auto; gap:15px; padding:8px 0; border-bottom:1px solid #293745 }
+#events :is(time,b) { font:500 14px/1.5 var(--mono) }
+#events span { color:var(--ink) }
+#bookmark { display:inline-block; padding:12px 0 }
+#restore { margin:6px 0 }
+footer { align-items:flex-start; color:#9fb0bf; font:12px/1.45 var(--mono); padding:17px 0 25px }
+a { color:#99d9ff; text-underline-offset:3px }
+dialog { width:min(94vw,500px); max-height:88svh; border:1px solid #475b6d; border-radius:14px; color:var(--ink); background:#101a24; padding:12px 22px 24px }
+dialog h2 { font-size:22px; margin:0 }
+#close { border-color:#475b6d; font-size:22px; margin-left:auto }
+dialog a { display:block; padding:12px 0 }
+@media(hover:hover) {
+  button:not(:disabled):hover,.actions button:hover,#speed button:hover { border-color:#fbddaa; filter:brightness(1.09) }
+}
+@media(max-width:1060px) {
+  .wrap { width:94% }
+  #game { grid-template-columns:minmax(0,1fr) 335px; gap:20px }
+  .intro { gap:3vw }
+  .intro p { width:48% }
+  .actions button { padding-inline:10px }
+  .spec>div { padding-inline:12px }
+}
+@media(max-width:840px) {
+  .wrap { max-width:680px }
+  #game,.detailsBody,.intro { display:flex; flex-direction:column; align-items:stretch; gap:18px }
+  .view { width:100% }
+  .intro { padding:17px 0; gap:10px }
+  .intro p { width:auto }
+  .spec { padding:12px 0 }
+  h2 { margin:6px 0 10px }
+  #status { margin-bottom:13px }
+  #rates { margin:4px 0 14px }
+  .actions button { min-height:47px }
+  #record { margin-top:18px }
+  .detailsBody { gap:12px }
+}
+@media(max-width:560px) {
+  .wrap { width:92% }
+  .bar { min-height:54px; gap:4px }
+  .brand { font-size:15px; gap:5px }
+  .brand svg { width:28px }
+  .bar button { padding:4px }
+  #versions span:first-child,#reset span { display:none }
+  h1 { font-size:clamp(27px,7vw,34px) }
+  .intro small { font-size:10px; letter-spacing:.055em }
+  .intro p,#status { font-size:15px }
+  body:not([data-state=ready]) .intro p { display:none }
+  .sceneLabel { top:4% }
+  .plate,.sceneLabel small { font-size:10px }
+  #chartNote { font-size:11px; padding-top:1px }
+  .spec>div { padding-inline:8px }
+  .spec dt { font-size:10px; letter-spacing:.025em }
+  .spec dd { font-size:15px }
+  .gauge { margin-top:3px }
+  #speed button { font-size:14px }
+  .rateTitle small { font-size:11px }
+  #pace { font-size:12px }
+  #paths div { font-size:14px }
+  #timing,#eta { font-size:13px }
+  #timing { padding-bottom:8px }
+  #game[data-stage="1"] #chartNote { display:none }
+  #game[data-stage="2"] .sceneLabel { bottom:5% }
+  #game[data-stage="2"] #chartNote { max-width:110px }
+  #game[data-stage="3"] .sceneLabel { max-width:34% }
+  #game[data-stage="3"] #chartNote { line-height:1.15 }
+  #routes button { padding:12px }
+  #routes b,#wait b { font-size:13px }
+  .actions button,.actions .primary { font-size:15px }
+  #events li { gap:9px; font-size:14px }
+  #events :is(time,b) { font-size:12px }
+  footer { flex-direction:column; gap:5px; font-size:11px }
+}
+@media(max-width:355px) {
+  .brand { font-size:14px; gap:4px }
+  .brand svg { width:24px }
+  .bar { gap:0 }
+  button { padding-inline:6px }
+  .spec dd { font-size:13px }
+  .spec dt { font-size:9px }
+  #paths div { font-size:13px }
+  #routes strong { font-size:16px }
+  #routes small { font-size:11px }
+  #routes b { font-size:12px }
+}
+@media(forced-colors:active) { button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-4px } }

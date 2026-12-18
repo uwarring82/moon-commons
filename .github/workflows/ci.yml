@@ -67,15 +67,15 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
-      - name: Check course outcomes, brakes, motion and shift handovers
-        run: node --test first-signal/model.test.cjs second-signal/drive.test.cjs second-signal/section.test.cjs third-signal/kit.test.cjs fourth-signal/shift.test.cjs
+      - name: Check rover, handover, flight and checkpoint models
+        run: node --test first-signal/model.test.cjs second-signal/drive.test.cjs second-signal/section.test.cjs third-signal/kit.test.cjs fourth-signal/shift.test.cjs fifth-signal/flight.test.cjs fifth-signal/checkpoint.test.cjs
       - name: Install locked Playwright and its Chromium shell
         working-directory: first-signal
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Exercise browser controls and complete the challenge from source
-        run: node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs fourth-signal/browser.test.cjs
+        run: node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs fourth-signal/browser.test.cjs fifth-signal/browser.test.cjs
       - name: Read the previous three-trial publication
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -96,3 +96,8 @@ jobs:
           TRIAL_HTML=_site/first-signal/index.html TRIAL2_HTML=Over-the-ridge.html TRIAL3_HTML=_site/third-signal/index.html \
             node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs
           TRIAL4_HTML=_site/fourth-signal/index.html node --test fourth-signal/browser.test.cjs
+
+      - name: Pack and test the offline Trial 05 candidate outside the public site
+        run: |
+          python3 fifth-signal/pack.py > Far-side-delivery.html
+          TRIAL5_HTML=Far-side-delivery.html node --test fifth-signal/browser.test.cjs
