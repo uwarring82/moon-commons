@@ -2,6 +2,8 @@
 
 [Moon Commons](../README.md) · Design discussion
 
+[Propose a change or contribute a test](../CONTRIBUTING.md)
+
 The museum wants to answer **What was here?** A returning player wants to know **Where is my rover now?** Both can use the same lunar address. Their answers come from different records.
 
 ## Proposed dependencies

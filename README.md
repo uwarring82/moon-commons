@@ -2,6 +2,8 @@
 
 *A proposal for a shared lunar building game and a museum exhibition. The official game will always be free to play and free of advertising.*
 
+[Help design the game](CONTRIBUTING.md) · [What visitors could create](docs/contributions.md)
+
 **What would you leave on the Moon for the next visitor?**
 
 At the exhibition, someone spots a space set they remember building as a child. At the next table, two generations have to agree on what to take to the Moon.
@@ -26,6 +28,12 @@ You can spend a whole visit on Earth. Build a replacement hinge, pack it into a 
 | **Building table** | Assemble a starter kit, change the vehicle or design a module for a settlement. | The actual build you deployed, down to its arrangement of bricks. |
 | **Surface** | Walk, drive, signal a route and link your outpost to another crew's. | Parked vehicles, saved astronaut positions and a growing network of outposts. |
 | **Gallery** | Compare a mission record with a visitor creation, then travel to that location. | A curated story that can point to a build in the world or explain when it left. |
+
+## Leave a challenge for someone else
+
+A visitor can build a rover. Could they also invent the mission it takes on? In the [gameplay proposal](docs/contributions.md), a crew can share a blueprint, ask for a repair, organise a supply run or create a museum tour. The next visitor can try a solution, test a design or leave the next step for tomorrow. All of this would happen in the game without a GitHub account.
+
+**You can help design Moon Commons today.** [Suggest a mission or report a paper test](https://github.com/uwarring82/moon-commons/issues/new?template=01-visitor-idea.md), [check a fact or improve accessibility](https://github.com/uwarring82/moon-commons/issues/new?template=02-improvement.md), or [propose a technical change](https://github.com/uwarring82/moon-commons/issues/new?template=03-development.md). The [contributor guide](CONTRIBUTING.md) explains how to submit edits and review ideas.
 
 ## One kit, two tables
 

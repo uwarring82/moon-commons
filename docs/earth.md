@@ -17,7 +17,7 @@ A lunar crew reports that the antenna on its relay no longer unfolds. The crew l
 
 Keep the same parcel number from the Earth workshop to the lunar repair. Each accepted handover records the place, time, quantity and next task. When two dispatchers choose the last spare, only the first confirmed reservation changes stock. A delayed launch leaves the crate in dispatch. A missed contact leaves the message queued. If the recipient stays offline, the crew can leave the spare at the depot without changing someone else's build.
 
-The original builder can open the repair history months later. The person who packed the hinge can see the first signal it helped transmit. Together these make a museum story even if the two visitors never meet.
+The original builder can open the repair history months later. The person who packed the hinge can see the first signal it helped transmit. Together these make a museum story even if the two visitors never meet. If the hinge keeps failing, the crew can [invite visitors to redesign it](contributions.md).
 
 ## What changed since yesterday?
 
