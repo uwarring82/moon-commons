@@ -68,17 +68,19 @@ jobs:
         with:
           node-version: '24'
       - name: Check course outcomes, brakes and motion
-        run: node --test first-signal/model.test.cjs second-signal/drive.test.cjs second-signal/section.test.cjs
+        run: node --test first-signal/model.test.cjs second-signal/drive.test.cjs second-signal/section.test.cjs third-signal/kit.test.cjs
       - name: Install locked Playwright and its Chromium shell
         working-directory: first-signal
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Exercise browser controls and complete the challenge from source
-        run: node --test first-signal/browser.test.cjs second-signal/browser.test.cjs
-      - name: Check archive identity and exercise both single-page builds
+        run: node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs
+      - name: Check archive identity and exercise the three offline builds
         run: |
           python3 docs/checks/build-pages.py _site
           cmp _site/index.html _site/second-signal/index.html
+          python3 third-signal/pack.py > Fold-for-flight.html
+          TRIAL3_HTML=Fold-for-flight.html \
           TRIAL_HTML=_site/first-signal/index.html TRIAL2_HTML=_site/second-signal/index.html \
-            node --test first-signal/browser.test.cjs second-signal/browser.test.cjs
+            node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs

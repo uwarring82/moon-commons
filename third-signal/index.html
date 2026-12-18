@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1016">
+  <title>Fold for flight · Moon Commons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><svg viewBox="0 0 46 38" aria-hidden="true"><circle cx="23" cy="19" r="15" fill="#eef2f5"/><path d="M12 9a15 15 0 0 0 22 20A30 30 0 0 1 12 9" fill="#8f9da9"/><ellipse cx="23" cy="19" rx="23" ry="6" fill="none" stroke="#ffc263" stroke-width="2.2" transform="rotate(-27 23 19)"/></svg>Moon Commons</strong>
+    <button id="versions" aria-haspopup="dialog"><span data-t="trial"></span> 03 <span aria-hidden="true">⌄</span></button>
+    <button id="language">DE</button>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg><span data-t="reset"></span></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><small data-t="workshop"></small><h1 data-t="title"></h1></div>
+    <p data-t="mission"></p>
+  </div>
+  <p id="padHint" data-t="pad" hidden></p>
+  <div class="bench">
+    <section class="view" aria-labelledby="viewTitle">
+      <div class="viewbar"><small id="viewTitle"></small><span class="code" id="readout"></span></div>
+      <div class="stage">
+        <svg id="drawing" viewBox="-76 -92 812 495" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="100" height="100" x="30" y="36" patternUnits="userSpaceOnUse">
+              <path d="M0 0H100V100" fill="none" stroke="#6086a5" stroke-opacity=".23" stroke-width="2"/>
+              <path d="M0 5V0H5" fill="none" stroke="#99b1c9" stroke-opacity=".5" stroke-width="2"/>
+            </pattern>
+            <radialGradient id="shadow"><stop stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></radialGradient>
+            <pattern id="warning" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="6" height="12" fill="#ff865f" opacity=".65"/>
+            </pattern>
+          </defs>
+          <rect x="-600" y="-650" width="2000" height="1200" fill="url(#grid)"/>
+          <path d="M-400 336H1080" stroke="#668396" stroke-width="1.5"/>
+          <ellipse cx="330" cy="337" rx="359" ry="22" fill="url(#shadow)"/>
+          <image id="vehicle" href="rover.svg" width="660" height="336"/>
+          <g class="guide">
+            <path d="M0 337v38m660-239v239M0 365h265m130 0h265"/>
+            <path d="M9 361L0 365l9 4m642-8 9 4-9 4"/>
+            <path d="M660 136V-25" stroke-dasharray="5 6" stroke="#ffd494"/>
+          </g>
+          <text x="330" y="372" id="spanLabel"></text>
+          <g id="annotations">
+            <path class="guide" d="M264 1l-34-42h-25M330 165v29m200-29v29"/>
+            <text id="visor" x="191" y="-34" text-anchor="end" data-t="visor"></text>
+            <g fill="#101b25" stroke="#698198" stroke-width="1.5">
+              <rect x="305" y="194" width="50" height="33" rx="8"/>
+              <rect x="505" y="194" width="50" height="33" rx="8"/>
+            </g>
+            <text id="mark1" x="330" y="218">01</text>
+            <text id="mark2" x="530" y="218">02</text>
+          </g>
+          <rect id="obstacle" fill="url(#warning)" stroke="#ff865f" stroke-width="3" visibility="hidden"/>
+          <path d="M309 155h42m158 0h42" stroke="#90a5bb" stroke-width="6"/>
+          <g id="frontHinge" class="socket" transform="translate(330 136)"><path d="M-25 16L-13-7h26l12 23Z"/><circle r="11"/></g>
+          <g id="rearHinge" class="socket" transform="translate(530 136)"><path d="M-25 16L-13-7h26l12 23Z"/><circle r="11"/></g>
+          <path id="arc" fill="none" stroke="#ffc263" stroke-opacity=".8" stroke-dasharray="6 6" stroke-width="2"/>
+          <g id="rod">
+            <path id="shaft" stroke="#ffc263" stroke-width="16" stroke-linecap="round"/>
+            <path id="core" stroke="#ffedc5" stroke-width="4"/>
+            <path id="sleeves" stroke="#96582a" stroke-width="14" stroke-dasharray="4 28"/>
+            <circle id="tip" r="7" stroke="#fff4dd" stroke-width="2" fill="#ff9e26"/>
+          </g>
+          <g id="hinge"><circle r="17" fill="#101b25" stroke="#ffc263" stroke-width="4"/><circle r="7" fill="#ffc263"/></g>
+          <g id="collision" stroke="#ff8f6c" stroke-width="4" visibility="hidden">
+            <circle r="17" fill="#231719"/><path d="M-7-7L7 7M7-7L-7 7"/>
+          </g>
+        </svg>
+        <svg id="profile" viewBox="0 0 812 465" aria-hidden="true" hidden>
+          <defs><linearGradient id="soil" x2="0" y2="1"><stop stop-color="#607b91"/><stop offset="1" stop-color="#142536"/></linearGradient></defs>
+          <path d="M54 90H760M54 170H760M54 250H760M54 330H760M54 410H760" stroke="#334858"/>
+          <path id="terrain" fill="url(#soil)" stroke="#8ba3b7" stroke-width="2"/>
+          <path id="towers" stroke="#ecf1f3" stroke-width="5"/>
+          <path id="beam" stroke-width="4"/>
+          <path id="gap" stroke="#ffcb70" stroke-width="5"/>
+          <circle id="point" r="6" fill="#ffcb70"/>
+          <text x="54" y="40" text-anchor="start" data-t="roverB"></text>
+          <text x="758" y="40" text-anchor="end" data-t="relay"></text>
+          <text x="405" y="448" data-t="axis"></text>
+          <text x="408" y="86" id="gapLabel"></text>
+        </svg>
+      </div>
+      <div class="caption"><span id="caption"></span><button id="swap" hidden></button></div>
+    </section>
+    <section class="kit" aria-labelledby="partsTitle">
+      <div class="kitbar"><h2 id="partsTitle" data-t="parts"></h2>
+        <button id="history" aria-haspopup="dialog"><span data-t="log"></span> <b id="count">0</b></button>
+      </div>
+      <fieldset><legend data-t="mast"></legend>
+        <div class="pair">
+          <button id="short"><span data-t="short"></span><em id="shortLen"></em></button>
+          <button id="tall"><span data-t="tall"></span><em id="tallLen"></em></button>
+        </div>
+      </fieldset>
+      <fieldset><legend data-t="socket"></legend>
+        <div class="pair">
+          <button id="front"><i>01</i><span data-t="front"></span></button>
+          <button id="rear"><i>02</i><span data-t="rear"></span></button>
+        </div>
+      </fieldset>
+      <fieldset><legend data-t="fold"></legend>
+        <div class="pair">
+          <button id="left"><i aria-hidden="true">←</i><span data-t="left"></span></button>
+          <button id="right"><span data-t="right"></span><i aria-hidden="true">→</i></button>
+        </div>
+      </fieldset>
+      <div class="test">
+        <ol id="steps"><li data-t="pack"></li><li data-t="deploy"></li><li data-t="call"></li></ol>
+        <p id="status" role="status" aria-atomic="true"></p>
+        <button id="run" data-state="ready"></button>
+      </div>
+    </section>
+  </div>
+  <details id="notes"><summary data-t="method"></summary>
+    <div><p data-t="geometry"></p><p data-t="science"></p><p data-t="privacy"></p>
+    <a target="_blank" rel="noopener" href="https://github.com/uwarring82/moon-commons/blob/main/docs/course-validation.md" data-t="source"></a></div>
+  </details>
+  <footer><span data-t="credit"></span><span data-t="simulation"></span></footer>
+  <noscript>Enable JavaScript to build. Zum Bauen JavaScript aktivieren.</noscript>
+</main>
+<dialog id="log" aria-labelledby="dialogTitle">
+  <div class="kitbar"><h2 id="dialogTitle"></h2><button id="close">×</button></div>
+  <div id="book"><p data-t="compare"></p>
+    <table><thead><tr><th data-t="mastCol"></th><th data-t="socketCol"></th><th data-t="foldCol"></th><th data-t="result"></th></tr></thead><tbody id="rows"></tbody></table>
+    <p id="empty" data-t="empty"></p>
+  </div>
+  <div id="archive" hidden>
+    <p data-t="other"></p>
+    <a href="https://uwarring82.github.io/moon-commons/second-signal/" target="_blank" rel="noopener">02 · Over the ridge ↗</a>
+    <a href="https://uwarring82.github.io/moon-commons/first-signal/" target="_blank" rel="noopener">01 · First Signal ↗</a>
+  </div>
+</dialog>
+<script src="../second-signal/fan.js"></script>
+<script src="../second-signal/section.js"></script>
+<script src="kit.js"></script>
+<script src="strings.js"></script>
+<script src="play.js"></script>
+<script src="gamepad.js"></script>
+</body>
+</html>

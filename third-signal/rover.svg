@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 336">
+  <defs>
+    <linearGradient id="rv-shell" x2="0" y2="1">
+      <stop stop-color="#fffcef"/><stop offset=".43" stop-color="#dddeda"/>
+      <stop offset=".92" stop-color="#a8bac7"/><stop offset="1" stop-color="#778e9c"/>
+    </linearGradient>
+    <linearGradient id="rv-steel" x2="0" y2="1">
+      <stop stop-color="#b6c4ce"/><stop offset=".17" stop-color="#fffefa"/>
+      <stop offset=".45" stop-color="#97afbf"/><stop offset=".72" stop-color="#526676"/>
+      <stop offset="1" stop-color="#879aaa"/>
+    </linearGradient>
+    <linearGradient id="rv-dark" x2=".24" y2="1">
+      <stop stop-color="#546a79"/><stop offset=".55" stop-color="#2e404e"/>
+      <stop offset="1" stop-color="#111820"/>
+    </linearGradient>
+    <linearGradient id="rv-amber" x2="0" y2="1">
+      <stop stop-color="#ffbc54"/><stop offset=".52" stop-color="#ff8d24"/>
+      <stop offset="1" stop-color="#cc5518"/>
+    </linearGradient>
+    <linearGradient id="rv-visor" x2=".93" y2=".53">
+      <stop stop-color="#eab16b"/><stop offset=".21" stop-color="#a15a24"/>
+      <stop offset=".24" stop-color="#ebad54"/><stop offset=".41" stop-color="#754117"/>
+      <stop offset=".8" stop-color="#322620"/><stop offset="1" stop-color="#ba7228"/>
+    </linearGradient>
+    <linearGradient id="rv-glass" x2=".6" y2="1">
+      <stop stop-color="#7698a9" stop-opacity=".85"/><stop offset=".55" stop-color="#32505e" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#122434" stop-opacity=".92"/>
+    </linearGradient>
+    <radialGradient id="rv-rim" cx=".35" cy=".2" r=".75">
+      <stop stop-color="#f2f4e9"/><stop offset=".55" stop-color="#99adb5"/>
+      <stop offset="1" stop-color="#435565"/>
+    </radialGradient>
+    <pattern id="rv-foil" width="46" height="32" patternUnits="userSpaceOnUse">
+      <rect width="46" height="32" fill="#c18a3d"/>
+      <path d="M0 0 8 20 17 18 42 0 29 9 23 0M46 7 28 11 36 32H46L39 20Z" fill="#f3bd64"/>
+      <path d="M0 0 22 17 0 27ZM15 0 29 9 21 3M46 7 28 11 40 14M15 32 28 11 29 25" fill="#97571c"/>
+      <path d="M0 2 15 13 8 6M4 32 23 16 31 16 20 19M46 32 38 24 41 30" fill="#ffdd8f"/>
+      <path d="M0 26 10 29 15 32M21 32 28 22 29 28 46 20" fill="#74411a"/>
+    </pattern>
+    <pattern id="rv-mesh" width="7" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 0 7 5M7 0 0 5" stroke="#a3b2bb" stroke-width=".8" opacity=".8"/>
+    </pattern>
+    <pattern id="rv-slots" width="6" height="12" patternUnits="userSpaceOnUse">
+      <path d="M1 0V12" stroke="#0f1822" stroke-width="3"/><path d="M4 0V12" stroke="#a1b1b8"/>
+    </pattern>
+    <g id="rv-bolt">
+      <circle r="2.6" fill="#687984" stroke="#eef4ec"/>
+      <circle r="1.25" fill="#122131"/>
+    </g>
+    <!-- A tread section repeats every forty-five degrees. -->
+    <g id="rv-lug">
+      <path d="M-3-73.8H3L5-68 1-62H-2L1-68Z" fill="#8698a2"/>
+      <path d="M-3-73H2L4-69" fill="none" stroke="#d0d5d4" stroke-width="1.4"/>
+    </g>
+    <g id="rv-tread">
+      <use href="#rv-lug"/><use href="#rv-lug" transform="rotate(11.25)"/>
+      <use href="#rv-lug" transform="rotate(22.5)"/><use href="#rv-lug" transform="rotate(33.75)"/>
+    </g>
+    <g id="rv-spoke">
+      <path d="M-6-44-4-24 0-19 6-24 8-44Z" fill="url(#rv-shell)"/>
+      <path d="M-3-42-2-29 1-26 3-42Z" fill="#536676"/>
+      <use href="#rv-bolt" y="-35"/>
+    </g>
+    <g id="rv-wheel">
+      <circle r="73.5" fill="#15222e" stroke="#899da8"/>
+      <circle r="67" fill="none" stroke="#40515c" stroke-width="8"/>
+      <use href="#rv-tread"/><use href="#rv-tread" transform="rotate(45)"/>
+      <use href="#rv-tread" transform="rotate(90)"/><use href="#rv-tread" transform="rotate(135)"/>
+      <use href="#rv-tread" transform="rotate(180)"/><use href="#rv-tread" transform="rotate(225)"/>
+      <use href="#rv-tread" transform="rotate(270)"/><use href="#rv-tread" transform="rotate(315)"/>
+      <circle r="60.5" fill="url(#rv-mesh)" stroke="#b1bbc1" stroke-width="2"/>
+      <circle r="52" stroke="#19262f" stroke-width="5" fill="url(#rv-rim)"/>
+      <circle r="51" fill="none" stroke="#f4f3e7" stroke-width="2" stroke-dasharray="2 8"/>
+      <circle r="44" fill="url(#rv-dark)" stroke="#384852" stroke-width="3"/>
+      <circle r="41.5" fill="#14222d" stroke="#a5b4b8"/>
+      <use href="#rv-spoke"/><use href="#rv-spoke" transform="rotate(45)"/>
+      <use href="#rv-spoke" transform="rotate(90)"/><use href="#rv-spoke" transform="rotate(135)"/>
+      <use href="#rv-spoke" transform="rotate(180)"/><use href="#rv-spoke" transform="rotate(225)"/>
+      <use href="#rv-spoke" transform="rotate(270)"/><use href="#rv-spoke" transform="rotate(315)"/>
+      <circle r="25" fill="url(#rv-steel)" stroke="#122333" stroke-width="2"/>
+      <circle r="19.5" fill="#40525e" stroke="#fc8f30" stroke-width="3"/>
+      <path d="M-15 0-8-13H8L15 0 8 13H-8Z" fill="url(#rv-shell)"/>
+      <circle r="7" fill="#142537"/><circle r="4" fill="url(#rv-steel)"/>
+    </g>
+    <g id="rv-suspension" fill="none" stroke-linecap="round">
+      <path d="M6 4 120-28H170M18-11 138-65M40-51 109-3 167-48" stroke="#1b2b38" stroke-width="16"/>
+      <path d="M6 4 120-28H170M18-11 138-65M40-51 109-3 167-48" stroke="#728694" stroke-width="9"/>
+      <path d="M6 1 120-31H170M18-14 138-68M40-54 109-6 167-51" stroke="#ccdbde" stroke-width="2.5"/>
+      <g transform="translate(86 0) rotate(-52)">
+        <rect x="1" y="-5" width="85" height="10" rx="3" fill="url(#rv-steel)" stroke="#27353f"/>
+        <rect x="23" y="-9" width="50" height="18" rx="4" fill="url(#rv-amber)" stroke="#26303b"/>
+        <path d="M27-9 24 9M36-9 33 9M45-9 42 9M54-9 51 9M63-9 60 9M72-9 69 9" stroke="#682e1a" stroke-width="3"/>
+      </g>
+      <circle cx="87" r="8" fill="#455764" stroke="#b0c2c9" stroke-width="3"/>
+      <use href="#rv-bolt" x="87"/>
+    </g>
+    <g id="rv-fender">
+      <path d="M-99-9-93-49-50-88H49L90-58 100-17 84-10 73-43 42-71H-40L-74-43-83-9Z" fill="#283946" stroke="#8195a3" stroke-width="2"/>
+      <path d="M-98-22-93-59-52-96H50L92-62 98-30 89-29 82-53 45-82H-47L-83-52-89-22Z" fill="url(#rv-shell)" stroke="#dfebe9" stroke-width="1.5"/>
+      <path d="M-87-53-49-87H46L86-56" fill="none" stroke="#e67929" stroke-width="5"/>
+      <path d="M-53-94H51L42-89H-45Z" fill="#fffdf3"/>
+      <use href="#rv-bolt" x="-89" y="-53"/><use href="#rv-bolt" x="86" y="-56"/>
+      <path d="M-82-47-57-67M57-68 82-47" stroke="#142331" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <!-- Chassis and the two independent suspension arms in side elevation. -->
+  <path d="M11 174H650V204L591 220H482L439 247H222L172 218H50L11 206Z" fill="url(#rv-dark)" stroke="#82929c" stroke-width="2"/>
+  <rect x="253" y="215" width="153" height="39" rx="8" fill="url(#rv-foil)" stroke="#3a454c" stroke-width="4"/>
+  <path d="M257 240H402M274 236V254M387 236V254" stroke="#687079" stroke-width="5"/>
+  <path d="M256 238H405" stroke="#d4d7ce" stroke-width="2"/>
+  <use href="#rv-suspension" transform="translate(111 262)"/>
+  <use href="#rv-suspension" transform="translate(549 262) scale(-1 1)"/>
+  <g fill="none" stroke-width="4">
+    <path d="M174 193Q192 238 241 229T303 216M493 181Q476 245 447 241L397 224" stroke="#151e29" stroke-width="10"/>
+    <path d="M174 193Q192 238 241 229T303 216" stroke="#f38332"/>
+    <path d="M495 181Q478 245 449 241L397 224" stroke="#becfd5"/>
+    <path d="M485 181Q470 237 444 235L397 218" stroke="#e69848"/>
+  </g>
+  <use href="#rv-wheel" x="111" y="262"/><use href="#rv-wheel" x="549" y="262"/>
+  <use href="#rv-fender" x="111" y="262"/><use href="#rv-fender" x="549" y="262"/>
+
+  <!-- Aft battery, radiator and structural deck. The pad surface is at y=152. -->
+  <path d="M189 159H469L453 204 421 229H236L206 208Z" fill="url(#rv-shell)" stroke="#263743" stroke-width="2"/>
+  <path d="M198 167H461L452 194H206Z" fill="#3c505e"/>
+  <path d="M222 182H292L310 213 300 221H239L222 209Z" fill="url(#rv-foil)" stroke="#253442" stroke-width="4"/>
+  <rect x="244" y="180" width="7" height="43" fill="url(#rv-steel)"/>
+  <rect x="277" y="180" width="7" height="43" fill="url(#rv-steel)"/>
+  <path d="M318 180H437V205L420 220H318Z" fill="#20303c" stroke="#eff4ee" stroke-width="2"/>
+  <rect x="328" y="188" width="91" height="18" fill="url(#rv-slots)"/>
+  <path d="M329 212H353" stroke="#ffc255" stroke-width="4"/>
+  <path d="M359 212H365M371 212H377" stroke="#86f3e2" stroke-width="4"/>
+  <use href="#rv-bolt" x="322" y="185"/><use href="#rv-bolt" x="431" y="185"/>
+  <use href="#rv-bolt" x="322" y="215"/><use href="#rv-bolt" x="415" y="214"/>
+  <path d="M0 152H660V173H8L0 166Z" fill="url(#rv-steel)"/>
+  <rect x="2" y="153" width="656" height="4" fill="#fffdee"/>
+  <path d="M295 166H640" stroke="#35444d" stroke-width="5"/>
+  <path d="M298 166H639" stroke="#8fa5af" stroke-width="3" stroke-dasharray="18 8"/>
+  <path d="M645 153H658V174L645 180Z" fill="url(#rv-amber)"/>
+  <rect x="312" y="153" width="36" height="19" rx="2" fill="url(#rv-shell)"/>
+  <rect x="512" y="153" width="36" height="19" rx="2" fill="url(#rv-shell)"/>
+  <use href="#rv-bolt" x="320" y="163"/><use href="#rv-bolt" x="340" y="163"/>
+  <use href="#rv-bolt" x="520" y="163"/><use href="#rv-bolt" x="540" y="163"/>
+
+  <!-- Nose, running light, foil-wrapped instruments and angled cab. -->
+  <path d="M4 151 25 128 93 118 128 125 142 154H4Z" fill="url(#rv-shell)" stroke="#607583" stroke-width="2"/>
+  <path d="M6 151 29 131 68 126 78 149Z" fill="url(#rv-amber)"/>
+  <path d="M76 128 103 124 117 147H84Z" fill="url(#rv-foil)" stroke="#5f5746" stroke-width="2"/>
+  <rect x="7" y="133" width="22" height="24" rx="5" fill="#354553" stroke="#d2e1df" stroke-width="3"/>
+  <rect x="8" y="136" width="9" height="17" rx="3" fill="#eafffd"/>
+  <path d="M35 139H63M35 144H63" stroke="#473934" stroke-width="2.5"/>
+  <path d="M0 159H52L62 171H8Z" fill="url(#rv-dark)"/>
+  <path d="M110 128 146 26H275V151H110Z" fill="url(#rv-glass)"/>
+  <path d="M121 105 149 31H190L141 106Z" fill="#9cc4d3" opacity=".2"/>
+  <path d="M139 108 191 31H199L153 103Z" fill="#cfe4e7" opacity=".13"/>
+  <path d="M115 121 150 26" stroke="#1d3343" stroke-width="12"/>
+  <path d="M114 121 149 26" stroke="url(#rv-shell)" stroke-width="7"/>
+  <path d="M114 116 147 26" stroke="#f9f8eb" stroke-width="2"/>
+  <path d="M129 66 146 27H210L177 53Z" fill="url(#rv-visor)" stroke="#ffd484" stroke-width="2"/>
+  <path d="M110 119 134 99 155 102 161 123 188 130H260V152H110Z" fill="url(#rv-shell)"/>
+  <path d="M135 100 149 87 167 91 154 107Z" fill="#26353d" stroke="#889daa" stroke-width="2"/>
+  <path d="M149 93 159 95" stroke="#87f7de" stroke-width="3"/>
+  <path d="M151 119 179 99 181 87" fill="none" stroke="#bcc9cc" stroke-width="5"/>
+  <path d="M174 80 190 96" stroke="#172c3c" stroke-width="9" stroke-linecap="round"/>
+  <path d="M174 79 190 95" stroke="#76899a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M250 41H265V142H193V126H230Z" fill="url(#rv-steel)"/>
+  <path d="M185 116 225 112 239 66 256 70 245 127 203 134 179 128Z" fill="url(#rv-dark)" stroke="#101c27" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M185 117 225 114 240 68" fill="none" stroke="#8198a5" stroke-width="3"/>
+  <path d="M234 41H253L257 46 254 62H234L229 58V46Z" fill="url(#rv-dark)" stroke="#142330" stroke-width="3"/>
+  <path d="M243 72 226 119 209 128" fill="none" stroke="#f58d30" stroke-width="5"/>
+  <rect x="219" y="108" width="12" height="12" rx="2" fill="url(#rv-steel)" stroke="#243841" stroke-width="2"/>
+  <path d="M110 121 146 127 177 139H276V153H110Z" fill="url(#rv-shell)"/>
+  <path d="M112 132 153 138 165 147H112Z" fill="#4a6171"/>
+  <path d="M250 26H276V152H253L258 82Z" fill="url(#rv-shell)"/>
+  <path d="M265 26H276V152H265Z" fill="url(#rv-amber)"/>
+  <path d="M274 26V152" stroke="#ffce77" stroke-width="3"/>
+  <rect x="260" y="52" width="7" height="65" rx="3" fill="#3b4e5e"/>
+  <use href="#rv-bolt" x="260" y="37"/><use href="#rv-bolt" x="261" y="134"/>
+  <rect x="105" y="150" width="171" height="14" rx="4" fill="url(#rv-steel)"/>
+  <path d="M139 157H228" stroke="#1e303d" stroke-width="5" stroke-dasharray="9 3"/>
+
+  <!-- Canopy lip has a square lower corner at (354,26). -->
+  <rect x="110" width="244" height="26" fill="url(#rv-shell)"/>
+  <rect x="110" y="1" width="244" height="3" fill="#fffef0"/>
+  <path d="M110 6H127L121 23H110Z" fill="url(#rv-amber)"/>
+  <path d="M134 6H310L318 18H130Z" fill="#334551"/>
+  <path d="M137 8H308L313 16H134Z" fill="#547382"/>
+  <path d="M140 8 137 16M157 8 154 16M174 8 171 16M191 8 188 16M208 8 205 16M225 8 222 16M242 8 239 16M259 8 256 16M276 8 273 16M293 8 290 16" stroke="#abc2c4" stroke-width="1.5"/>
+  <rect x="336" y="2" width="18" height="24" fill="url(#rv-amber)"/>
+  <path d="M276 24H354" stroke="#ffdd8e" stroke-width="4"/>
+  <use href="#rv-bolt" x="326" y="12"/><use href="#rv-bolt" x="344" y="12"/>
+</svg>
