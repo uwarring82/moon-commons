@@ -1,12 +1,17 @@
 # Moon Commons
 
-## [Play First Signal in your browser](https://uwarring82.github.io/moon-commons/first-signal/)
+## [Play Over the ridge · Trial 02](https://uwarring82.github.io/moon-commons/)
 
-**Can you get a signal over the ridge?** Fit the mast, drive the 56 m practice course near Apollo 11 and try to reach the relay. Try changing the antenna height before you move the rover.
+**Can you get a signal over the ridge?** Fit the mast, drive the 56 m course near Apollo 11 and test the link at B and C. When the signal disappears, what can you change? Open **Compare pulses & terrain** to see how much you can trust the result.
 
-Use touch or a keyboard. No installation or account is needed. This single-player trial resets when you reload.
+**Auf Deutsch spielen** · Wähle **DE**, montiere den Mast und teste das Relais bei B und C. Was hilft, wenn die Verbindung abbricht?
 
-[Controls and offline version](first-signal/README.md) · [Original model](first-signal/MODEL.md) · [Terrain validation and limits](docs/course-validation.md)
+| Playable milestone · 18 December 2026 | What to try |
+| --- | --- |
+| [02 · Over the ridge](https://uwarring82.github.io/moon-commons/second-signal/) · EN / DE | Compare pulses at two heights, follow the line through the measured profile and try a hypothetical higher ridge. [Controls and offline play](second-signal/README.md) |
+| [01 · First Signal](https://uwarring82.github.io/moon-commons/first-signal/) · EN | Drive the original course and switch to its projected ridge view. [Original controls](first-signal/README.md) |
+
+Use touch, keyboard or a standard controller. Each trial runs on its own without installation or an account. Reloading starts over. The replies are simulated. [Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md)
 
 ## The shared Moon we are designing
 

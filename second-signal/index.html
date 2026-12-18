@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <title>Over the ridge · Moon Commons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sr" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M1 12h5l3-9 5 18 3-9h6"/></symbol>
+  <symbol id="mastIcon" viewBox="0 0 24 24"><path d="M12 9v12m-5 0h10M8 5a5 5 0 0 0 0 7m8-7a5 5 0 0 1 0 7M5 2a9 9 0 0 0 0 13M19 2a9 9 0 0 1 0 13"/><circle cx="12" cy="8" r="1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+</svg>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 36" aria-hidden="true"><circle cx="22" cy="18" r="14" fill="#ecf1f3"/><path d="M9 24Q22 27 35 12A14 14 0 0 1 9 24" fill="#80888c"/><ellipse cx="22" cy="18" rx="22" ry="5" transform="rotate(-27 22 18)" fill="none" stroke="#fcba50" stroke-width="2"/></svg>
+    Moon Commons
+  </div>
+  <button id="versions" aria-haspopup="dialog"><span data-t="trial"></span> 02 <span aria-hidden="true">⌄</span></button>
+  <nav>
+    <button id="language"></button>
+    <button id="audio" aria-pressed="false" data-label="sound"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+    <button id="reset" data-label="restart"><svg aria-hidden="true"><use href="#retry"/></svg></button>
+    <button id="notes" data-label="help" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#help"/></svg><span data-t="help"></span></button>
+  </nav>
+</header>
+<main>
+  <section class="view">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="intro">
+      <small><b data-t="practice"></b> &nbsp; / &nbsp; APOLLO 11</small>
+      <h1 data-t="title"></h1>
+      <p data-t="time"></p>
+    </div>
+    <p id="groundInfo" class="sr"></p>
+    <div class="telemetry">
+      <div><small data-t="position"></small><strong id="position"></strong></div>
+      <div><small data-t="speed"></small><strong id="speed"></strong></div>
+      <div><small data-t="mast"></small><strong id="height"></strong></div>
+      <div><small data-t="path"></small><strong id="link"></strong></div>
+    </div>
+  </section>
+  <div class="deck">
+    <section class="pilot" aria-labelledby="phase">
+      <div class="row"><small id="phase"></small><div class="stages" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <h2 id="goal"></h2>
+      <div class="track" role="group" data-label="stops">
+        <div class="ticks"><i id="cursor"></i></div>
+        <button data-west="236"><b>C</b><span data-t="wall"></span></button>
+        <button data-west="210"><b>B</b><span data-t="middle"></span></button>
+        <button data-west="180"><b>A</b><span data-t="crest"></span></button>
+      </div>
+      <div class="controls">
+        <button id="west" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-t="west"></span></button>
+        <button id="east" aria-keyshortcuts="ArrowRight"><span data-t="east"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="mast" aria-keyshortcuts="m"><svg aria-hidden="true"><use href="#mastIcon"/></svg><span></span></button>
+        <button id="send" aria-keyshortcuts="p"><svg aria-hidden="true"><use href="#wave"/></svg><span data-t="test"></span></button>
+      </div>
+      <p id="notice"></p>
+    </section>
+    <section class="science" aria-labelledby="chartTitle">
+      <div class="row"><small id="chartTitle" data-t="profile"></small><strong id="margin"></strong></div>
+      <canvas id="section" aria-hidden="true"></canvas>
+      <div class="row axis"><span data-t="rover"></span><span id="scale"></span><span data-t="relay"></span></div>
+      <p id="explanation"></p>
+      <button id="inspect" aria-haspopup="dialog" data-t="inspect"></button>
+    </section>
+  </div>
+  <div class="sr" role="status" aria-atomic="true" id="live"></div>
+  <noscript>Enable JavaScript to drive. Zum Fahren JavaScript aktivieren.</noscript>
+</main>
+<footer><span data-t="credit"></span> <span data-t="mode"></span></footer>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <div class="row"><h2 id="manualTitle"></h2><button id="close" data-label="close">×</button></div>
+  <div id="instructions">
+    <h3 data-t="how"></h3><p data-t="controls"></p><p data-t="pad"></p>
+    <h3 data-t="surface"></h3><p data-t="gripInfo"></p>
+    <button id="grip" aria-pressed="false" data-t="grip"></button>
+    <h3 data-t="new"></h3><p data-t="changes"></p>
+    <h3 data-t="limits"></h3><p data-t="local"></p><p data-t="model"></p>
+  </div>
+  <div id="evidence">
+    <h3 data-t="record"></h3>
+    <table><thead><tr><th data-t="stop"></th><th id="low"></th><th id="high"></th></tr></thead><tbody id="results"></tbody></table>
+    <p data-t="recordHelp"></p>
+    <h3 data-t="thought"></h3><p data-t="ridge"></p>
+    <button id="bump" aria-pressed="false" data-t="bump"></button>
+    <canvas id="comparison" aria-hidden="true"></canvas>
+    <p id="counter" role="status"></p>
+    <h3 data-t="survey"></h3><p data-t="quality"></p><p data-t="model"></p>
+    <a href="https://github.com/uwarring82/moon-commons/blob/main/docs/course-validation.md" target="_blank" rel="noopener" data-t="source"></a>
+  </div>
+  <div id="archive">
+    <h3>02 &nbsp;·&nbsp; <span data-t="title"></span></h3><p data-t="changes"></p>
+    <button id="resume" data-t="resume"></button>
+    <h3>01 &nbsp;·&nbsp; First Signal</h3><p data-t="first"></p>
+    <a id="original" target="_blank" rel="noopener" href="../first-signal/index.html" data-t="openFirst"></a>
+    <p data-t="local"></p>
+  </div>
+</dialog>
+<script src="../first-signal/route.js"></script>
+<script src="../first-signal/model.js"></script>
+<script src="fan.js"></script>
+<script src="section.js"></script>
+<script src="drive.js"></script>
+<script src="../first-signal/rover.js"></script>
+<script src="../first-signal/scene.js"></script>
+<script src="strings.js"></script>
+<script src="chart.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

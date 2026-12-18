@@ -53,7 +53,7 @@ These assumptions describe a test scenario. The 13,500 cumulative deployments he
 | D-10 | Use the measured crater rim west-north-west of Eagle as the First Signal course. | [Candidate course](first-signal.md#a-candidate-course-on-measured-ground) · [Terrain audit](course-validation.md) | Proposed |
 | D-11 | Try metres and seconds under lunar gravity. Label traction, braking and speed limits as game assumptions. | [First Signal](first-signal.md) | Proposed |
 
-The [local driving trial](../first-signal/README.md) explores D-09 to D-11 without saving a visit. These decisions remain proposed. The [closing-time sequence](visits.md#the-closing-time-test), [project boundaries](layers.md#proposed-dependencies) and [Command Center wireframe](first-signal.md#command-center-is-always-within-reach) illustrate the design questions from [review](https://github.com/uwarring82/moon-commons/issues/1#issuecomment-7838698448).
+[First Signal](../first-signal/README.md) and [Over the ridge](../second-signal/README.md) explore D-09 to D-11 without saving a visit. These decisions remain proposed. The [closing-time sequence](visits.md#the-closing-time-test), [project boundaries](layers.md#proposed-dependencies) and [Command Center wireframe](first-signal.md#command-center-is-always-within-reach) illustrate the design questions from [review](https://github.com/uwarring82/moon-commons/issues/1#issuecomment-7838698448).
 
 ## Before the first public test
 
