@@ -48,6 +48,7 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: numpy==2.3.5
           node docs/checks/practice-sky.mjs moon-twin
+          node sixth-signal/sky.mjs moon-twin --check
           grid=moon-twin/data/terrain/apollo11-relief.i16
           python docs/checks/first-signal-course.py "$grid"
           python first-signal/derive.py "$grid" --check
@@ -69,6 +70,10 @@ jobs:
           node-version: '24'
       - name: Check rover, handover, flight and checkpoint models
         run: node --test first-signal/model.test.cjs second-signal/drive.test.cjs second-signal/section.test.cjs third-signal/kit.test.cjs fourth-signal/shift.test.cjs fifth-signal/flight.test.cjs fifth-signal/checkpoint.test.cjs
+      - name: Refit the two Apollo trajectories and check flight and clock models
+        run: |
+          node sixth-signal/fit.cjs
+          node --test sixth-signal/launch.test.cjs sixth-signal/coast.test.cjs sixth-signal/timeline.test.cjs
       - name: Install locked Playwright and its Chromium shell
         working-directory: first-signal
         run: |
@@ -76,6 +81,11 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Exercise browser controls and complete the challenge from source
         run: node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs fourth-signal/browser.test.cjs fifth-signal/browser.test.cjs
+      - name: Try both launches from source and in a standalone file
+        run: |
+          node --test sixth-signal/browser.test.cjs
+          python3 sixth-signal/pack.py > Departure-window.html
+          TRIAL6_HTML=Departure-window.html node --test sixth-signal/browser.test.cjs
       - name: Read the previous four-trial publication
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:

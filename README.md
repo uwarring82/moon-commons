@@ -20,6 +20,8 @@ For a **flight checkpoint**, start at the [permanent Trial 05 address](https://u
 
 [Terrain validation and limits](docs/course-validation.md) · [Trial 02 driving](second-signal/DRIVING.md) · [Trial 02 sightline](second-signal/SECTION.md) · [Trial 03 geometry](third-signal/README.md#where-the-numbers-come-from) · [Trial 04 handover](fourth-signal/README.md) · [Trial 05 model](fifth-signal/README.md#model-and-limits) · [Release record](docs/handoff-2026-12-18-pages-05.md)
 
+**Offline preview · [Trial 06 · Departure window](sixth-signal/README.md)** · Compare Apollo 11 and 17 from launch to lunar braking. Change the midcourse decision and measure the offset. [Model checks and handoff](docs/handoff-2026-12-18-orbits.md)
+
 ## The shared Moon we are designing
 
 *A proposal for a shared lunar building game and a museum exhibition. The official game will always be free to play and free of advertising.*

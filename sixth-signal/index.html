@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e16">
+  <title>Departure window · Moon Commons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="0" data-route="open">
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><svg viewBox="0 0 46 38" aria-hidden="true"><circle cx="23" cy="19" r="15" fill="#eef2f5"/><path d="M12 9a15 15 0 0 0 22 20A30 30 0 0 1 12 9" fill="#8f9da9"/><ellipse cx="23" cy="19" rx="23" ry="6" fill="none" stroke="#ffc263" stroke-width="2.2" transform="rotate(-27 23 19)"/></svg>Moon Commons</strong>
+    <button id="versions" aria-haspopup="dialog"><span data-t="trial"></span> 06 <span aria-hidden="true">⌄</span></button>
+    <button id="language">DE</button>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg><span data-t="restart"></span></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><small data-t="kicker"></small><h1 data-t="title"></h1></div>
+    <div id="missions" class="pair">
+      <button id="m11" aria-pressed="true">Apollo 11<span data-t="date11"></span></button>
+      <button id="m17" aria-pressed="false">Apollo 17<span data-t="date17"></span></button>
+    </div>
+  </div>
+  <p id="padHint" hidden data-t="pad"></p>
+  <section id="game" aria-labelledby="turn">
+    <div id="screen">
+      <div id="maps">
+        <div class="views">
+          <button id="frameEarth" data-t="orbit"></button><button id="frameSide" data-t="side"></button>
+          <button id="frameTransfer" data-t="transfer"></button><button id="frameMoon" data-t="moon"></button>
+        </div>
+        <canvas id="map" width="1440" height="800" aria-hidden="true"></canvas>
+        <div class="legend"><span id="projection"></span><button id="follow" data-t="follow"></button></div>
+      </div>
+      <dl class="stats">
+        <div><dt data-t="elapsed"></dt><dd id="clock"></dd></div>
+        <div><dt id="origin"></dt><dd id="height"></dd></div>
+        <div><dt id="speedTitle"></dt><dd id="speed"></dd></div>
+      </dl>
+    </div>
+    <div class="controls">
+      <div class="tag"><small id="phase"></small><span id="rate"></span></div>
+      <h2 id="turn"></h2>
+      <p role="status" id="status" aria-atomic="true"></p>
+      <div class="fact"><span id="measure"></span><b id="read"></b></div>
+      <div class="geo" id="location"><span data-t="ground"></span><b id="subpoint"></b></div>
+      <div id="transport">
+        <div id="pace" class="pair">
+          <button id="auto" data-t="fast"></button><button id="real">1×</button>
+        </div>
+        <div id="actions" class="pair">
+          <button id="play" class="primary" aria-describedby="status"></button>
+          <button id="jump" data-t="jump"></button>
+        </div>
+      </div>
+      <div id="routes" hidden>
+        <button id="adjust" class="primary" data-t="adjust"></button>
+        <button id="skip" data-t="skip"></button>
+      </div>
+      <button id="retry" hidden data-t="retry"></button>
+    </div>
+  </section>
+  <section class="track">
+    <div class="scrub"><label for="slider" data-t="scrub"></label><input id="slider" type="range" min="0" max="10000" value="0"></div>
+    <div id="events">
+      <button id="e0"></button><button id="e1"></button><button id="e2"></button>
+      <button id="e3"></button><button id="e4"></button><button id="e5"></button><button id="e6"></button>
+    </div>
+  </section>
+  <details>
+    <summary data-t="about"></summary>
+    <div class="detailsBody">
+      <div>
+        <h3 data-t="launchTitle"></h3><p data-t="launchInfo"></p>
+        <table>
+          <thead><tr><th data-t="reported"></th><th>Apollo 11</th><th>Apollo 17</th></tr></thead>
+          <tbody id="comparison"></tbody>
+        </table>
+        <p data-t="datum"></p>
+      </div>
+      <div>
+        <h3 data-t="method"></h3><p data-t="methodInfo"></p><p data-t="limits"></p>
+        <div class="links">
+          <a target="_blank" rel="noopener" href="https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf">NASA SP-4029 ↗</a>
+          <a target="_blank" rel="noopener" href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=117">Apollo 11 · 7-II ↗</a>
+          <a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/api/citations/19730015117/downloads/19730015117.pdf#page=22">Apollo 17 · 3-III ↗</a>
+        </div>
+      </div>
+    </div>
+  </details>
+  <footer><span>Moon Commons · A-06.1</span><span data-t="privacy"></span></footer>
+  <noscript>Enable JavaScript to play. Zum Spielen JavaScript aktivieren.</noscript>
+</main>
+<dialog id="log" aria-labelledby="versionsTitle">
+  <div class="bar"><h2 data-t="versions" id="versionsTitle"></h2><button id="close">×</button></div>
+  <a href="https://uwarring82.github.io/moon-commons/fifth-signal/" target="_blank" rel="noopener">05 · Far side delivery ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/fourth-signal/" target="_blank" rel="noopener">04 · The next shift ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/third-signal/" target="_blank" rel="noopener">03 · Fold for flight ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/second-signal/" target="_blank" rel="noopener">02 · Over the ridge ↗</a>
+  <a href="https://uwarring82.github.io/moon-commons/first-signal/" target="_blank" rel="noopener">01 · First Signal ↗</a>
+</dialog>
+<script src="launch.js"></script>
+<script src="sky.js"></script>
+<script src="coast.js"></script>
+<script src="timeline.js"></script>
+<script src="strings.js"></script>
+<script src="../fifth-signal/planets.js"></script>
+<script src="chart.js"></script>
+<script src="play.js"></script>
+<script src="../fourth-signal/gamepad.js"></script>
+</body>
+</html>
