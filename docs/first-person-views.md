@@ -1,14 +1,14 @@
 # Where am I looking from?
 
-Moon Commons · Design discussion · 19 December 2026 · Open and untested
+Moon Commons · Design discussion · 19 December 2026 · Crew perspective preferred · Untested
 
 [Project snapshot](https://github.com/uwarring82/moon-commons/commit/820364ac78acf422a82c7601847d117e61346bb4) · [Flight](flight.md) · [Controls](layers.md#the-controls-deserve-a-separate-test) · [Decision log](decisions.md)
 
 > You have just corrected your course. The Moon looks exactly where you left it. Did the burn do anything?
 
-I would give the visitor a place aboard the spacecraft and let them ask someone at the chart for a second opinion. The interesting part is the disagreement between what you can see now and what your crew can predict. You can play both roles alone by changing views.
+**Give visitors responsibility as crew members.** The observer has a view outside, the navigator has a chart and the commander has a decision to make. One person can do all three jobs. Leave room to look around without interrupting the crew with a stream of tasks.
 
-**My first choice is a short look outside during [Departure window](../sixth-signal/README.md).** It follows directly from the work on realistic departures. There is a strong case for starting on the ground if the aim is to make visitors feel responsible for operating equipment. The two experiences ask different questions.
+I would start with [Departure window](../sixth-signal/README.md). The first assignment could be [Can we report our distance before Earth disappears?](crew-in-flight.md) The visitor chooses a course, decides when a measurement is good enough to report and checks whether Earth is still in view. The rover offers a second way to put the crew in charge.
 
 | Where you are | What first person adds | What the overview still does better |
 | --- | --- | --- |
@@ -22,10 +22,11 @@ A free walk raises further questions about ground coverage, obstacles, body scal
 
 1. **Look out.** At the Apollo 11 midcourse pause, let the visitor look back at Earth and then turn to find the Moon. A thin, fixed rim at the edge of the view gives a reference for scale. Keep the clock, the pending choice and a way back to the chart within reach. Leave the plotted paths on the chart.
 2. **Make a prediction.** “If I apply the correction, what will I see change right now?” A companion can answer as flight control. Choose **Apply correction** or **Skip correction**. Either way, take a moment to look again at the same instant.
-3. **Come back in the final hour.** Use the existing controls to jump ahead. Try to take in the whole Moon. Turn towards its edge to find where the ground gives way to sky. Ask whether the camera zoomed in. Open the chart and check the range.
-4. **Try the other choice.** Return to the decision and fly the alternative. Compare the views at the same mission time. Ask which clue you would trust to judge whether you reached the planned braking point.
+3. **Take a sighting.** In the final hour, estimate the distance from the Moon's apparent size. Report the interval or take another reading. A larger disc makes a coarse scale more useful until the whole disc no longer fits. The [worked example](crew-in-flight.md#when-is-a-reading-good-enough) gives different reasons to act on the two paths.
+4. **Look back at Earth.** Fifteen minutes before planned braking, can a direct call still get through? Turn towards the lunar limb, check the direction of Earth and compare with the navigator's prediction. Record what you can establish about the path and what would require a reply.
+5. **Try the other choice.** Return to the decision and fly the alternative. Compare the views at the same mission time. What would you do earlier on this flight?
 
-Two people could pass one screen between them. The traveller describes what they see. Flight control opens the chart and decides how to answer “Are we on course?” No second device or live connection is needed.
+Two people could pass one screen between them. The observer gives a time and a reading. The navigator checks the chart and advises when to send the report. No second device or live connection is needed.
 
 ## What the view can honestly show
 
@@ -36,7 +37,7 @@ Two checks make the proposal concrete. Times below are elapsed since range zero.
 - **26:44:58.64** — The fitted Apollo 11 impulse changes velocity by 6.16 m/s. The mission report value is 6.37 m/s. At the instant of the modelled impulse the two trajectories share a position. With the same pointing, the Moon has the same bearing and angular size in both views. An immediate jump would teach the wrong lesson.
 - **75:49:50.37** — At the fitted braking point the height is 86.7 nautical miles, about 161 km. For the trial's spherical Moon of radius 1,737.4 km, the angular diameter is twice the arcsine of radius divided by centre distance, about **133°**. A fixed 60° horizontal field would crop the disc. Looking straight at its centre could leave no sky visible. The 60° field is an illustrative design choice.
 
-For a first look, **Find Moon** could point once and release. For a comparison, point both views along the direction from the corrected trajectory to the lunar centre at the chosen instant. Use the same roll and angular field for both. Centring each Moon separately would hide the difference in bearing. Keep any tracking or magnification explicit. A frame edge would be an illustration. Historical imagery would need its own provenance and reuse review under [D-16](decisions.md).
+For a first look or a diameter measurement, **Find Moon** could centre the disc once and release. For a comparison, point both views along the direction from the corrected trajectory to the lunar centre at the chosen instant. Use the same roll and angular field for both. Centring each Moon separately would hide the difference in bearing. Keep any tracking or magnification explicit. A frame edge would be an illustration. Historical imagery would need its own provenance and reuse review under [D-16](decisions.md).
 
 The fitted endpoint is a constraint. The skipped correction gives a simulated 1,618 km separation from that target at the scheduled ignition time. This is a three-dimensional distance between positions. It does not give altitude or prove an impact. Stop before capture. The [Trial 05 delivery](../fifth-signal/README.md) is a separate scenario.
 
@@ -60,10 +61,10 @@ The rover and relay are fictional. The [terrain samples](../second-signal/SECTIO
 
 ## How to decide before building
 
-A spoken walkthrough with four pairs could screen the story before anyone draws a cockpit. Give everyone the same two times and the same course choice. Tell half the pairs the chart version first and half the traveller version first. Swap roles for the second telling. Ask for the prediction before revealing the later result.
+A spoken walkthrough with four pairs could screen the story before anyone draws a cockpit. Give everyone the same two times and the same course choice. Tell half the pairs the chart version first and half the onboard version first. Swap roles for the second telling. Ask for the prediction before revealing the later result.
 
 Ask “Where did you feel you were, if anywhere?” and “What did you need the chart for?” Listen for a distinction between the immediate view and the later consequence. If the story suggests a real cockpit recording or a sudden sideways leap, revise it. If the chart alone gives the same sense of being aboard, reconsider the value of the extra view. A spoken exercise cannot establish comfort, control usability or a general visitor preference.
 
-**Still open** — Which feeling matters more first, travelling through space or operating equipment on the Moon? Should the traveller start facing the Moon or have to find it? Would a brief stop at selected moments be enough, or is continuous looking during the coast essential?
+**Still open** — Should the crew get the navigator's prediction before the first sighting or make an independent estimate first? Should looking outside be available throughout the coast? How much of the flight would visitors like to spend simply watching?
 
-These are proposals for discussion. No visitor study was run for this note. The next decision is whether either idea warrants a separate experiment.
+The crew perspective is the preferred direction. The assignments and instruments are proposals for discussion. No visitor study was run for this note.
