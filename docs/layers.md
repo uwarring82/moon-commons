@@ -40,6 +40,8 @@ Keep the public source connections reusable across games and exhibitions. Each s
 | Interact | Tap the named action | E | Primary face button |
 | Back | On-screen back button | Escape | Secondary face button |
 
+What happens when **Look** moves from the flight chart to the spacecraft, or from the terrain section to the rover seat? [Where am I looking from?](first-person-views.md) compares the two ideas and proposes a spoken walkthrough.
+
 Consider a visitor pressing **Interact** beside a parked rover. The library reports the action and supplies the right button hint. The game offers **Inspect** to a passer-by, **Drive** to a borrower and **Pick up** to the owner. The world checks permission again when the action arrives.
 
 The reusable part handles calibration, dead zones, focus, remapping and stopping input when a controller disconnects. The same tilt can steer a rover or tip a marble board. Test either game with motion permission denied. A phone paired to a separate museum screen would need a temporary pairing session and a reliable handover at closing time. Leave that as a separate choice from playing directly on a phone.
