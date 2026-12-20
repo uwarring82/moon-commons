@@ -1,5 +1,7 @@
 # Where am I looking from?
 
+**20 December 2026** · [Trial 07 · Last call](../seventh-signal/README.md) implements the spacecraft exercise on a review branch. The original discussion below records the design before implementation.
+
 Moon Commons · Design discussion · 19 December 2026 · Crew perspective preferred · Untested
 
 [Project snapshot](https://github.com/uwarring82/moon-commons/commit/820364ac78acf422a82c7601847d117e61346bb4) · [Flight](flight.md) · [Controls](layers.md#the-controls-deserve-a-separate-test) · [Decision log](decisions.md)

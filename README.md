@@ -6,6 +6,8 @@
 
 **Auf Deutsch spielen** · Wähle **DE**. Vergleiche die Parkbahnen von Apollo 11 und Apollo 17. Beobachte die erneute Zündung der Oberstufe und fliege mit oder ohne Kurskorrektur zum Mond.
 
+**In review** · [Trial 07 · Last call](seventh-signal/README.md) takes the crew from Earth orbit to the last chance to report a lunar range. Try the [local entry point](seventh-signal/index.html) in a checkout or make the standalone HTML. The public homepage still starts Trial 06.
+
 | Playable milestone · 18 December 2026 | What to try |
 | --- | --- |
 | [06 · Departure window](https://uwarring82.github.io/moon-commons/sixth-signal/) · EN / DE | Compare two historical departures and measure the offset at lunar braking. [Controls, evidence and offline play](sixth-signal/README.md) |

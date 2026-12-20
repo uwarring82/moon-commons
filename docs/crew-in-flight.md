@@ -1,5 +1,7 @@
 # Can we report our distance before Earth disappears?
 
+**20 December 2026** · [Trial 07 · Last call](../seventh-signal/README.md) implements the spacecraft exercise on a review branch. The original discussion below records the design before implementation.
+
 Moon Commons · Crew discussion · 19 December 2026 · Proposed exercise
 
 [First-person views](first-person-views.md) · [Trial 06 flight model](../sixth-signal/README.md#reconstructing-the-coast) · [Flight and time](flight.md#a-choice-of-pace-one-shared-moon)
