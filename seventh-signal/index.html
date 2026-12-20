@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090f17">
+  <title>Last call · Trial 07 · Moon Commons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+  <symbol id="orbitIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3.3" transform="rotate(-35 12 12)"/></symbol>
+  <symbol id="moonIcon" viewBox="0 0 24 24"><path d="M19 18a10 10 0 0 1-9-15A9.3 9.3 0 1 0 19 18Z"/></symbol>
+  <symbol id="earthIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="bookIcon" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4m-4 4h4m-4 4h4M10 8h6m-6 4h4"/></symbol>
+  <symbol id="windowIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M1 12h5m12 0h5M12 1v5m0 12v5"/></symbol>
+  <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 2.4 8M4 4v6h6"/></symbol>
+  <symbol id="downIcon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="lookIcon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20m-13-7 3-3 3 3m0 14-3 3-3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+  <symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="nextIcon" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</svg>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" fill="#ffb864"/><circle cx="14" cy="16" r="14" fill="#090f17"/><path d="M4 34 36 7M7 36l20-17" stroke="#ffb864" stroke-width="2"/><circle cx="7" cy="12" r="2" fill="#fff"/></svg>
+    <div>Moon Commons<small id="brandSub">Trial 07 · Last call</small></div>
+  </div>
+  <button id="mission" class="soft">Apollo 11 <svg><use href="#downIcon"/></svg></button>
+  <div class="space"></div>
+  <button id="log"><svg><use href="#bookIcon"/></svg><span></span><b id="count">0</b></button>
+  <button id="language">DE</button>
+  <button id="help">?</button>
+  <button id="reset"><svg><use href="#resetIcon"/></svg></button>
+</header>
+<main>
+  <div id="view">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div id="views" class="glass">
+      <button id="window"><svg><use href="#windowIcon"/></svg><span></span></button>
+      <button id="chart"><svg><use href="#orbitIcon"/></svg><span></span></button>
+    </div>
+    <div id="focusLabel" class="mono"></div>
+    <div id="point" class="glass">
+      <button id="earth"><svg><use href="#earthIcon"/></svg><span></span></button>
+      <button id="moon"><svg><use href="#moonIcon"/></svg><span></span></button>
+      <button id="look"><svg><use href="#lookIcon"/></svg><span></span></button>
+    </div>
+    <div id="directions" class="glass" hidden>
+      <button id="left">←</button><button id="up">↑</button><button id="down">↓</button><button id="right">→</button>
+    </div>
+    <div id="fallback" hidden></div>
+  </div>
+  <section id="deck">
+    <div class="instruments">
+      <div><div class="label" id="clockName"></div><time id="clock"></time></div>
+      <div class="state"><span id="lamp"></span><span id="pace"></span></div>
+    </div>
+    <div id="assignment" aria-live="polite" aria-atomic="true"></div>
+    <div id="telemetry"></div>
+    <div id="transport">
+      <button id="rate"></button>
+      <button id="play" class="soft"></button>
+      <button id="next" class="primary"><span></span><svg><use href="#nextIcon"/></svg></button>
+    </div>
+  </section>
+</main>
+<footer><ol id="track"></ol><button id="about"></button></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" autofocus>×</button></div>
+  <div id="details"></div>
+</dialog>
+<noscript>Enable JavaScript to fly. Zum Spielen bitte JavaScript aktivieren.</noscript>
+<script src="../sixth-signal/launch.js"></script>
+<script src="../sixth-signal/sky.js"></script>
+<script src="../sixth-signal/coast.js"></script>
+<script src="../sixth-signal/timeline.js"></script>
+<script src="navigation.js"></script>
+<script src="watch.js"></script>
+<script src="surfaces.js"></script>
+<script src="window.js"></script>
+<script src="chart.js"></script>
+<script src="play.js"></script>
+<script src="gamepad.js"></script>
+</body>
+</html>

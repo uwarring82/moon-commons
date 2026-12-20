@@ -74,6 +74,8 @@ jobs:
         run: |
           node sixth-signal/fit.cjs
           node --test sixth-signal/launch.test.cjs sixth-signal/coast.test.cjs sixth-signal/timeline.test.cjs
+      - name: Check crew decisions, angular intervals and Earth visibility
+        run: node --test seventh-signal/navigation.test.cjs seventh-signal/watch.test.cjs
       - name: Install locked Playwright and its Chromium shell
         working-directory: first-signal
         run: |
@@ -81,6 +83,11 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Exercise browser controls and complete the challenge from source
         run: node --test first-signal/browser.test.cjs second-signal/browser.test.cjs third-signal/browser.test.cjs fourth-signal/browser.test.cjs fifth-signal/browser.test.cjs sixth-signal/browser.test.cjs
+      - name: Fly Trial 07 from source and as an independent offline file
+        run: |
+          node --test seventh-signal/browser.test.cjs
+          python3 seventh-signal/pack.py > Last-call.html
+          TRIAL7_HTML=Last-call.html node --test seventh-signal/browser.test.cjs
       - name: Read the previous five-trial publication
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
